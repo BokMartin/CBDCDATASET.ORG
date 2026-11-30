@@ -119,6 +119,7 @@
       d.scrollIntoView({ behavior: "smooth", block: "start" });
       history.replaceState(null, "", "#" + p.id);
     }
+    if (!(R.meta.masked || []).length) $("lg-mask").hidden = true;
     hyp(); glance(); paint();
     function fromHash() {
       var start = location.hash.slice(1);
