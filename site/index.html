@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CBDC privacy dataset</title>
-<meta name="description" content="Open dataset of what retail CBDC projects say about users' privacy and what they have committed to, read from their official documents. Exploratory results, open method, replicable with your own model.">
+<meta name="description" content="What the official documents of 44 retail CBDC projects say about users' privacy, coded cell by cell by three language models. Exploratory results, open method, and code to repeat the test with your own model.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="home">
@@ -12,30 +12,30 @@
 <section class="hero">
   <div class="in">
     <p class="kicker">Open dataset · exploratory results</p>
-    <h1>Privacy in retail CBDCs: what the projects say, and what they have committed to</h1>
-    <p class="hero-lead">We read the official documents of 44 retail central bank digital currency projects and coded, cell by cell, how much their designs let the central bank, intermediaries and the state see who pays. Every value leads to a document, a page and a quotation.</p>
+    <h1>Privacy in retail CBDC designs, read from the official documents</h1>
+    <p class="hero-lead">We read the official documents of 44 retail central bank digital currency projects. For each project we coded whether its stated design lets the central bank, an intermediary or the state see who pays. Every value links to a document, a page and a quotation.</p>
     <div class="hero-stats" id="stats"></div>
-    <div class="row hero-cta"><a class="btn light" href="#s-index">Explore the results</a><a class="btn outline" href="data.html">Download the data</a><a class="btn outline" href="replicate.html">Run it with your own model</a></div>
+    <div class="row hero-cta"><a class="btn light" href="#s-index">See the results</a><a class="btn outline" href="data.html">Download the data</a><a class="btn outline" href="replicate.html">Run it with your own model</a></div>
   </div>
 </section>
 <nav class="secnav" aria-label="Sections of this page"><div class="in">
   <a href="#s-map">Status map</a><a href="#s-index">Privacy index</a><a href="#s-cells">Cell by cell</a><a href="#s-pets">PETs</a><a href="#s-use">Use the data</a>
 </div></nav>
 <main id="main" class="home-main">
-  <div class="note"><strong>Exploratory.</strong> Three language models read every document; the main reading keeps a value where at least two of the three agree. The authors have not checked each cell against its source, so treat the numbers as a well-documented first reading, and <a href="replicate.html">check them with your own model</a>.</div>
+  <div class="note"><strong>Exploratory.</strong> Three language models read every document. The main reading keeps a value when at least two of them give it. The authors have not checked the cells against the sources. You can <a href="replicate.html">check them with your own model</a>.</div>
 
   <section class="hsec" id="s-map">
     <p class="sec-k">01 · Where the projects stand</p>
     <h2>44 projects, 43 countries and the euro area</h2>
-    <p class="sec-lead">The official status of every retail CBDC project in the frame, as its central bank documents it. Drag the year to see the official record grow; click a country for its documents and index.</p>
+    <p class="sec-lead">The official status of each project, as its central bank documents it. Move the year slider to see when the documents appeared. Click a country to see its documents and index.</p>
     <div class="embed-box"><iframe src="map.html?embed&amp;mode=status" title="Map of the 44 retail CBDC projects" loading="lazy"></iframe></div>
-    <p class="small"><a href="map.html">Open the full map</a> · colour by status, documents read, first publication, tier or privacy index.</p>
+    <p class="small"><a href="map.html">Open the full map</a>. It can also colour the projects by documents read, year of the first publication, tier or privacy index.</p>
   </section>
 
   <section class="hsec" id="s-index">
     <p class="sec-k">02 · Privacy index</p>
-    <h2>How much do the stated designs protect who pays?</h2>
-    <p class="sec-lead">Seven design questions, each answered from the documents: can the central bank or an intermediary link a payment to a person, is there a private offline mode and a low-identity route, is ID required to open a wallet, can a person be re-identified, can money be programmed. Blue is more privacy, orange less. The index is their mean, from 0 to 1, as an interval: a question the documents leave open counts 0 at the lower end and 1 at the upper end.</p>
+    <h2>Privacy index per project</h2>
+    <p class="sec-lead">Seven design questions, each answered from the documents. F1 and F2 ask whether the central bank or an intermediary can link a payment to a person. F4 asks whether there is a private offline mode, and F7 whether there is a route with little identification. F8 asks whether a wallet needs ID, F9 whether a person can be re-identified, and F10 whether money can be programmed. Blue means more privacy, orange less. The index is the mean of the seven answers, from 0 to 1. A question the documents leave open counts 0 for the lower bound and 1 for the upper bound, so the index is an interval.</p>
     <div class="toolbar"><label class="f">Combination of the three models<select id="rule"></select></label></div>
     <div class="glance-legend small" aria-hidden="true">
       <span><i class="gc g-pro3"></i>more privacy, 3 of 3 models</span><span><i class="gc g-pro"></i>more privacy, 2 of 3</span>
@@ -43,46 +43,46 @@
       <span><i class="gc g-cat"></i>lawful access route (no direction)</span><span><i class="gc g-conf"></i>models disagree</span><span><i class="gc g-un"></i>no value</span>
     </div>
     <div id="glance"></div>
-    <p class="small"><a href="results.html">Every project in detail</a>: each model's value, the quotation and the page it rests on, talk measures and the four-cell index.</p>
+    <p class="small"><a href="results.html">Every project in detail</a> shows each model's value with its quotation and page, the talk measures and the four-cell index.</p>
     <h3 class="sub-h">The hypothesis: much talk, few commitments</h3>
-    <p class="small muted narrow">Much talk: own-voice privacy talk in at least two publications and at least one relevant sentence in 100. Few commitments: fewer than two of F1, F2, F4 and F7 committed. It holds if at least 9 of the 16 core projects meet both at the least favourable reading (L), fails if at most 8 do at the most favourable (U).</p>
+    <p class="small muted narrow">Much talk means own-voice privacy talk in at least two publications and at least one relevant sentence in 100. Few commitments means fewer than two of F1, F2, F4 and F7 committed. The hypothesis holds if at least 9 of the 16 core projects meet both at the least favourable reading L. It fails if at most 8 meet both at the most favourable reading U. Otherwise it is inconclusive.</p>
     <div class="grid" id="hyp"></div>
   </section>
 
   <section class="hsec" id="s-cells">
     <p class="sec-k">03 · Cell by cell</p>
-    <h2>Where designs commit, and where documents stay silent</h2>
-    <p class="sec-lead">For each design question, how many projects state a design that protects privacy, one that does not, or say nothing a model could read as a value. Core projects (eight or more official publications, or five to seven) against the exploratory ones.</p>
+    <h2>Answers per design question</h2>
+    <p class="sec-lead">For each design question, the number of projects whose documents state a design with more privacy or with less, where the models disagree, and where there is no value. Core projects have five or more official publications. The exploratory T3 projects have four or fewer.</p>
     <div class="two">
       <div class="card"><h3>Core projects, T1 and T2</h3><div id="bal-core"></div></div>
       <div class="card"><h3>Exploratory projects, T3</h3><div id="bal-t3"></div></div>
     </div>
-    <p class="small"><a href="cells.html">How each cell developed, document by document</a> · where a later document reversed or contradicted an earlier one.</p>
+    <p class="small">The <a href="cells.html">cell history</a> shows how each cell changed from document to document, including where a later document reversed or contradicted an earlier one.</p>
   </section>
 
   <section class="hsec" id="s-pets">
     <p class="sec-k">04 · Privacy-enhancing technologies</p>
-    <h2>Which PETs the design documents name</h2>
-    <p class="sec-lead">Number of projects whose documents name each technique, by at least two of the three models, coded with the list of <a href="https://arxiv.org/abs/2602.23659">Nijsse and Pinto (2026)</a>. The dark part of a bar is projects where the technique is endorsed or running. A profile, not a score: naming more techniques is not more privacy.</p>
+    <h2>PETs named in the documents</h2>
+    <p class="sec-lead">The number of projects whose documents name each technique, counted when at least two of the three models find it. The list of techniques is from <a href="https://arxiv.org/abs/2602.23659">Nijsse and Pinto (2026)</a>. The dark part of a bar counts the projects where the technique is endorsed or running. Naming more techniques does not mean more privacy, so the chart is no score.</p>
     <div class="card" id="petbars"></div>
     <div class="pet-legend small"><span><i class="pf-c"></i>cryptographic</span><span><i class="pf-a"></i>privacy architecture</span><span><i class="pf-o"></i>other technologies</span><span><i class="pf-dark"></i>endorsed or operational</span></div>
-    <p class="small"><a href="pets.html">The full PET matrix and every mention</a>.</p>
+    <p class="small"><a href="pets.html">PET matrix and every mention</a></p>
   </section>
 
   <section class="hsec" id="s-use">
-    <p class="sec-k">05 · Use the data</p>
-    <h2>Build on it</h2>
-    <p class="sec-lead">Everything behind these charts is open: the list of documents with addresses and fingerprints, the prompts, the code that sends them to a model and turns the answers into cells, and every model's answer with its quotation.</p>
+    <p class="sec-k">05 · Data and code</p>
+    <h2>Use the data</h2>
+    <p class="sec-lead">You can download the document list with addresses and SHA-256 fingerprints, the prompts, the code that runs the models and reduces their answers to cells, and each model's answers with their quotations.</p>
     <div class="grid use-grid">
       <a class="card use" href="documents.html"><b>776 documents</b><span>Every official document collected, with the authors' decision, language, issuer link and archive copy.</span></a>
       <a class="card use" href="data.html"><b>Databases</b><span>Results, cells, cell history, privacy paragraphs and PETs as JSON and CSV, CC BY 4.0.</span></a>
       <a class="card use" href="replicate.html"><b>Replicate</b><span>Four steps to re-run the test with your own model or with documents you add.</span></a>
-      <a class="card use" href="method.html"><b>Method</b><span>Which documents count, the two layers, the cells, the rules and what the data will not claim.</span></a>
+      <a class="card use" href="method.html"><b>Method</b><span>Which documents count, how talk and design are coded, and what the data does not claim.</span></a>
     </div>
     <h3 class="sub-h">Cite</h3>
     <div class="cite card"><pre id="bib">@misc{bok_stroukal_2026_cbdcprivacy,
   author = {Bok, Martin and Stroukal, Dominik},
-  title  = {CBDC privacy dataset: what retail CBDC projects say about privacy and what they have committed to},
+  title  = {CBDC privacy dataset},
   year   = {2026},
   note   = {Exploratory release. Prague University of Economics and Business},
   url    = {https://cbdcdataset.org}

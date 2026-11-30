@@ -76,7 +76,7 @@
     var el = document.getElementById("prelim");
     if (!el || !meta) return;
     el.hidden = false;
-    el.innerHTML = "<strong>" + S.esc(meta.status) + ".</strong> The main reading keeps a value where at least two of the three models agree; the authors have not checked the cells against the sources." + (meta.masked && meta.masked.length ? " The model values of " + meta.masked.length + " projects are withheld for now." : "") + " <a href='replicate.html'>Re-run it yourself</a> · <a href='#provenance'>where these numbers come from</a>.";
+    el.innerHTML = "<strong>" + S.esc(meta.status) + ".</strong> The main reading keeps a value where at least two of the three models agree. The authors have not checked the cells against the sources." + (meta.masked && meta.masked.length ? " The model values of " + meta.masked.length + " projects are withheld for now." : "") + " <a href='replicate.html'>Re-run it yourself</a> · <a href='#provenance'>where these numbers come from</a>.";
   };
   S.provenance = function (meta, id) {
     var el = document.getElementById(id || "provenance");

@@ -24,7 +24,7 @@
     var P = {}, byGeo = {};
     projects.forEach(function (p) { P[p.code] = p; p.geo.forEach(function (g) { byGeo[g] = p; }); });
     var frame = projects.filter(function (p) { return p.frame; });
-    $("as-of").innerHTML = "<strong>Corpus as of " + meta.as_of + "; official status as documented up to " + meta.status_as_of + ".</strong>" + (RR ? " The privacy index is exploratory: three models, at least two agreeing, not checked by the authors against the sources." : "");
+    $("as-of").innerHTML = "<strong>Corpus as of " + meta.as_of + "; official status as documented up to " + meta.status_as_of + ".</strong>" + (RR ? " The privacy index is exploratory. It keeps the values that at least two of three models agree on, and the authors have not checked them against the sources." : "");
 
     var years = [];
     frame.forEach(function (p) { Object.keys(p.ev_by_year).forEach(function (y) { years.push(+y); }); });

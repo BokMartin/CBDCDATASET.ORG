@@ -13,7 +13,7 @@
 <div class="narrow">
 <p class="sec-k">How it is built</p>
 <h1>Method</h1>
-<p class="lead">A summary for readers. The authoritative description is the project brief and the decision records in the <a href="https://github.com/BokMartin/cbdc-dataset-v11">repository</a>. To run it yourself, see <a href="replicate.html">Replicate</a>.</p>
+<p class="lead">This page summarises the method. The full description is in the project brief and the decision records in the <a href="https://github.com/BokMartin/cbdc-dataset-v11">repository</a>. To run it yourself, see <a href="replicate.html">Replicate</a>.</p>
 </div>
 <ol class="flow" aria-label="Steps of the method">
   <li><b>Frame</b><span>44 retail CBDC projects, one per jurisdiction, the euro area as one</span></li>
@@ -21,31 +21,31 @@
   <li><b>Sentences</b><span>text split into units before any model sees it</span></li>
   <li><b>Talk</b><span>which sentences speak about users' privacy, in whose voice</span></li>
   <li><b>Cells</b><span>ten design questions, each value with a quotation and page</span></li>
-  <li><b>Three models</b><span>read independently; at least two must agree</span></li>
-  <li><b>Index</b><span>mean of seven cells as an interval; talk beside it, never inside</span></li>
+  <li><b>Three models</b><span>each reads on its own, and a value needs two of three</span></li>
+  <li><b>Index</b><span>mean of seven cells as an interval, with talk reported beside it</span></li>
 </ol>
 <div class="narrow">
-<h2>The question</h2>
-<p>When the makers of a retail CBDC say it will respect privacy, what exactly do they say, and what have they committed to?</p>
+<h2>What is measured</h2>
+<p>What the official documents of retail CBDC projects say about users' privacy, and which privacy features of the design the competent body has decided.</p>
 <h2>Which projects</h2>
 <p>44 projects: 43 national retail CBDC projects and the digital euro. A currency union is one project; documents of the ECB and of the national central banks of the euro area belong to the digital euro.</p>
 <h2>Which documents count</h2>
-<p>Only official documents of the body competent to decide for the project, on its official channels. Reports of the BIS, the IMF, consultancies, trackers and the media are never evidence. Each document collected is decided by the authors as one of:</p>
+<p>Only official documents of the body competent to decide for the project, on its official channels. Reports of the BIS, the IMF, consultancies, trackers and the media are never evidence. The authors put each collected document in one of these groups:</p>
 <ul>
   <li><b>Evidence</b>: read by the measurement.</li>
   <li><b>Companion</b>: cited for the project's status, timeline or legal state (for example a press release announcing a report, or an act of parliament), never measured. A binding text issued by the central bank itself stays evidence.</li>
   <li><b>Not used</b> or <b>wholesale only</b>.</li>
 </ul>
 <p>Rule: <a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/docs/SOURCE_RULE_D1.md">SOURCE_RULE_D1</a>. The search for missing documents was run for every project with the same rule.</p>
-<h2>Two layers, never mixed</h2>
+<h2>Two layers, kept apart</h2>
 <p><b>Talk.</b> Every statement in a project's own documents about users' privacy, identifiability or access to their data, split into sentence units before any model sees them and labelled by aspect and voice.</p>
-<p><b>Commitment.</b> Ten design features (for example: can the central bank link a payment to a person?), counted only when the competent body has decided them or the system runs them, each with a located quote. Silence is never read as a commitment.</p>
+<p><b>Commitment.</b> Ten design features, for example whether the central bank can link a payment to a person. A feature counts only when the competent body has decided it or the system runs it, and each value has a quotation with its page. Silence is never read as a commitment.</p>
 <h2>Languages</h2>
-<p>Documents not in English are read in the issuer's own English edition where one exists, otherwise in a machine translation made through a provider's API with a full run record. Machine translation was made for projects that had five or more evidence publications on 10 November 2026; seven translated documents belong to three projects that have fewer today. Its quality is being judged by both authors on a benchmark of five documents that also exist in the issuer's own English; how far translated text may be used follows from that judgement.</p>
+<p>Documents not in English are read in the issuer's own English edition where one exists, otherwise in a machine translation made through a provider's API with a full run record. We translated documents of the projects that had five or more evidence publications on 10 November 2026. Seven translated documents belong to three projects that have fewer today. Translated text counts as different from the original only where a word that sets the weight of a statement changed, such as could and will, or where a passage was paired with the wrong one.</p>
 <h2>Checks</h2>
-<p>Every model run leaves a run record (exact model, prompt hash, inputs, per-call log). Human coders code before they see model output. The instrument has been audited four times by an independent model; the open findings are listed in the repository. Nothing is reported as validated until the authors' agreement meets the thresholds set in advance.</p>
+<p>Every model run leaves a run record with the exact model, the prompt hash, the inputs and a log of each call. An independent model audited the instrument four times, and the open findings are listed in the repository. The authors have not checked the cells against the sources, so the results are exploratory and none of them is reported as validated.</p>
 <h2>What the dataset will not claim</h2>
-<p>No ranking of projects by how much they talk about privacy, no "silent" projects, no score combining talk and commitment, and no causal language.</p>
+<p>The dataset does not rank projects by how much they talk about privacy and does not call any project silent. It does not combine talk and commitment in one score, and it makes no causal claims.</p>
 </div>
 </main>
 <footer class="site"></footer>

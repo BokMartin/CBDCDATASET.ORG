@@ -12,7 +12,7 @@
     var docs = DD.documents, meta = DD.meta, P = {};
     PP.projects.forEach(function (p) { P[p.code] = p; });
     var byId = {}; docs.forEach(function (d) { byId[d.id] = d; });
-    $("as-of").innerHTML = "<strong>State of " + meta.as_of + ".</strong> No result of the measurement is shown here: the dataset is still being built and no model has classified the documents yet. This page lists the corpus and the authors' decisions on it.";
+    $("as-of").innerHTML = "<strong>State of " + meta.as_of + ".</strong> This page lists the documents we collected and the authors' decision on each. The exploratory results are on the <a href='index.html'>results pages</a>.";
 
     // controls
     var codes = Object.keys(P).sort(function (a, b) { return (P[b].frame - P[a].frame) || P[a].name.localeCompare(P[b].name); });
