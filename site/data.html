@@ -3,26 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Data and reuse · CBDC privacy dataset</title>
+<title>Databases · CBDC privacy dataset</title>
 <meta name="description" content="What the CBDC privacy dataset releases, under which licence, and how to cite it.">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261130g">
 </head>
 <body>
 <header class="site"></header>
 <main id="main">
+<p class="sec-k">Build on the dataset</p>
+<h1>Databases</h1>
+<p class="lead">Each of the six databases has a page here and a file to download under CC BY 4.0. To build your own measurement, start from the document list. To reuse ours, start from the cells.</p>
+<div class="grid use-grid" style="margin-bottom:30px">
+  <a class="card use" href="documents.html"><b>Documents</b><span>All 776 official documents of the 44 projects: issuer link, archive copy, language, the authors' decision and who made it.</span></a>
+  <a class="card use" href="paragraphs.html"><b>Privacy paragraphs</b><span>Every sentence in which a project speaks about users' privacy in its own voice, with aspect, mechanism and decision, as a short quotation with its page.</span></a>
+  <a class="card use" href="results.html"><b>Cells and index</b><span>Seven design cells and the lawful access route per project, each model's value with its quotation, and the interval index.</span></a>
+  <a class="card use" href="cells.html"><b>Cell history</b><span>The value of every cell after each document, per model, and each change, such as a design first stated, reversed or contradicted.</span></a>
+  <a class="card use" href="pets.html"><b>PETs</b><span>Privacy-enhancing technologies named per project, coded with the list of Nijsse and Pinto (2026).</span></a>
+  <a class="card use" href="map.html"><b>Projects and status</b><span>The 44 projects with official status and its source, tier and document counts, on a map.</span></a>
+</div>
 <div class="narrow">
-<h1>Data and reuse</h1>
-<h2>Available now</h2>
+<h2>Files</h2>
 <table class="ptable">
 <thead><tr><th>File</th><th>Content</th></tr></thead>
 <tbody>
 <tr><td><a href="data/documents.csv" download>documents.csv</a></td><td>Every document collected: project, year, title, issuer, kind, the authors' decision and who made it, language, how the English text was obtained, issuer URL, SHA-256 of the file we hold.</td></tr>
-<tr><td><a href="assets/projects.json">projects.json</a></td><td>The 44 projects with official status (and its source), tier and document counts.</td></tr>
+<tr><td><a href="assets/projects.json">projects.json</a></td><td>The 44 projects with official status and its source, tier and document counts.</td></tr>
+<tr><td><a href="assets/results.json" download>results.json</a></td><td><b>Exploratory.</b> For each project, the privacy index under each reading of the three models, the four-cell variant and the index per model. Every cell with each model's value, document, page and short quotation. Talk measures, hypothesis flags and the provenance of the run.</td></tr>
+<tr><td><a href="assets/cell_history.json" download>cell_history.json</a></td><td><b>Exploratory.</b> The value of every cell after each document, per model, and the log of changes.</td></tr>
+<tr><td><a href="assets/pets.json" download>pets.json</a></td><td><b>Exploratory.</b> Privacy-enhancing technologies named per project, per model, with document and status.</td></tr>
+<tr><td><a href="assets/paragraphs.json" download>paragraphs.json</a></td><td><b>Exploratory.</b> Own-voice privacy sentences that at least two of three models found, with aspect, mechanism, decision, short quotation, document and page.</td></tr>
+<tr><td><a href="data/legal_basis.csv" download>legal_basis.csv</a>, <a href="assets/legal_basis.json" download>legal_basis.json</a></td><td><b>Exploratory.</b> Legal basis of each CBDC project from a separate model run: seven fields such as what the work rests on, whether a CBDC-specific norm exists and who decides on issuance, with each model's value, the agreement and one checked quotation from an official legal source. A description of what official texts say, not a legal opinion.</td></tr>
 <tr><td><a href="https://github.com/BokMartin/cbdc-dataset-v11/tree/main/data/manifest">data/manifest/</a></td><td>The manifests these files are generated from, with every author decision dated and attributed.</td></tr>
 </tbody></table>
 <h2>Not redistributed</h2>
 <p>The documents themselves and the texts derived from them belong to their issuers. We publish their locations and hashes, so anyone can fetch the same file and check it is the one we read. The Internet Archive link on each row helps when an issuer moves a file.</p>
-<p>The one exception is our English machine translations of documents whose issuer publishes under an open licence (at present the Central Bank of the Republic of China (Taiwan), under the Open Government Data License, version 1.0). They are shown with the issuer's licence and a warning that they were not checked by a reader of the source language.</p>
+<p>We do publish our English machine translations of documents whose issuer uses an open licence. At present that is the Central Bank of the Republic of China (Taiwan), under the Open Government Data License, version 1.0. Each translation carries the issuer's licence and a warning that no reader of the source language has checked it.</p>
+<p>The results pages show short quotations of at most 300 characters with the document, the page and a link to the issuer, so you can check every value at its source (<a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/DECISIONS.md">ADR-019</a>).</p>
 <h2>Licence</h2>
 <p>Data and documentation CC BY 4.0, code MIT.</p>
 <h2>Cite</h2>
@@ -30,6 +46,6 @@
 </div>
 </main>
 <footer class="site"></footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=20261130g"></script>
 </body>
 </html>

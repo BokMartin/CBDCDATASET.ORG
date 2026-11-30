@@ -1,7 +1,0 @@
-case_id,project_id,cell,expected_value,expected_min_rung,note
-MK01,MOCK34,F1,yes,,MOCK DATA - invented - not a result
-MK02,MOCK30,F7,no,,MOCK DATA - invented - not a result
-MK03,MOCK14,F2,yes,,MOCK DATA - invented - not a result
-MK04,MOCK37,F3,via_psp,,MOCK DATA - invented - not a result
-MK05,MOCK22,F1,yes,,MOCK DATA - invented - not a result
-MK06,MOCK39,F4,no,,MOCK DATA - invented - not a result (planted miss)
