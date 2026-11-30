@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CBDC privacy dataset</title>
 <meta name="description" content="What the official documents of 44 retail CBDC projects say about users' privacy, coded cell by cell by three language models. Exploratory results, open method, and code to repeat the test with your own model.">
-<link rel="stylesheet" href="styles.css?v=20261130g">
+<link rel="stylesheet" href="styles.css?v=20261130i">
 </head>
 <body class="home">
 <header class="site"></header>
@@ -48,7 +48,7 @@
     </div>
     <div id="glance"></div>
     </div>
-    <p class="small muted">Legal basis: what the CBDC work rests on today, from a separate exploratory run in which the models searched constitutions, statutes and official gazettes. A field has a value where at least two of three models agree, or both where only two answered. It describes what official texts say and is not a legal opinion. Hover a cell for details.</p>
+    <p class="small muted">Legal basis: what the CBDC work rests on today, from a separate exploratory run in which the models searched constitutions, statutes and official gazettes. All three models answered for every project. A field has a value where at least two of the three agree. It describes what official texts say and is not a legal opinion. Hover a cell for details.</p>
     <p class="small"><a href="results.html">Every project in detail</a> shows each model's value with its quotation and page, the talk measures and the four-cell index.</p>
     <h3 class="sub-h">The hypothesis: much talk, few commitments</h3>
     <p class="small muted narrow">Much talk means own-voice privacy talk in at least two publications and at least one relevant sentence in 100. Few commitments means fewer than two of F1, F2, F4 and F7 committed. The hypothesis holds if at least 9 of the 16 core projects meet both at the least favourable reading L. It fails if at most 8 meet both at the most favourable reading U. Otherwise it is inconclusive.</p>
@@ -70,6 +70,7 @@
     <p class="sec-k">04 · Cell history</p>
     <h2>How the designs changed from document to document</h2>
     <p class="sec-lead">The models read each project's documents in the order they were published and give every cell a value after each one. The bars count, over all projects, how often a cell got its first value, changed its value, met a later document that contradicts an earlier one, or reached or left the status endorsed or operational.</p>
+    <p class="small muted">Rebuilt on 30 November 2026 with the same reducer as the index, by <a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/scripts/site/build_cell_history.py">build_cell_history.py</a>. The table of 24 November 2026 was made before the reducer repairs of audit A5 and differs in 124 of 4,992 rows; it stays available as <a href="data/cell_history_2026-11-24.csv" download>cell_history_2026-11-24.csv</a>.</p>
     <div class="dlslot" id="dl-hist"></div>
     <div class="two" id="hist-fig">
       <div class="card"><h3>Core projects, T1 and T2</h3><div id="hist-core"></div></div>
@@ -114,8 +115,8 @@
   <section id="provenance" class="narrow"></section>
 </main>
 <footer class="site"></footer>
-<script src="assets/site.js?v=20261130g"></script>
-<script src="assets/views.js?v=20261130g"></script>
+<script src="assets/site.js?v=20261130i"></script>
+<script src="assets/views.js?v=20261130i"></script>
 <script>
 (function () {
   "use strict";
