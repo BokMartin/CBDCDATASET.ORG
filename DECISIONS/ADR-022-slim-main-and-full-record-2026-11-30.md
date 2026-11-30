@@ -69,3 +69,22 @@ table, and a README that described the state of 3 Nov.
   identify the same states without a tag.
 - Whether the results tables of ADR-021 are committed as CSV files. Today they are in the website data only.
 - Whether the verification workbooks and their scripts leave as well, once the authors decide ADR-021 D1.
+
+## Amendment, 30 Nov 2026 (MB, 11:22 UTC): the decision records leave as well
+
+MB, in the project chat, 11:22:05 UTC: "jinak je nutné aby decisions byli na githubu? to mi příjde zbytečné." The coordinating
+assistant proposed one short page "Method and decision log", linked to the website, that states which rules are in force
+and when each was set, and to keep the original records in the history. MB, 11:22:39 UTC: "ano to by šlo". DS has not
+confirmed.
+
+1. The 22 records of `DECISIONS/` leave the main branch. Their last state is the commit that adds this amendment; the page
+   `DECISIONS.md` and `archive/README.md` name it. No record is edited on the way out.
+2. `DECISIONS.md` on the main branch takes their place. It states each rule in force, the date it was set, who set it,
+   whether it was set before the production outputs existed, and what changed after the freeze. Its last table lists all
+   22 records with a link to each original at that commit.
+3. A new method decision is recorded as a dated entry of `DECISIONS.md`, with who decided, when and on what basis. This
+   replaces "an ADR" in AGENTS.md rule 4; the three sentences of AGENTS.md that name `DECISIONS/` are changed to name the
+   page, and nothing else in AGENTS.md changes. The change of AGENTS.md is in force only with MB's merge.
+4. This narrows point 2 (c) and point 5 above: decision records may leave the main branch; audit files, run records, the
+   exposure ledger and the exposure registry may not.
+5. Audit files and frozen documents that link to a record keep their text. Such a link resolves at the commit of point 1.
