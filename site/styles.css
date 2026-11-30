@@ -346,3 +346,16 @@ a.card.use span { color: var(--ink-2); font-size: .93rem; }
 .qs { padding-left: 22px; margin: 10px 0; }
 .qs li { margin: 0 0 12px; }
 .qs pre { margin: 6px 0 0; }
+
+/* download buttons beside each chart */
+.dlslot:empty { display: none; }
+.dlbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+.toolbar .dlbar { margin: 0 0 0 auto; }
+.dlbar .btn { padding: 3px 10px; }
+.hbar span { color: #fff; }
+.h-first { background: #64748b; }
+.pet-legend i.h-first, .pet-legend i.v-non, .pet-legend i.v-conf, .pet-legend i.v-cat { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.pmatrix th.tsep, .pmatrix td.tsep { border-left: 2px solid var(--ink-2); }
+#pets-fig .pmatrix th.proj { max-height: 150px; white-space: nowrap; }
+.exporting { width: max-content !important; }
+.exporting .scroll-x { overflow: visible !important; }

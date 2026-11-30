@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CBDC privacy dataset</title>
 <meta name="description" content="What the official documents of 44 retail CBDC projects say about users' privacy, coded cell by cell by three language models. Exploratory results, open method, and code to repeat the test with your own model.">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261130e">
 </head>
 <body class="home">
 <header class="site"></header>
@@ -19,7 +19,7 @@
   </div>
 </section>
 <nav class="secnav" aria-label="Sections of this page"><div class="in">
-  <a href="#s-map">Status map</a><a href="#s-index">Privacy index</a><a href="#s-cells">Cell by cell</a><a href="#s-pets">PETs</a><a href="#s-use">Use the data</a>
+  <a href="#s-map">Status map</a><a href="#s-index">Privacy index</a><a href="#s-cells">Cell by cell</a><a href="#s-hist">Cell history</a><a href="#s-pets">PETs</a><a href="#s-use">Use the data</a>
 </div></nav>
 <main id="main" class="home-main">
   <div class="note"><strong>Exploratory.</strong> Three language models read every document. The main reading keeps a value when at least two of them give it. The authors have not checked the cells against the sources. You can <a href="replicate.html">check them with your own model</a>.</div>
@@ -28,7 +28,8 @@
     <p class="sec-k">01 · Where the projects stand</p>
     <h2>44 projects, 43 countries and the euro area</h2>
     <p class="sec-lead">The official status of each project, as its central bank documents it. Move the year slider to see when the documents appeared. Click a country to see its documents and index.</p>
-    <div class="embed-box"><iframe src="map.html?embed&amp;mode=status" title="Map of the 44 retail CBDC projects" loading="lazy"></iframe></div>
+    <div class="dlslot" id="dl-map"></div>
+    <div class="embed-box"><iframe id="mapframe" src="map.html?embed&amp;mode=status" title="Map of the 44 retail CBDC projects" loading="lazy"></iframe></div>
     <p class="small"><a href="map.html">Open the full map</a>. It can also colour the projects by documents read, year of the first publication, tier or privacy index.</p>
   </section>
 
@@ -36,13 +37,15 @@
     <p class="sec-k">02 · Privacy index</p>
     <h2>Privacy index per project</h2>
     <p class="sec-lead">Seven design questions, each answered from the documents. F1 and F2 ask whether the central bank or an intermediary can link a payment to a person. F4 asks whether there is a private offline mode, and F7 whether there is a route with little identification. F8 asks whether a wallet needs ID, F9 whether a person can be re-identified, and F10 whether money can be programmed. Blue means more privacy, orange less. The index is the mean of the seven answers, from 0 to 1. A question the documents leave open counts 0 for the lower bound and 1 for the upper bound, so the index is an interval.</p>
-    <div class="toolbar"><label class="f">Combination of the three models<select id="rule"></select></label></div>
+    <div class="toolbar"><label class="f">Combination of the three models<select id="rule"></select></label><div class="dlslot" id="dl-index"></div></div>
+    <div id="index-fig">
     <div class="glance-legend small" aria-hidden="true">
       <span><i class="gc g-pro3"></i>more privacy, 3 of 3 models</span><span><i class="gc g-pro"></i>more privacy, 2 of 3</span>
       <span><i class="gc g-non3"></i>less privacy, 3 of 3</span><span><i class="gc g-non"></i>less privacy, 2 of 3</span>
       <span><i class="gc g-cat"></i>lawful access route (no direction)</span><span><i class="gc g-conf"></i>models disagree</span><span><i class="gc g-un"></i>no value</span>
     </div>
     <div id="glance"></div>
+    </div>
     <p class="small"><a href="results.html">Every project in detail</a> shows each model's value with its quotation and page, the talk measures and the four-cell index.</p>
     <h3 class="sub-h">The hypothesis: much talk, few commitments</h3>
     <p class="small muted narrow">Much talk means own-voice privacy talk in at least two publications and at least one relevant sentence in 100. Few commitments means fewer than two of F1, F2, F4 and F7 committed. The hypothesis holds if at least 9 of the 16 core projects meet both at the least favourable reading L. It fails if at most 8 meet both at the most favourable reading U. Otherwise it is inconclusive.</p>
@@ -53,24 +56,41 @@
     <p class="sec-k">03 · Cell by cell</p>
     <h2>Answers per design question</h2>
     <p class="sec-lead">For each design question, the number of projects whose documents state a design with more privacy or with less, where the models disagree, and where there is no value. Core projects have five or more official publications. The exploratory T3 projects have four or fewer.</p>
-    <div class="two">
+    <div class="dlslot" id="dl-cells"></div>
+    <div class="two" id="cells-fig">
       <div class="card"><h3>Core projects, T1 and T2</h3><div id="bal-core"></div></div>
       <div class="card"><h3>Exploratory projects, T3</h3><div id="bal-t3"></div></div>
     </div>
-    <p class="small">The <a href="cells.html">cell history</a> shows how each cell changed from document to document, including where a later document reversed or contradicted an earlier one.</p>
+  </section>
+
+  <section class="hsec" id="s-hist">
+    <p class="sec-k">04 · Cell history</p>
+    <h2>How the designs changed from document to document</h2>
+    <p class="sec-lead">The models read each project's documents in the order they were published and give every cell a value after each one. The bars count, over all projects, how often a cell got its first value, changed its value, met a later document that contradicts an earlier one, or reached or left the status endorsed or operational.</p>
+    <div class="dlslot" id="dl-hist"></div>
+    <div class="two" id="hist-fig">
+      <div class="card"><h3>Core projects, T1 and T2</h3><div id="hist-core"></div></div>
+      <div class="card"><h3>Exploratory projects, T3</h3><div id="hist-t3"></div></div>
+    </div>
+    <div class="card" id="hist-proj-fig" style="margin-top:16px">
+      <div class="toolbar"><label class="f">One project<select id="hist-proj"></select></label><div class="dlslot" id="dl-hproj"></div></div>
+      <div id="hist-grid"></div>
+      <p class="small muted" style="margin:8px 0 0">Each column is one document, oldest first. Each cell has three squares, one per model: Claude, GPT and DeepSeek. Green is more privacy, red less, blue a lawful access route, striped a conflict between documents, empty no value. Hover a square for the value.</p>
+    </div>
+    <p class="small">The <a href="cells.html">cell history page</a> lists every change with its document and quotation.</p>
   </section>
 
   <section class="hsec" id="s-pets">
-    <p class="sec-k">04 · Privacy-enhancing technologies</p>
+    <p class="sec-k">05 · Privacy-enhancing technologies</p>
     <h2>PETs named in the documents</h2>
-    <p class="sec-lead">The number of projects whose documents name each technique, counted when at least two of the three models find it. The list of techniques is from <a href="https://arxiv.org/abs/2602.23659">Nijsse and Pinto (2026)</a>. The dark part of a bar counts the projects where the technique is endorsed or running. Naming more techniques does not mean more privacy, so the chart is no score.</p>
-    <div class="card" id="petbars"></div>
-    <div class="pet-legend small"><span><i class="pf-c"></i>cryptographic</span><span><i class="pf-a"></i>privacy architecture</span><span><i class="pf-o"></i>other technologies</span><span><i class="pf-dark"></i>endorsed or operational</span></div>
-    <p class="small"><a href="pets.html">PET matrix and every mention</a>, and how our reading compares with Nijsse and Pinto (2026).</p>
+    <p class="sec-lead">Which techniques the documents of each project name, for all 42 measured projects. A dot means the models found the technique in the project's documents. A filled dot means the documents say the technique is endorsed or running. The list of techniques is from <a href="https://arxiv.org/abs/2602.23659">Nijsse and Pinto (2026)</a>. Naming more techniques does not mean more privacy, so the matrix is no score.</p>
+    <div class="toolbar"><label class="f">Named by<select id="pet-minm"><option value="1">at least one model</option><option value="2" selected>at least two models</option><option value="3">all three models</option></select></label><span class="small legend-inline"><span><span class="dotc"></span> named</span><span><span class="dotc c"></span> endorsed or operational</span></span><div class="dlslot" id="dl-pets"></div></div>
+    <div class="card" id="pets-fig" style="padding:10px"><p class="small muted" id="pet-n" style="margin:0 0 6px"></p><div id="petmx"></div></div>
+    <p class="small">The <a href="pets.html">PET page</a> lists every mention with its document and page, and compares our reading with Nijsse and Pinto (2026).</p>
   </section>
 
   <section class="hsec" id="s-use">
-    <p class="sec-k">05 · Data and code</p>
+    <p class="sec-k">06 · Data and code</p>
     <h2>Use the data</h2>
     <p class="sec-lead">You can download the document list with addresses and SHA-256 fingerprints, the prompts, the code that runs the models and reduces their answers to cells, and each model's answers with their quotations.</p>
     <div class="grid use-grid">
@@ -91,14 +111,16 @@
   <section id="provenance" class="narrow"></section>
 </main>
 <footer class="site"></footer>
-<script src="assets/site.js"></script>
-<script src="assets/views.js"></script>
+<script src="assets/site.js?v=20261130e"></script>
+<script src="assets/views.js?v=20261130e"></script>
 <script>
 (function () {
   "use strict";
   var S = SITE, $ = function (id) { return document.getElementById(id); };
-  Promise.all([S.get("assets/projects.json"), S.get("assets/results.json"), S.get("assets/pets.json")]).then(function (r) {
-    var PP = r[0], R = r[1], P = r[2];
+  Promise.all([S.get("assets/projects.json"), S.get("assets/results.json"), S.get("assets/pets.json"), S.get("assets/cell_history.json")]).then(function (r) {
+    var PP = r[0], R = r[1], P = r[2], H = r[3], names = {}, byId = {};
+    PP.projects.forEach(function (p) { names[p.code] = p.name; });
+    R.projects.forEach(function (p) { byId[p.id] = p; });
     var f = PP.projects.filter(function (p) { return p.frame; }), pubs = 0, docs = 0;
     PP.projects.forEach(function (p) { Object.keys(p.n || {}).forEach(function (k) { docs += p.n[k] || 0; }); });
     f.forEach(function (p) { pubs += p.pubs; });
@@ -116,7 +138,31 @@
     $("rule").addEventListener("change", function () { rule = this.value; draw(); });
     $("glance").addEventListener("click", function (e) { var tr = e.target.closest("tr[data-id]"); if (tr && !e.target.closest("a")) location.href = "results.html#" + tr.getAttribute("data-id"); });
     draw();
-    S.views.pets(P, $("petbars"), { minModels: 2, top: 14 });
+    var tiers = {}; PP.projects.forEach(function (p) { tiers[p.code] = p.tier; });
+    function pmx() {
+      var m = +$("pet-minm").value, n = S.views.petMatrix(P, names, tiers, $("petmx"), { minModels: m, foldOther: true, projects: R.projects.filter(function (p) { return !p.masked; }).map(function (p) { return p.id; }) });
+      $("pet-n").textContent = n + " projects, ordered by tier (T1, T2, T3) and then by name. A dot counts when " + (m === 1 ? "at least one model" : m === 2 ? "at least two models" : "all three models") + " name the technique. An empty column means no technique was found. Techniques outside the list are counted in one row; the PET page names them.";
+    }
+    $("pet-minm").addEventListener("change", pmx); pmx();
+    S.views.historySummary(H, $("hist-core"), ["T1", "T2"]);
+    S.views.historySummary(H, $("hist-t3"), ["T3"]);
+    var hids = Object.keys(H.projects).filter(function (k) { return !H.projects[k].masked; }).sort(function (a, b) { return (H.projects[a].tier + (names[a] || a)).localeCompare(H.projects[b].tier + (names[b] || b)); });
+    $("hist-proj").innerHTML = hids.map(function (k) { return '<option value="' + S.esc(k) + '">' + S.esc((names[k] || k) + " (" + H.projects[k].tier + ")") + "</option>"; }).join("");
+    if (hids.indexOf("EU") >= 0) $("hist-proj").value = "EU";
+    function hgrid() { S.views.historyGrid(H, $("hist-proj").value, $("hist-grid")); }
+    $("hist-proj").addEventListener("change", hgrid); hgrid();
+
+    var mf = $("mapframe");
+    S.dlbar($("dl-map"), "cbdc_projects_status", { png: function () { var w = mf.contentWindow; return [w.document.querySelector(".map-box"), w]; }, rows: function () {
+      return [["project_id", "country", "project", "official_status", "status_date", "status_source", "tier", "evidence_publications", "first_year", "index_7_lower", "index_7_upper"]].concat(PP.projects.filter(function (p) { return p.frame; }).map(function (p) {
+        var ix = byId[p.code] && byId[p.code].index[rule] || [];
+        return [p.code, p.name, p.project_name || "", (S.STATUS[p.status] || [p.status])[0], p.status_date || "", p.status_url || "", p.tier, p.pubs, p.first_year || "", ix[0], ix[1]];
+      })); } });
+    S.dlbar($("dl-index"), "cbdc_privacy_index", { png: function () { return [$("index-fig")]; }, rows: function () { return S.views.rowsIndex(R, rule); } });
+    S.dlbar($("dl-cells"), "cbdc_cells_by_question", { png: function () { return [$("cells-fig")]; }, rows: function () { return S.views.rowsBalance(R, rule); } });
+    S.dlbar($("dl-hist"), "cbdc_cell_history", { png: function () { return [$("hist-fig")]; }, rows: function () { return S.views.rowsHistory(H, names); } });
+    S.dlbar($("dl-hproj"), "cbdc_cell_history_project", { png: function () { return [$("hist-proj-fig")]; }, rows: function () { var k = $("hist-proj").value; return S.views.rowsHistory({ changes: H.changes.filter(function (c) { return c.project === k; }) }, names); } });
+    S.dlbar($("dl-pets"), "cbdc_pets", { png: function () { return [$("pets-fig")]; }, rows: function () { return S.views.rowsPets(P, names, +$("pet-minm").value); } });
   }).catch(function (e) { $("glance").textContent = "The results could not be loaded (" + e.message + ")."; });
   $("copy-bib").addEventListener("click", function () {
     var t = $("bib").textContent, b = this;
