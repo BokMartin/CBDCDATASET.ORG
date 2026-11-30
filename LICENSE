@@ -7,8 +7,9 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 
 Vendored third-party files in site/assets/vendor/: d3 (ISC), topojson-client (ISC), world-atlas countries-50m (ISC, Natural Earth public domain).
 
-Third-party material is not covered by the licences above. Official documents are not redistributed, with these recorded
-exceptions: (1) English machine translations of open-licence documents listed in data/site/PUBLISHED_TRANSLATIONS_<date>.csv
-(ADR-008), under the issuer's licence; (2) the Norges Bank texts inside data/worked_profiles/runs_v2_NO_en*/ (requests and
-playground log of the development runs of 2 to 10 Nov 2026), reproduced unchanged with Norges Bank as the source under its
-terms (https://www.norges-bank.no/en/disclaimer/; ADR-020). Copyright in those texts remains with Norges Bank.
+Third-party material is not covered by the licences above. Official documents are not redistributed, with one recorded
+exception: English machine translations of open-licence documents listed in data/site/PUBLISHED_TRANSLATIONS_<date>.csv
+(ADR-008), under the issuer's licence. The website data quote the documents in passages of at most 300 characters with
+their source (ADR-019). The Norges Bank texts of the development runs of 2 to 10 Nov 2026 left the main branch on
+30 Nov 2026 (ADR-022); they remain in the history of this repository, reproduced unchanged with Norges Bank as the source
+under its terms (https://www.norges-bank.no/en/disclaimer/; ADR-020). Copyright in those texts remains with Norges Bank.

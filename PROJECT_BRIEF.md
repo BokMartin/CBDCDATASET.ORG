@@ -1,67 +1,62 @@
 # CBDC privacy dataset: project brief
 
-**One page to read first.** What the project is for, how it works, what is done, and which parts a second model has audited. Kept current: the numbers below are generated from the data files and checked in CI; the rest is updated at the end of every working session. Working rules for any assistant are in [`AGENTS.md`](AGENTS.md).
+One page on the state of the work: the question, the steps, the numbers and what a second model has audited. The numbers
+block is generated from the data files and checked in CI. For a first look at the repository read [README.md](README.md);
+working rules for assistants are in [AGENTS.md](AGENTS.md).
 
-Authors: Martin Bok (MB), Dominik Stroukal (DS), Prague University of Economics and Business. Target: a measurement-and-data paper in *Data & Policy*. Technical collaborator: an LLM (Claude), supervised by the authors.
+Authors: Martin Bok (MB) and Dominik Stroukal (DS), Prague University of Economics and Business. Technical collaborator: an
+LLM (Claude), supervised by the authors.
 
-> **State on 26 Nov 2026 (this block supersedes the sections below where they differ; they were written on 21 Nov).**
-> Production ran on 23 and 24 Nov (talk L1 by page, L2 facets, extraction EX2 on three models; freeze
-> `docs/FREEZE_2026-11-23.md` with amendment 1; ADR-016). Outputs were opened under ADR-017 (MB, 24 Nov): blind coding of
-> the core cells is replaced by verification of model citations. Audit A5 of the results (26 Nov) returned NO-GO for
-> verification with the workbooks of 24 Nov, for the index and hypothesis in the article, for results on the website and for
-> submission, and GO with conditions for a preview to the supervisor; dispositions in the
-> [ADR-018 draft](DECISIONS/ADR-018-audit-2026-11-26-A5-dispositions-DRAFT.md), report registered in
-> [`docs/audits/README.md`](docs/audits/README.md) §4. Done on MB's choice of 26 Nov: reducer repairs
-> ([`docs/REDUCER_REPAIR_2026-11-26.md`](docs/REDUCER_REPAIR_2026-11-26.md)), the replay script
-> (`scripts/audit/recompute_results.py`), the incident ledger ([`docs/RUN_INCIDENTS_2026-11-26.md`](docs/RUN_INCIDENTS_2026-11-26.md)),
-> the exposure registry with the verification pages, and two-pass verification workbooks
-> (`scripts/review/build_verification_workbook_v2.py`). **Next:** both authors fill pass 1, lock it, then pass 2; the
-> authors decide Part C of ADR-018 (DS has confirmed nothing since ADR-013). Per-project values stay out of the repository
-> until verification is locked.
+## 1. Question and product
 
-## 1. Goal
+**Question.** When the makers of a retail central bank digital currency say it will respect privacy, what do they say, and
+which design have they stated or committed to?
 
-**Question.** When the makers of a retail central bank digital currency say it will respect privacy, what exactly do they say, and what have they committed to?
+**Product.** An open dataset built only from official documents, in which every value leads to a document, a page and a
+quotation. It has three parts that are never mixed.
 
-**Product.** An open, auditable dataset built only from official documents, in which every value leads to a document, a page and a sentence, with two layers that are never mixed:
+- **Design cells**: ten features per project (F1 to F12, F5 and F6 reserved), each with a decision status and an
+  implementation status. A claim is a commitment only under rules A to C of the
+  [measurement contract](docs/MEASUREMENT_CONTRACT_v12_DRAFT.md).
+- **Stated-design privacy index**: the mean of F1, F2, F4, F7, F8, F9 and F10 as an interval; F3 is a category beside it
+  ([index spec](docs/PRIVACY_INDEX_SPEC_DRAFT_2026-11-21.md), ADR-012).
+- **Privacy talk**: sentences about users' privacy in the project's own documents, labelled for relevance and for facets
+  such as voice and aspect. Talk stands beside the index and never sets a cell.
 
-- **Talk**: every statement about users' privacy, identifiability or data access in the project's own documents, labelled by who speaks, which aspect of privacy it concerns, and (if human coders can agree on them) stance, basis, decision status and implementation.
-- **Commitment**: ten design features (cells F1 to F12; F5 and F6 are reserved; e.g. *can the central bank link a payment to a person?*), counted only when the competent body has decided them or the system runs them ([measurement contract](docs/MEASUREMENT_CONTRACT_v12_DRAFT.md), rules A to C).
+**Hypothesis** ([Registration A](docs/REGISTRATION_A_DRAFT_2026-11-23.md) §3): "much talk, few commitments" holds if at
+least 9 of the 16 core projects talk about privacy in their own voice and have fewer than two of the protective commitments
+F1, F2, F4 and F7.
 
-**What the paper will report.** Per aspect, which projects talk about it in their own voice and which have an admissible commitment (a 2 × 2 table of named projects); the highest rung each project has reached per aspect (declaration, policy, legal or technical basis, decided, operational); an event history per project (the year each rung was first reached); corpus-level series by year; coverage and missingness.
+**Status of the results.** Exploratory ([ADR-021](DECISIONS/ADR-021-exploratory-results-two-of-three-2026-11-30.md), MB and
+DS, 30 Nov 2026). A cell has a value where at least two of the three models agree. The authors have not verified the cells
+against the sources, and the two-of-three rule was chosen after preliminary results had been seen. No causal language.
 
-**What it will not claim.** No ranking of projects by amount of privacy talk, no difference of a talk and a commitment index, no "silent" projects, no yearly share per project, no causal language. Whose voice: the executive side of the project, usually led by the central bank. Acts of a legislature are companions: cited, linked, never measured as talk.
+## 2. Steps
 
-## 2. Pipeline
+| # | Step | State | Audited by a second model |
+|---|---|---|---|
+| 1 | Project frame: 44 projects | done | A2, A3 for the 43 national projects; the euro area was added after A3 (ADR-005) |
+| 2 | Source rule and gap check, 378 candidates found | done | A3 recounted; completeness of the search cannot be audited |
+| 3 | Download, hashes, master manifest | done; 13 candidates could not be fetched | A3 recounted the manifest |
+| 4 | Decision on every document: evidence, companion, inclined, drop | done; MB decided every evidence row | not audited |
+| 5 | Tiers and core: 16 projects with five or more evidence publications | done (ADR-012) | logic A3; A4b for the core |
+| 6 | Language routes, English editions of issuers, machine translation | done, 3 runs | A3; A4 left the translation findings F04 and F08 open |
+| 7 | Translation benchmark judged by both authors | done; Cohen's kappa 0.38 before the joint adjudication of 22 Nov (ADR-011) | A3, A4 |
+| 8 | Pages without a text layer, text in images | done 23 Nov ([report](docs/OCR_2026-11-23.md)) | in the snapshot of A5 |
+| 9 | Sentence units and candidates | done, unit set v13e | version 1 A3; the final set in the snapshot of A5 |
+| 10 | Blind coding by the authors: 120 development units, then 80 sentences | done; alpha 0.46 on the first sample, [report](docs/FACET80_AGREEMENT_2026-11-23.md) on the second | A3, A4 for the first sample |
+| 11 | Instruments: contract v12, codebook, prompts for talk and extraction | frozen 23 Nov ([freeze](docs/FREEZE_2026-11-23.md), ADR-016) | A4c: extraction prompt v12.1, codebook v0.4, relevance prompt v0.3 |
+| 12 | Pilot and development round on Norway and the United Kingdom | done (ADR-014, ADR-015) | in the snapshot of A5 |
+| 13 | Production runs on three models | done 23 and 24 Nov; 9 runs used | A5 |
+| 14 | Answers reduced to cells | done; reducer repaired after A5 ([report](docs/REDUCER_REPAIR_2026-11-26.md)) | A5 before the repair |
+| 15 | Two of three, index, hypothesis | done 30 Nov (ADR-021) | not audited |
+| 16 | Website with results, documents, data and replication | built (ADR-019) | A6 read the website data and its builder |
+| 17 | Repository reduced to what is needed to check and rerun | this change (ADR-022) | A6 judged the first clean-up proposal of 27 Nov unsafe; ADR-022 is not audited |
 
-```mermaid
-flowchart TD
-  A["Frame: 44 projects"] --> B["Official documents<br/>registry + gap check"]
-  B --> C{"Authors decide<br/>each document"}
-  C -->|evidence| D["English text<br/>A original / B issuer edition / D machine translation"]
-  C -->|companion| K["Cited for status and legal state<br/>linked to evidence of the same or nearest year"]
-  D --> E["Sentence units<br/>split before any model sees them"]
-  E --> F["Candidates:<br/>dictionary + neighbours + 5 % random control"]
-  F --> G{"Two authors code<br/>a development sample"}
-  G -->|facets that pass| H["Codebook and prompts frozen<br/>registration"]
-  H --> I["Reference sample (400) by authors<br/>+ model labels all candidates"]
-  I --> J["TALK tables"]
-  D --> L["F-cell claims with quote and page<br/>citation check, rules A to C"]
-  K --> L
-  L --> M["COMMITMENT matrix"]
-  J --> N["Talk against commitment<br/>event history · open data · website"]
-  M --> N
-  classDef done fill:#d9ead3,stroke:#6aa84f,color:#000
-  classDef now fill:#fff2cc,stroke:#bf9000,color:#000
-  classDef todo fill:#eeeeee,stroke:#999999,color:#000
-  class A,B,C,D,E,F,K done
-  class G now
-  class H,I,J,L,M,N todo
-```
+The audits, their rules, verdicts and open findings are in [docs/audits/README.md](docs/audits/README.md). An auditor never
+sees source documents or translations, so document content and the completeness of the search are outside every audit.
 
-Green: done. Yellow: in progress (waiting for the authors' coding). Grey: not started. The colours are set by hand in this file when a step changes.
-
-## 3. Where things stand
+## 3. Numbers
 
 <!-- NUMBERS:BEGIN (generated by scripts/pipeline/update_brief.py; do not edit by hand) -->
 State of the data files as of **2026-11-23** (dates are those of the files, not of the day you read this).
@@ -76,71 +71,34 @@ State of the data files as of **2026-11-23** (dates are those of the files, not 
 | English text for measurement | 208 documents of 42 projects (197 evidence publications and 11 INCLINED documents, ADR-010): 163 English originals, 15 issuer English editions, 30 machine translations; 21 evidence documents still without English text |
 | Machine translation | 3 API runs, 199 calls, 43 documents translated (benchmark translations excluded) |
 | Sentence units | 172 078 units; 19 574 candidates for classification (dictionary hits 7 882, neighbours 5 991, random control 5 701) |
-| Human coding | development sample: drawn, 120 units; relevance coded blind by MB and DS (118 units both coded): agreement 67%, Krippendorff's alpha 0.46 (below the 0.667 of the protocol); without the pairs that hold a U: 88 units, agreement 83%, alpha 0.64; facets not coded · reference sample (400): not drawn |
-| Human judgement of translation | matched pairs, weighted to 163 matched sentences, judgeable pairs only · DS: same meaning and strength 87%, weaker 3%, stronger 6%, meaning differs 4% · MB: same meaning and strength 59%, weaker 5%, stronger 6%, meaning differs 30% · **the two judges agree on 59% of the 86 pairs (Cohen's kappa 0.38); not adjudicated** |
-| Model classification of units | **not started** (no unit has been labelled by a model) |
-| Tests in CI | 168 |
+| Human coding | development sample: drawn, 120 units; relevance coded blind by MB and DS (118 units both coded): agreement 67%, Krippendorff's alpha 0.46 (below the 0.667 of the protocol); without the pairs that hold a U: 88 units, agreement 83%, alpha 0.64; 41 of the 41 units with differing or missing blind labels adjudicated jointly on 2026-11-22 (ADR-011; an adjudication, not a measure of agreement); facets coded blind by both authors on a second sample of 80 sentences (`docs/FACET80_AGREEMENT_2026-11-23.md`) · reference sample (400): not drawn |
+| Human judgement of translation | matched pairs, weighted to 163 matched sentences, judgeable pairs only · DS: same meaning and strength 87%, weaker 3%, stronger 6%, meaning differs 4% · MB: same meaning and strength 59%, weaker 5%, stronger 6%, meaning differs 30% · **the two judges agree on 59% of the 86 pairs (Cohen's kappa 0.38); blind judgements, before adjudication** · 35 of the 35 pairs on which they differ adjudicated jointly on 2026-11-22 (ADR-011; an adjudication, not a measure of agreement) |
+| Model runs in production | 9 runs used for the results (EX2 3, L1P 3, L2 3; three providers), 3 stopped and not used; 31667 completed requests; exploratory, not verified by the authors (ADR-021); register `docs/provenance/PRODUCTION_RUNS_2026-11-24.csv` |
+| Tests in CI | 173 test functions (pytest reports more, because it counts every parametrised case) |
 <!-- NUMBERS:END -->
 
-## 4. Checklist, with what a second model has audited
+## 4. Open
 
-Purpose, rules and register of the audits: [docs/audits/README.md](docs/audits/README.md). Audits so far: **A1** external consultation, 28 Oct 2026 ([ADR-001](DECISIONS/ADR-001-consultation-2026-10-28-dispositions.md)) · **A2** independent audit, 2 Nov ([report](docs/audits/INDEPENDENT_AUDIT_OPENAI_2026-11-02.md), [ADR-002](DECISIONS/ADR-002-audit-2026-11-02.md)) · **A4** independent audit before the paid runs, 17 Nov ([report](docs/audits/INDEPENDENT_AUDIT_2026-11-17.md), [ADR-007](DECISIONS/ADR-007-audit-2026-11-17-dispositions.md)) · **A3** independent audit, 13 Nov, of the work of 3 to 13 Nov up to commit `4d4f142` ([report](docs/audits/INDEPENDENT_AUDIT_2026-11-13.md), [ADR-005](DECISIONS/ADR-005-audit-2026-11-13-dispositions.md)). An auditor never sees source documents, translations or sealed results, so document content and search completeness are outside every audit.
+1. The registration ([Registration A](docs/REGISTRATION_A_DRAFT_2026-11-23.md)) has not been filed. ADR-021 requires it to
+   state that the two-of-three rule is not pre-registered.
+2. Author decisions of [ADR-018](DECISIONS/ADR-018-audit-2026-11-26-A5-dispositions-DRAFT.md) part C, other than C1 and C2
+   which ADR-021 settled.
+3. Whether the verification workbooks of 26 Nov are dropped or kept for a later revision (ADR-021 D1).
+4. DS has not confirmed ADR-021 and ADR-022 in his own words.
+5. A rights manifest and a data availability statement (audit A4, finding F13).
+6. Two scripts are not committed: the one that turns the three models' talk labels into counts per project, and the one
+   that generates the cell history of the website.
+7. Open findings of the audits: [docs/audits/README.md](docs/audits/README.md) §5.
 
-| # | Step | Status | Audited by a second model | Checked by the authors |
-|---|---|---|---|---|
-| 1 | Project frame | done: 44 projects | A2, A3 (43 national); the inclusion of the euro area came after A3 | MB decision 13 Nov |
-| 2 | Source rule and gap check (378 candidates found) | done | A3 recounted; completeness of the search **not auditable** | n/a |
-| 3 | Download, hashes, master manifest | done; 13 candidates could not be fetched | A3 recounted the manifest (files not re-hashed) | n/a |
-| 4 | Decision on every document (evidence / companion / drop) | done for evidence; most companions still rest on the model (see the numbers) | **not audited** (made after A3) | MB: all evidence rows; DS to confirm |
-| 5 | Companion rule, legal texts, links by year | done | **not audited** | MB 13 Nov; DS to confirm |
-| 6 | Tiers | done | logic A3; current values changed since | follow from step 4 |
-| 7 | Language detection, issuer English editions | done | A3 | n/a |
-| 8 | Machine translation (3 runs) | done; 1 re-translation waits for API credit | hash chain on 2 examples A3; run 3, reading-order rule and page spans **not audited** | no author reads the source languages |
-| 9 | Translation quality: benchmark on 5 documents | automatic part done; human judgement of the 86 matched pairs returned by both authors on 17 Nov: the judges agree on 59 % of the pairs (Cohen's kappa 0.38); "meaning differs" 30 % for MB and 4 % for DS (numbers above); not adjudicated | A3: not sufficient for decision status and modality; the human result **not audited** | MB and DS judged 86 pairs; joint adjudication of the pairs on which they differ and MB's 30 unmatched sentences **pending** (HANDOFF §4) |
-| 10 | Measurement contract (F1 to F12, rules A to C) | draft v12, not frozen; posture layer retired 13 Nov | A1, A2; A3 compared it with the talk facets | to adopt before the freeze |
-| 11 | Extraction pipeline for F-cells (prompts, citation check, derivation) | built; development runs for Norway and the UK only | A2 | NO and UK cells reviewed as development |
-| 12 | Sealed model screens of 2 Nov (census, statement survey) | done on the old core; superseded as measurement | A2 (aggregates) | aggregates only |
-| 13 | Dictionary pilot of privacy talk | done | A3 | n/a |
-| 14 | Sentence units and candidate selection | done, version 2 | version 1 A3 (found too rough); version 2 **not re-audited** | n/a |
-| 15 | Talk codebook, schema, prompts | draft v0.3 | v0.2 A3 (found inconsistent with the contract); v0.3 **not re-audited** | to be tested in step 17 |
-| 16 | Issuer and voice of each document | pre-filled by the model | counts A3 | **pending** |
-| 17 | Development sample of 120 units | relevance coded blind by MB (118 valid) and DS (120) on 17 Nov: alpha 0.46, below the threshold; the disagreement sits in "U" (ADR-007 §6). Facets not coded by decision of MB (ADR-006) | first design and scorer A3; A4: inputs not reconciled, "U" ambiguous (F03, F11) | codebook for humans to repair; MB fix file `TALK_DEV_FIX_MB_2026-11-17.xlsx` |
-| 18 | Freeze codebook and document set; register (OSF, Zenodo) | not started | — | — |
-| 19 | Reference sample of 400 units | not drawn | — | — |
-| 20 | Model labels all candidate units | not started | — | — |
-| 21 | Talk tables, event history, yearly series | designed, not built | design A3 (funnel rejected, replaced) | — |
-| 22 | F-cell extraction on the v12 corpus, blind human reference | not started | — | — |
-| 23 | Talk against commitment, analysis, paper | not started | — | — |
-| 24 | Website | rebuilt 21 Nov on the real corpus: map of the 44 projects and a database of all 776 documents with decisions and links; no results shown; 9 Taiwanese machine translations published under the issuer's open licence ([ADR-008](DECISIONS/ADR-008-website-documents-and-published-translations-2026-11-21.md)) | not audited | MB decided on translations 21 Nov; DS to confirm |
-
-**Not covered by any audit and worth one before the freeze (step 18):** steps 4, 5, 8 (run 3), 14 (version 2), 15 (v0.3) and 17, i.e. everything changed after commit `4d4f142`.
-
-## 5. Next, in order
-
-**30 Nov 2026 (ADR-021, MB and DS):** results are exploratory, on the cells where at least two of the three models agree; verification by the authors is no longer a precondition of the article. The items below are kept as the record of the earlier plan.
-
-1. **Audit A4 (17 Nov) returned NO-GO for calibration and for production** ([report](docs/audits/INDEPENDENT_AUDIT_2026-11-17.md), 18 findings, 8 blockers; dispositions and MB's decisions of 17 Nov in [ADR-007](DECISIONS/ADR-007-audit-2026-11-17-dispositions.md); state of each finding in [docs/audits/README.md](docs/audits/README.md), section 5). No paid call before the repairs.
-2. **What waits for whom is listed in [HANDOFF.md](HANDOFF.md)**, sections 4 and 5. In short: the authors adjudicate their disagreements on relevance and on the translation benchmark (the codebook is repaired from that), decide on blank coding of voice and aspect, adopt contract v12 and review issuer metadata; the pipeline author builds the runner, the exposure registry and the v12 extraction instrument. Then a capability probe, development rounds, a confirmation set and audit A5.
-3. Facets: relevance validated independently; the others verified with planted errors (ADR-006 A, replacing the blind facet coding of [protocol v2](docs/TALK_AGREEMENT_PROTOCOL_v2_2026-11-13.md)).
-4. Audit A5 of everything changed since A4; freeze; register.
-5. Reference sample and model classification; double coding of the five benchmark documents (issuer English against machine translation), which decides how far translated text may be used; talk tables.
-6. F-cell extraction and blind reference on the v12 corpus; talk against commitment; paper.
-
-**Scope.** The authors keep the full scope they defined: all talk facets, all F-cells of the index and all projects of the frame. No reduction of scope is planned, and the full scope is what will be registered (MB, 22 Nov 2026).
-
-## 6. Where to look
+## 5. Where to look
 
 | For | File |
 |---|---|
-| Decisions and why | `DECISIONS/ADR-001` to `ADR-010` (ADR-008 to ADR-010: decided by MB on 21 Nov, DS to confirm) |
-| Which document is evidence | `data/manifest/TIERS_<date>.csv`, `AUTHOR_DECISIONS_*.csv`, [source rule](docs/SOURCE_RULE_D1.md) |
-| Where the last session stopped; what waits for the authors; data outside the repository | [HANDOFF.md](HANDOFF.md) |
-| What the audits are for, their rules, register and open findings | [docs/audits/README.md](docs/audits/README.md) |
-| Translation procedure and benchmark | [docs/TRANSLATION_PROCEDURE.md](docs/TRANSLATION_PROCEDURE.md) |
-| Which documents are read, by project (207 documents, 42 of 44 projects) | [data/manifest/CORPUS_COVERAGE_2026-11-21.csv](data/manifest/CORPUS_COVERAGE_2026-11-21.csv), [CORPUS_DOCUMENTS_2026-11-21.csv](data/manifest/CORPUS_DOCUMENTS_2026-11-21.csv) |
-| Models, prompts, inputs and settings of every run (what the paper states) | [docs/RUN_STATEMENT.md](docs/RUN_STATEMENT.md), rules in [docs/RUN_RECORD_SPEC.md](docs/RUN_RECORD_SPEC.md) |
-| Talk instrument | [ADR-004](DECISIONS/ADR-004-unit-based-privacy-talk-instrument-2026-11-12.md), `schema/talk_units_v13_DRAFT.json`, [codebook](docs/TALK_CODEBOOK_cs.tsv), `pipeline/prompts/talk_*.md` |
+| A map of the repository and of the website | [README.md](README.md) |
+| Decisions | [DECISIONS/](DECISIONS/README.md) |
+| Method documents | [docs/](docs/README.md) |
+| Data files | [data/](data/README.md) |
+| Pipeline, step by step | [scripts/](scripts/README.md) |
+| Models, prompts and settings of every recorded run | [docs/RUN_STATEMENT.md](docs/RUN_STATEMENT.md), [docs/provenance/](docs/provenance/README.md) |
 | Who has seen which model output | [EXPOSURE_LEDGER.md](EXPOSURE_LEDGER.md) |
-| History before 3 Nov | `METHOD.md`, `docs/PROCESS_v12.md`, `PROGRESS_cs.md` (not updated since) |
-
-Source documents, translations and unit texts are not in this repository (issuers' copyright); it holds their hashes and locations.
+| What left the main branch on 30 Nov 2026 | [archive/README.md](archive/README.md) |

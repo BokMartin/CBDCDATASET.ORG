@@ -1,65 +1,77 @@
-# CBDC privacy dataset (v12, in development)
+# CBDC privacy dataset
 
-Open dataset and working paper on what the official documents of retail central bank digital currency (CBDC) projects say
-about user privacy (**talk**) and which privacy design they state (**commitment**), built only from official documents of
-the competent bodies, with every value traceable to a document, a page and a quote.
+An open dataset of what the official documents of retail central bank digital currency (CBDC) projects say about user
+privacy and which privacy design they state. It is built only from documents of the body responsible for each project.
+Every value leads to a document, a page and a quotation.
 
-**State on 27 Nov 2026.** 44 projects in the frame, 42 with measured documents (no measurable document for CL and CZ).
-Production model runs on three providers are complete (23 and 24 Nov 2026). Their results are **preliminary model output,
-not verified by the authors**; verification of the core cells is under way and the combination rule is an open author
-decision. Nothing in this repository is a finding yet.
+Authors: Martin Bok and Dominik Stroukal, Prague University of Economics and Business.
+Results, documents and data to browse: **[cbdcdataset.org](https://cbdcdataset.org)**.
 
-Read first: [PROJECT_BRIEF.md](PROJECT_BRIEF.md) (goal, pipeline, numbers, audits) · [docs/provenance/](docs/provenance/README.md)
-(commits, production runs and material outside git behind every result) · [DECISIONS/](DECISIONS/) (who decided what) ·
-[docs/audits/](docs/audits/README.md) (independent audits by a second model) · [archive/INDEX.md](archive/INDEX.md) (which
-dated file is current, which superseded, which line is retired) · [AGENTS.md](AGENTS.md) (working rules for assistants).
+## Status: exploratory
 
-Authors: Martin Bok, Dominik Stroukal (Prague University of Economics and Business). Target: *Data & Policy* (measurement and
-data paper). Website: [cbdcdataset.org](https://cbdcdataset.org).
+Three language models read every measured document on 23 and 24 Nov 2026: `claude-opus-5-5`, `gpt-6.2-sol` and
+`deepseek-v4-pro`. A design cell has a value where at least two of the three models give the same value
+([ADR-021](DECISIONS/ADR-021-exploratory-results-two-of-three-2026-11-30.md)). The authors have not checked the cells
+against the sources. The two-of-three rule was chosen on 30 Nov 2026, after the authors had seen preliminary results, so it
+is not a pre-registered rule.
 
-## What changed from v11 to v12
+## What was measured
 
-| | v11 (18 Oct 2026) | v12 (from 3 Nov 2026) |
+| | |
+|---|---|
+| Frame | 44 retail CBDC projects: 43 national projects and the digital euro. 42 have a measured document. |
+| Corpus | 776 official documents, each listed with its role. 218 are evidence publications. 208 documents were measured in English: 163 English originals, 15 English editions of the issuer and 30 machine translations. |
+| Design cells | Ten cells per project, F1 to F12 with F5 and F6 reserved. Example: can the central bank link a payment to a person? Each claim carries a verbatim quotation and a page. |
+| Privacy index | The mean of the seven cells F1, F2, F4, F7, F8, F9 and F10, reported as an interval. An undetermined cell counts 0 at the lower end and 1 at the upper end. |
+| Privacy talk | Sentences about users' privacy in the project's own documents: 172,078 sentence units, of which 19,574 were selected as candidates for classification. |
+| PETs | Privacy-enhancing technologies named in the documents, with the status the document gives each one. |
+
+Result on the core of 16 projects with five or more evidence publications
+([ADR-021](DECISIONS/ADR-021-exploratory-results-two-of-three-2026-11-30.md)): 69 of 128 cells have a value under the
+two-of-three rule. No core project has a protective commitment in the cells F1, F2, F4 or F7. The hypothesis "much talk,
+few commitments" needs 9 of the 16 projects at its lower bound. It reaches 6 at the lower bound and 14 at the upper bound,
+so it is inconclusive.
+
+## Where to find what
+
+| You want | In this repository | On the website |
 |---|---|---|
-| Source selection | genre-based core rubric (`core_v1` 109 docs + `core_v2` UK 18) | one **source manifest** under an authority/content rule ([SOURCE_RULE_D1](docs/SOURCE_RULE_D1.md)); gap check of all 43 projects found 354 official documents the rubric had excluded (status decisions, legislation, FAQs, design papers) |
-| Instrument | contract v1.1: option/adopted/tested/operational ladder; conditional statement = commitment | [contract v12 draft](docs/MEASUREMENT_CONTRACT_v12_DRAFT.md): endorsement by the competent body; `decision_status` × `implementation_status`; symmetric admissibility (rule C); no inference from silence; locators with spans |
-| Layers | commitment matrix only | commitment matrix + **privacy-posture layer** (P0–P3 ladder, G1–G9 indicators) + linguistic emphasis, all status-attached, never mixed |
-| Language | "both coders English"; 12 non-English documents assumed | evidence-language ledger with routes A/B/C/D; issuer English editions ingested (Norway); registry labels corrected (19 non-English of 125) |
-| Validation | development fills reviewed by the authors | blind reference workbooks (no model columns), source-first F1 for every project, sealed model-only surveys with an exposure ledger and allowlist enforced in code, two providers, pre-registered gates |
-| Pipeline | extraction script | versioned prompts with hashes, one-command re-run, full-span citation check, coverage-checked mode comparison, dated registry amendments |
+| The documents and the role of each | [data/manifest/CORPUS_DOCUMENTS_2026-11-21.csv](data/manifest/CORPUS_DOCUMENTS_2026-11-21.csv), [data/](data/README.md) | [Documents](https://cbdcdataset.org/documents.html) |
+| The data files | [data/](data/README.md) | [Databases](https://cbdcdataset.org/data.html) |
+| The method | [docs/](docs/README.md) | [Method](https://cbdcdataset.org/method.html) |
+| To rerun the test or connect your own model | [scripts/](scripts/README.md), [docs/RUNNER.md](docs/RUNNER.md), [pipeline/](pipeline/README.md) | [Replicate](https://cbdcdataset.org/replicate.html) |
+| The results per project and per model | [site/assets/results.json](site/assets/results.json) | [Results](https://cbdcdataset.org/index.html), [PETs](https://cbdcdataset.org/pets.html) |
+| Who decided what, and when | [DECISIONS/](DECISIONS/README.md) | |
+| The audits by a second model | [docs/audits/](docs/audits/README.md) | |
+| Who has seen which model output | [EXPOSURE_LEDGER.md](EXPOSURE_LEDGER.md) | |
+| The commits, runs and files behind each result | [docs/provenance/](docs/provenance/README.md) | |
+| The state of each step and what is open | [PROJECT_BRIEF.md](PROJECT_BRIEF.md) | |
 
-## Repository layout
-
-```
-PROJECT_BRIEF.md      one page: goal, pipeline, generated numbers, audit coverage
-DECISIONS/            ADR-001 onward: every method decision with author, date and basis
-docs/                 measurement contract, source rule, translation and unit procedures, freeze, run statement
-docs/provenance/      anchors (full SHAs), production run register, register of files kept outside git
-docs/audits/          prompts, briefs and reports of the independent audits, and their register
-EXPOSURE_LEDGER.md    who has seen which model output or source text, when
-data/                 frame, registry, manifests and author decisions, units manifests, samples and labels, run records
-                      of development, pilot and translation runs (production records stay outside git, ADR-016)
-pipeline/             every prompt with its SHA-256
-scripts/, tests/      the pipeline and its tests; .github/workflows/verify.yml runs them and the consistency checks
-site/                 the static website (deployed by the authors)
-archive/              INDEX.md of dated and retired files; v11/ and run_scripts/ of the v11 line
-```
-
-PDFs are not redistributed; every manifest row carries the official URL, SHA-256, language, route and reuse-terms class.
-
-## Reproduce
+## Replicate
 
 ```
-python3 -m pytest -q tests                              # no API key needed
-python3 scripts/pipeline/update_brief.py --check        # numbers in the brief match the data files
-python3 scripts/pipeline/run_statement.py --check       # every committed run record is complete
+pip install pytest pycountry openpyxl
+python -m pytest -q tests                # no API key needed
 ```
 
-The production runs and the derivation of the results need the private run archive and unit texts (hashes in
-[docs/provenance/](docs/provenance/README.md)); the runner and its use are in [docs/RUNNER.md](docs/RUNNER.md) and
-[docs/FREEZE_2026-11-23.md](docs/FREEZE_2026-11-23.md). [pipeline/README.md](pipeline/README.md) describes the earlier
-development pipeline.
+To run your own model on the documents, follow the four steps on the
+[Replicate](https://cbdcdataset.org/replicate.html) page. `scripts/pipeline/replicate.py` prints the commands by default. The
+paid run starts only with `--execute` and a spending cap, `--max-usd`.
 
-## Licence
+## What is not in this repository
 
-Data and documentation: CC BY 4.0. Code: MIT. © 2026 Martin Bok & Dominik Stroukal. Third-party material is excluded; see [LICENSE](LICENSE).
+- **The text of the documents.** It belongs to the issuers. The repository keeps each document's address, page count and
+  SHA-256, so that you can check that you hold the same text. The exception is nine machine translations published under
+  the issuer's open licence ([ADR-008](DECISIONS/ADR-008-website-documents-and-published-translations-2026-11-21.md)).
+- **The raw answers of the models in production.** They contain source text. Their metadata and SHA-256 are in
+  [docs/provenance/](docs/provenance/README.md).
+- **The earlier development line and the working papers.** They left the main branch on 30 Nov 2026 and are kept whole in
+  the history. [archive/README.md](archive/README.md) says what left and where it is.
+
+## Licence and citation
+
+Data and documentation: CC BY 4.0. Code: MIT. Third-party material is excluded ([LICENSE](LICENSE)). Cite with
+[CITATION.cff](CITATION.cff). Corrections and missing documents: open an
+[issue](https://github.com/BokMartin/cbdc-dataset-v11/issues).
+
+Assistants working on this repository read [AGENTS.md](AGENTS.md) and [HANDOFF.md](HANDOFF.md) first.

@@ -1,14 +1,16 @@
 cff-version: 1.2.0
-title: "CBDC privacy dataset v12: privacy talk and stated privacy design in retail CBDC projects (in development)"
+title: "CBDC privacy dataset: privacy talk and stated privacy design in retail CBDC projects"
+type: dataset
 authors:
   - family-names: Bok
     given-names: Martin
     affiliation: Prague University of Economics and Business
   - family-names: Stroukal
     given-names: Dominik
-version: "12.0-dev"
-date-released: "2026-11-27"
+    affiliation: Prague University of Economics and Business
+version: "12.0-exploratory"
+date-released: "2026-11-30"
 license: CC-BY-4.0
 url: "https://cbdcdataset.org"
-message: "Work in progress. Production model runs are complete (23 and 24 Nov 2026); results are preliminary model output, not verified by the authors, and must not be cited as findings. Cite the working paper once released."
 repository-code: "https://github.com/BokMartin/cbdc-dataset-v11"
+message: "Exploratory results: three language models read the documents on 23 and 24 Nov 2026, and a cell has a value where at least two of them agree. The authors have not verified the cells against the sources. Cite the dataset with this file until the working paper is released."

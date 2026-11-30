@@ -2,6 +2,9 @@
 
 This is the standing reference for every audit of this project. Each audit has its own prompt, brief and report in this folder and its own disposition record in `DECISIONS/`. Updated 26 Nov 2026.
 
+The prompts, briefs and reports are stored as returned and are not edited. They name files as they were on the day of the
+audit; a path that is no longer on the main branch resolves in the full record ([`archive/README.md`](../../archive/README.md)).
+
 ## 1. Why the project is audited
 
 The pipeline (scripts, prompts, samples, documents such as this one) is designed and written by an AI assistant working with the two authors. Three things follow.
@@ -51,7 +54,7 @@ here by SHA-256 and will be committed unchanged, with these hashes, when both ve
 brief found by the audit and checked: 83 keys with a value (not 85); EX2 cached-input share 32.18 / 30.54 / 43.89 % (not 32
 to 38 %); the pre-amendment stage EX attempted 5 / 3 / 6 keys and completed 2 / 2 / 6 (not "six per model").
 
-What each audit covered step by step is the column "audited by a second model" of the checklist in [`PROJECT_BRIEF.md`](../../PROJECT_BRIEF.md), section 4. A step changed after its audit is marked "not re-audited" there.
+What each audit covered step by step is the column "audited by a second model" of the table of steps in [`PROJECT_BRIEF.md`](../../PROJECT_BRIEF.md), section 2. A step changed after its audit is marked "not re-audited" there.
 
 ## 5. State of the earlier findings on 26 Nov 2026
 
