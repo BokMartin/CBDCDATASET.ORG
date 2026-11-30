@@ -237,7 +237,7 @@ blockquote { margin: 4px 0 2px; padding: 4px 10px; border-left: 3px solid var(--
 .glance { padding: 12px 14px; margin: 14px 0; }
 .glance h3 { margin: 0 0 8px; }
 .gtable { border-collapse: separate; border-spacing: 4px; width: 100%; min-width: 960px; table-layout: fixed; }
-.gtable col.c-p { width: 150px; } .gtable col.c-ix { width: 140px; } .gtable col.c-lb { width: 76px; }
+.gtable col.c-p { width: 150px; } .gtable col.c-ix { width: 140px; } .gtable col.c-lb { width: 128px; }
 .glb { color: var(--muted); font-size: .8rem; text-align: center; }
 .gtable thead th { font-weight: 400; vertical-align: bottom; text-align: center; font-size: .78rem; color: var(--muted); line-height: 1.2; padding: 0 2px 4px; }
 .gtable thead th b { display: block; font-size: .95rem; color: var(--ink); }
@@ -357,5 +357,33 @@ a.card.use span { color: var(--ink-2); font-size: .93rem; }
 .pet-legend i.h-first, .pet-legend i.v-non, .pet-legend i.v-conf, .pet-legend i.v-cat { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
 .pmatrix th.tsep, .pmatrix td.tsep { border-left: 2px solid var(--ink-2); }
 #pets-fig .pmatrix th.proj { max-height: 150px; white-space: nowrap; }
-.exporting { width: max-content !important; }
+
 .exporting .scroll-x { overflow: visible !important; }
+/* legal basis column */
+.lb { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: .74rem; line-height: 1.25; white-space: nowrap; }
+.lb-law { background: #1f3a5f; color: #fff; }
+.lb-gen { background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--line); }
+.lb-conf { background: repeating-linear-gradient(45deg, var(--surface-2) 0 4px, transparent 4px 8px); border: 1px dashed var(--line); color: var(--muted); }
+.lbn { display: block; font-size: .7rem; color: var(--muted); margin-top: 2px; white-space: nowrap; }
+
+/* soft/hard switch */
+.rulebar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rs-lab { font-size: .8rem; color: var(--muted); font-weight: 600; }
+.seg { display: inline-flex; border: 1px solid var(--accent); border-radius: 8px; overflow: hidden; }
+.seg button { font: inherit; border: 0; background: var(--surface); color: var(--ink); padding: 5px 12px; cursor: pointer; text-align: left; line-height: 1.15; }
+.seg button + button { border-left: 1px solid var(--accent); }
+.seg button b { display: block; font-size: .86rem; }
+.seg button span { display: block; font-size: .72rem; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.seg button[aria-pressed="true"] span { color: rgba(255,255,255,.85); }
+.rule-note { margin: 8px 0 14px; padding: 10px 14px; border-left: 4px solid var(--accent); background: var(--surface); border-radius: 0 6px 6px 0; font-size: .92rem; }
+button.hcard { font: inherit; color: inherit; text-align: left; width: 100%; cursor: pointer; }
+button.hcard:not(.on) { opacity: .62; }
+button.hcard:not(.on):hover { opacity: .9; }
+.hcard.on { border-width: 2px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent); }
+.hc-on { background: var(--accent); color: #fff; border-radius: 4px; padding: 0 6px; font-size: .72rem; }
+.hc-pick { color: var(--accent); font-size: .72rem; }
+.hc-lu { font-size: 1.9rem; font-weight: 800; line-height: 1.1; margin: 6px 0 0; }
+.hc-lu span { font-size: .9rem; font-weight: 500; color: var(--muted); }
+.secnav .in { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; }
+.secnav .rulebar { margin-left: auto; }

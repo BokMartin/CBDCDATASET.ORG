@@ -76,7 +76,7 @@
     var el = document.getElementById("prelim");
     if (!el || !meta) return;
     el.hidden = false;
-    el.innerHTML = "<strong>" + S.esc(meta.status) + ".</strong> The main reading keeps a value where at least two of the three models agree. The authors have not checked the cells against the sources." + (meta.masked && meta.masked.length ? " The model values of " + meta.masked.length + " projects are withheld for now." : "") + " <a href='replicate.html'>Re-run it yourself</a> · <a href='#provenance'>where these numbers come from</a>.";
+    el.innerHTML = "<strong>" + S.esc(meta.status) + ".</strong> The main reading, soft agreement, keeps a value where at least two of the three models agree; hard agreement needs all three. The rule was set on 30 November 2026, after the results were seen. The authors have not checked the cells against the sources." + (meta.masked && meta.masked.length ? " The model values of " + meta.masked.length + " projects are withheld for now." : "") + " <a href='replicate.html'>Re-run it yourself</a> · <a href='#provenance'>where these numbers come from</a>.";
   };
   S.provenance = function (meta, id) {
     var el = document.getElementById(id || "provenance");
@@ -106,7 +106,7 @@
   S.TIERLABEL = { T1: "T1 · core", T2: "T2 · core", T3: "T3 · exploratory, often unfinished CBDC research" };
 
   // downloads of a chart (PNG) and of the numbers behind it (CSV, Excel). The libraries are vendored and load on first use.
-  S.VER = "20261130e";
+  S.VER = "20261130g";
   var loaded = {};
   S.load = function (src) {
     if (!loaded[src]) loaded[src] = new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src + "?v=" + S.VER; s.onload = ok; s.onerror = function () { no(new Error(src)); }; document.head.appendChild(s); });
@@ -119,8 +119,8 @@
   S.png = function (el, name, win) {
     win = win || window;
     var bg = win.getComputedStyle(win.document.body).backgroundColor;
-    var go = function () { var wide = [].some.call(el.querySelectorAll(".scroll-x"), function (x) { return x.scrollWidth > x.clientWidth + 1; }); if (wide) el.classList.add("exporting"); return win.htmlToImage.toBlob(el, { width: el.scrollWidth, height: el.scrollHeight, backgroundColor: bg, pixelRatio: 2, filter: function (n) { return !(n.classList && n.classList.contains("dlbar")); } }); };
-    return (win.htmlToImage ? Promise.resolve() : win.SITE.load("assets/vendor/html-to-image.min.js")).then(go).then(function (b) { el.classList.remove("exporting"); save(b, name + ".png"); }, function (e) { el.classList.remove("exporting"); throw e; });
+    var go = function () { var extra = 0; [].forEach.call(el.querySelectorAll(".scroll-x"), function (x) { extra = Math.max(extra, x.scrollWidth - x.clientWidth); }); if (extra > 1) { el.style.width = (el.offsetWidth + extra + 4) + "px"; el.classList.add("exporting"); } return win.htmlToImage.toBlob(el, { width: el.scrollWidth, height: el.scrollHeight, backgroundColor: bg, pixelRatio: 2, filter: function (n) { return !(n.classList && n.classList.contains("dlbar")); } }); };
+    return (win.htmlToImage ? Promise.resolve() : win.SITE.load("assets/vendor/html-to-image.min.js")).then(go).then(function (b) { el.classList.remove("exporting"); el.style.width = ""; save(b, name + ".png"); }, function (e) { el.classList.remove("exporting"); el.style.width = ""; throw e; });
   };
   S.table = function (rows, name, fmt) {
     if (fmt === "csv") {
