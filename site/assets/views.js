@@ -74,6 +74,77 @@
     }).join("") + "</div>";
   };
 
+  /* cell history: how often each cell was first stated, reversed or contradicted across the projects of the given tiers */
+  var HKIND = [["first", "first stated", "h-first", function (c) { return c.kind === "first value"; }],
+    ["rev", "value reversed", "v-non", function (c) { return c.cat === "Value reversed" || c.cat === "F3 route changed"; }],
+    ["conf", "documents conflict", "v-conf", function (c) { return c.cat === "Documents conflict"; }],
+    ["st", "reaches or leaves endorsed or operational", "v-cat", function (c) { return c.cat.indexOf("Status reaches") === 0; }]];
+  V.HKIND = HKIND;
+  V.HCELLS = ["F1", "F2", "F3", "F4", "F7", "F8", "F9", "F10"];
+  V.historySummary = function (H, el, tiers) {
+    var ch = H.changes.filter(function (c) { return !tiers || tiers.indexOf(c.tier) >= 0; }), max = 1, by = {};
+    V.HCELLS.forEach(function (f) { by[f] = HKIND.map(function (k) { return ch.filter(function (c) { return c.cell === f && k[3](c); }).length; }); });
+    V.HCELLS.forEach(function (f) { max = Math.max(max, by[f].reduce(function (a, b) { return a + b; }, 0)); });
+    el.innerHTML = '<div class="bal">' + V.HCELLS.map(function (f) {
+      return '<div class="bal-row"><div class="bal-lab"><b>' + f + "</b> " + S.esc(GHEAD[f]) + '</div><div class="bal-bar hbar">' + HKIND.map(function (k, i) {
+        var n = by[f][i]; return n ? '<span class="' + k[2] + '" style="width:' + (100 * n / max) + '%" title="' + S.esc(GHEAD[f] + ": " + k[1] + ", " + n) + '">' + (n * 100 / max >= 6 ? n : "") + "</span>" : "";
+      }).join("") + "</div></div>";
+    }).join("") + '</div><div class="pet-legend small">' + HKIND.map(function (k) { return '<span><i class="' + k[2] + '"></i>' + k[1] + "</span>"; }).join("") + "</div>";
+  };
+  /* one project's grid: a column per document in order of publication, three squares (one per model) per cell */
+  V.historyGrid = function (H, k, el) {
+    var P = H.projects[k]; if (!P) { el.innerHTML = ""; return; }
+    function cls(f, v) {
+      if (!v || !v[0]) return v && v[1] === "conflict" ? "v-conf" : "v-un";
+      if (f === "F3") return v[0] === "none_stated" ? "v-un" : "v-cat";
+      return v[0] === PROT[f] ? "v-pro" : "v-non";
+    }
+    var head = "<tr><th></th>" + P.docs.map(function (d, i) { return '<th class="doc" title="' + S.esc((d && d.t) || "") + '">' + (i + 1) + ". " + S.esc(d ? (d.date || "") + " " + (d.t || d.id || "").slice(0, 34) : "") + "</th>"; }).join("") + "</tr>";
+    var body = V.HCELLS.map(function (f) {
+      var c = P.cells[f] || {};
+      return '<tr><th class="cell">' + f + ' <span class="muted">' + S.esc(GHEAD[f]) + "</span></th>" + P.docs.map(function (d, i) {
+        return "<td><span class='trip'>" + S.MODELS.map(function (m) { var v = (c[m[0]] || [])[i]; return '<i class="' + cls(f, v) + '" title="' + S.esc(m[1] + ": " + (v && v[0] ? v[0] : "no value")) + '"></i>'; }).join("") + "</span></td>";
+      }).join("") + "</tr>";
+    }).join("");
+    el.innerHTML = "<div class='scroll-x'><table class='hgrid'>" + head + body + "</table></div>";
+  };
+
+  /* rows for the downloads, header first */
+  V.rowsIndex = function (R, rule) {
+    var head = ["project_id", "project", "tier"].concat(V.GCOLS.map(function (f) { return f + " " + GHEAD[f]; }), V.GCOLS.map(function (f) { return f + " models agreeing"; }), ["index_7_lower", "index_7_upper", "index_4_lower", "index_4_upper", "reading"]);
+    return [head].concat(V.sorted(R).filter(function (p) { return !p.masked; }).map(function (p) {
+      var ix = p.index[rule] || [], ix4 = p.index[rule + "4"] || [];
+      return [p.id, p.name, p.tier].concat(V.GCOLS.map(function (f) { return p.cells[f][rule] || (p.cells[f].agree === "conflict" ? "models disagree" : ""); }),
+        V.GCOLS.map(function (f) { var v = p.cells[f][rule], n = 0; if (v) S.MODELS.forEach(function (m) { if (p.cells[f].models[m[0]].v === v) n++; }); return v ? n : ""; }),
+        [ix[0], ix[1], ix4[0], ix4[1], rule]);
+    }));
+  };
+  V.rowsBalance = function (R, rule) {
+    var out = [["tier_group", "cell", "question", "more_privacy", "less_privacy", "models_disagree", "no_value", "projects"]];
+    [["core T1+T2", ["T1", "T2"]], ["exploratory T3", ["T3"]]].forEach(function (g) {
+      var ps = R.projects.filter(function (p) { return !p.masked && g[1].indexOf(p.tier) >= 0; });
+      GCOLS.filter(function (f) { return f !== "F3"; }).forEach(function (f) {
+        var k = { pro: 0, non: 0, conf: 0, un: 0 };
+        ps.forEach(function (p) { var c = p.cells[f], v = c[rule]; k[v ? (v === PROT[f] ? "pro" : "non") : (c.agree === "conflict" ? "conf" : "un")]++; });
+        out.push([g[0], f, GHEAD[f], k.pro, k.non, k.conf, k.un, ps.length]);
+      });
+    });
+    return out;
+  };
+  V.rowsHistory = function (H, names) {
+    return [["project_id", "project", "tier", "cell", "date", "change", "detail", "models", "before (Claude, GPT, DeepSeek)", "after (Claude, GPT, DeepSeek)", "document", "page", "url", "quotation"]].concat(H.changes.map(function (c) {
+      var d = c.doc || {};
+      return [c.project, names[c.project] || c.project, c.tier, c.cell, c.date, c.kind, c.cat, c.models, (c.before || []).join(" | "), (c.after || []).join(" | "), d.t || d.id || "", d.pg || "", d.u || "", c.q || ""];
+    }));
+  };
+  V.rowsPets = function (P, names, minm) {
+    var out = [["technique", "family", "project_id", "project", "tier", "models_naming_it", "endorsed_or_operational"]];
+    P.rows.filter(function (x) { return x.table === "retail" && x.models.length >= (minm || 1); }).forEach(function (x) {
+      out.push([x.code.replace(/^other:/, ""), x.family, x.project, names[x.project] || x.project, x.tier, x.models.length, x.committed ? "yes" : "no"]);
+    });
+    return out;
+  };
+
   /* the techniques named by the most projects, by family */
   V.pets = function (P, el, opts) {
     opts = opts || {};

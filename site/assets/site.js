@@ -41,7 +41,7 @@
 
   S.esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
   S.fmt = function (n) { return n == null ? "" : Number(n).toLocaleString("en-GB"); };
-  S.get = function (f) { return fetch(f).then(function (r) { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); }); };
+  S.get = function (f) { return fetch(f + (f.indexOf("?") < 0 ? "?v=" + S.VER : "")).then(function (r) { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); }); };
 
   S.CAT = {
     evidence: { label: "Evidence", long: "Evidence: an official document of the competent body that the measurement reads" },
@@ -104,4 +104,47 @@
     return '<span class="ivbar ' + (cls || "") + '" role="img" aria-label="from ' + iv[0].toFixed(2) + " to " + iv[1].toFixed(2) + '"><span class="iv" style="left:' + lo + "%;width:" + Math.max(hi - lo, 1.5) + '%"></span></span><span class="ivnum">' + iv[0].toFixed(2) + (iv[1] !== iv[0] ? "–" + iv[1].toFixed(2) : "") + "</span>";
   };
   S.TIERLABEL = { T1: "T1 · core", T2: "T2 · core", T3: "T3 · exploratory, often unfinished CBDC research" };
+
+  // downloads of a chart (PNG) and of the numbers behind it (CSV, Excel). The libraries are vendored and load on first use.
+  S.VER = "20261130c";
+  var loaded = {};
+  S.load = function (src) {
+    if (!loaded[src]) loaded[src] = new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src + "?v=" + S.VER; s.onload = ok; s.onerror = function () { no(new Error(src)); }; document.head.appendChild(s); });
+    return loaded[src];
+  };
+  function save(blob, name) {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  S.png = function (el, name, win) {
+    win = win || window;
+    var bg = win.getComputedStyle(win.document.body).backgroundColor;
+    var go = function () { return win.htmlToImage.toBlob(el, { backgroundColor: bg, pixelRatio: 2, filter: function (n) { return !(n.classList && n.classList.contains("dlbar")); } }); };
+    return (win.htmlToImage ? Promise.resolve() : win.SITE.load("assets/vendor/html-to-image.min.js")).then(go).then(function (b) { save(b, name + ".png"); });
+  };
+  S.table = function (rows, name, fmt) {
+    if (fmt === "csv") {
+      var q = function (v) { v = v == null ? "" : String(v); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+      save(new Blob(["﻿" + rows.map(function (r) { return r.map(q).join(","); }).join("\r\n")], { type: "text/csv;charset=utf-8" }), name + ".csv");
+      return Promise.resolve();
+    }
+    return S.load("assets/vendor/xlsx.mini.min.js").then(function () {
+      var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), name.slice(0, 31));
+      XLSX.writeFile(wb, name + ".xlsx");
+    });
+  };
+  /* a row of download buttons: opts.png() returns [element, window?]; opts.rows() returns an array of rows, the first being the header */
+  S.dlbar = function (host, name, opts) {
+    var bar = document.createElement("div"); bar.className = "dlbar";
+    bar.innerHTML = '<span class="small muted">Download</span>' + (opts.png ? '<button class="btn ghost sm" type="button" data-f="png">PNG</button>' : "") +
+      '<button class="btn ghost sm" type="button" data-f="csv">CSV</button><button class="btn ghost sm" type="button" data-f="xlsx">Excel</button>';
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var f = b.getAttribute("data-f"), t = b.textContent; b.disabled = true;
+      var p = f === "png" ? (function () { var x = opts.png(); return S.png(x[0], name, x[1]); })() : S.table(opts.rows(), name, f);
+      p.then(function () { b.disabled = false; }, function (err) { b.disabled = false; b.textContent = "failed"; setTimeout(function () { b.textContent = t; }, 2500); if (window.console) console.warn(err); });
+    });
+    host.appendChild(bar);
+    return bar;
+  };
 })();
