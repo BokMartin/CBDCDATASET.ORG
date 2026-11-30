@@ -133,8 +133,17 @@ def build():
     def add(i, u):
         if i and u and u.startswith("http"):
             url.setdefault(i, u.strip())
-    for r in read(D("registry", "SOURCE_URL_AMENDMENT_2026-11-02.csv")):
-        add(r["doc_id"], r["url"])
+    url_note = {}  # documents whose exact address could not be found, or whose file is an excerpt (audit A7b, 30 Nov 2026)
+    # exact addresses found after audit A7b first, then the amendment of 2 Nov (both are read; neither replaces the other)
+    for f in (D("registry", "SOURCE_URL_EXACT_2026-11-30.csv"), D("registry", "SOURCE_URL_AMENDMENT_2026-11-02.csv")):
+        for r in read(f):
+            add(r["doc_id"], r["url"])
+            if r["url_kind"] == "not_found":
+                url_note.setdefault(r["doc_id"], "No exact address found on an official site (searched 30 Nov 2026)")
+            elif r["url_kind"] == "pdf_full_report":
+                url_note.setdefault(r["doc_id"], "The archived file is an excerpt of the linked report")
+            elif r["url_kind"] == "web_page":
+                url_note.setdefault(r["doc_id"], "Web page; the archived file is a saved copy")
     for r in reg.values():
         add(r["doc_id"], r["url"] or r["source_landing_url"])
     for r in read(D("registry", "REGISTRY_ADDITIONS_2026-11-02.csv")):
@@ -205,7 +214,7 @@ def build():
             "c": cat, "bl": 1 if t["decision_v12"] == "BORDERLINE" else 0,
             "by": decided_by(t["decision_source"]),
             "l": lang, "pg": int(t["pages"]) if (t["pages"] or "").isdigit() else None,
-            "en": text, "u": url.get(i, ""), "ue": editions.get(i, ""),
+            "en": text, "u": url.get(i, ""), "ue": editions.get(i, ""), **({"un": url_note[i]} if i in url_note else {}),
             "same": t["same_publication_as"], "role": k.get("role", "").replace("_", " "),
             "link": [x for x in (k.get("linked_evidence_ids") or "").split(";") if x],
             "sha": t["sha256"], "tr": published.get(i), "ext": os.path.splitext(t["master_path"])[1].lstrip(".").lower(),

@@ -50,3 +50,39 @@ def test_commitment_needs_two_committed_models():
     assert t.combine(red, "P", "two")["F1"]["committed"] is True
     red["DeepSeek"]["P"]["cells"]["F1"] = cell("no", dec="considered")
     assert t.combine(red, "P", "two")["F1"]["committed"] is False
+
+
+# Site inputs written by the research script since 30 Nov 2026 (audit A7b: their generators of 24 Nov were never committed).
+def L(*labels):
+    return [dict(zip(("aspect", "aspect2", "basis", "decision"), x)) for x in labels]
+
+
+def test_facet_shares_need_two_models():
+    units = [L(("OFFLINE", "", "ARCHITECTURAL", "ENDORSED"), ("OFFLINE", "", "LEGAL", "ENDORSED"), ("OFFLINE", "", "NONE", "CONSIDERED")),
+             L(("GENERAL", "", "NONE", "CONSIDERED"), ("GENERAL", "", "NONE", "CONSIDERED"), ("GENERAL", "", "LEGAL", "ENDORSED")),
+             L(("GENERAL", "", "POLICY", "UNCLEAR"), ("GENERAL", "", "LEGAL", "CONSIDERED"), ("GENERAL", "", "NONE", "ENDORSED"))]
+    # unit 1: basis ARCHITECTURAL/LEGAL/NONE has no majority -> no mechanism; decision ENDORSED by two -> decision
+    assert t.facet_shares(units) == (0.0, round(1 / 3, 3))
+    assert t.facet_shares([]) == (None, None)
+    two = [L(("OFFLINE", "", "LEGAL", "ENDORSED"), ("OFFLINE", "", "LEGAL", "ENDORSED"), ("OFFLINE", "", "NONE", "NOT_APPLICABLE"))]
+    assert t.facet_shares(two) == (1.0, 1.0)
+
+
+def test_aspects_talked_main_or_second_by_two():
+    units = [L(("CB_ACCESS", "INTERMEDIARY_DATA", "", ""), ("CB_ACCESS", "INTERMEDIARY_DATA", "", ""), ("GENERAL", "", "", "")),
+             L(("OFFLINE", "", "", ""), ("ANONYMITY", "", "", ""), ("GENERAL", "", "", ""))]
+    assert t.aspects_talked(units) == {"CB_ACCESS", "INTERMEDIARY_DATA"}
+
+
+def test_directional_gap_bounds():
+    c = lambda vote, com=False: {"vote": vote, "committed": com}
+    cells = {"F1": c("no"), "F2": c(""), "F3": c("via_psp"), "F9": c("yes", True), "F4": c("n.a."), "F7": c(""), "F8": c("yes")}
+    talked = {"CB_ACCESS", "INTERMEDIARY_DATA", "AUTHORITY_ACCESS", "OFFLINE", "IDENTIFICATION", "GENERAL"}
+    # CB_ACCESS determined, no commitment -> gap; INTERMEDIARY_DATA undetermined -> upper only; AUTHORITY_ACCESS committed on F9 -> none;
+    # OFFLINE n.a. is determined, not committed -> gap; IDENTIFICATION F7 undetermined -> upper only; ANONYMITY not talked about
+    assert t.directional_gap(talked, cells) == (2, 4)
+
+
+def test_pet_families_cover_the_codebook():
+    import v122
+    assert set(t.PET_FAMILY) == set(v122.PET_CODES)

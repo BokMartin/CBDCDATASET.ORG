@@ -83,7 +83,7 @@
     if (!el || !meta) return;
     var src = meta.sources || {}, R = S.REPO;
     var li = [];
-    if (src.freeze) li.push("Instrument frozen before the production run: tag <a href='" + R + "/tree/" + S.esc(src.freeze) + "'><code>" + S.esc(src.freeze) + "</code></a> (<a href='" + R + "/blob/main/docs/FREEZE_2026-11-23.md'>freeze record</a>).");
+    if (src.freeze) li.push("Instrument frozen before the production run: commit <a href='" + R + "/commit/" + S.esc(src.freeze) + "'><code>" + S.esc(src.freeze.slice(0, 7)) + "</code></a>" + (src.freeze_time ? ", merged " + S.esc(src.freeze_time) : "") + (src.freeze_amendment ? "; amendment 1 at commit <a href='" + R + "/commit/" + S.esc(src.freeze_amendment) + "'><code>" + S.esc(src.freeze_amendment.slice(0, 7)) + "</code></a>" : "") + " (<a href='" + R + "/blob/main/docs/FREEZE_2026-11-23.md'>freeze record</a>). No tag marks it: a tag added later would not show when the freeze happened.");
     if (src.reducer) li.push("Cells reduced by <code>scripts/extraction/reduce_v122.py</code> at commit <a href='" + R + "/tree/" + S.esc(src.reducer) + "'><code>" + S.esc(src.reducer.slice(0, 10)) + "</code></a>" + (src.reducer_pr ? " (<a href='" + R + "/pull/" + S.esc(src.reducer_pr) + "'>pull request " + S.esc(src.reducer_pr) + "</a>, repairs after audit A5)" : "") + (src.cells_date ? ", " + S.esc(src.cells_date) : "") + ".");
     if (src.talk_date) li.push("Talk counts: results of " + S.esc(src.talk_date) + "; hypothesis flags: computed from these talk counts and the cells above" + (src.cells_date ? " (" + S.esc(src.cells_date) + ")" : "") + "; cell history: " + S.esc(src.history_date || src.talk_date) + (src.paragraphs_date ? "; privacy paragraphs (2 of 3 models label a unit relevant and own-voice; facets by 2-of-3 majority): " + S.esc(src.paragraphs_date) : "") + ".");
     li.push("Index and combination rules: <a href='" + R + "/blob/main/scripts/derive_index.py'><code>scripts/derive_index.py</code></a>, <a href='" + R + "/blob/main/docs/REGISTRATION_A_DRAFT_2026-11-23.md'>Registration A</a>, <a href='" + R + "/blob/main/DECISIONS.md'>ADR-012</a>. Website data built by <a href='" + R + "/blob/main/scripts/site/build_results_site.py'><code>scripts/site/build_results_site.py</code></a>.");
@@ -106,7 +106,7 @@
   S.TIERLABEL = { T1: "T1 · core", T2: "T2 · core", T3: "T3 · exploratory, often unfinished CBDC research" };
 
   // downloads of a chart (PNG) and of the numbers behind it (CSV, Excel). The libraries are vendored and load on first use.
-  S.VER = "20261130i";
+  S.VER = "20261130k";
   var loaded = {};
   S.load = function (src) {
     if (!loaded[src]) loaded[src] = new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src + "?v=" + S.VER; s.onload = ok; s.onerror = function () { no(new Error(src)); }; document.head.appendChild(s); });

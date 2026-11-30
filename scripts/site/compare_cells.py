@@ -17,6 +17,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 CELLS = ("F1", "F2", "F3", "F4", "F7", "F8", "F9", "F10")
 
 
+def projects_of(data):
+    """reduce_v122.py writes {"requests": [...], "projects": {...}}; an older cells file is the bare map of projects."""
+    if isinstance(data, dict) and isinstance(data.get("projects"), dict) and "requests" in data:
+        return data["projects"]
+    return data
+
+
 def compare(mine, results, rule):
     rows = []
     for p in results["projects"]:
@@ -38,7 +45,7 @@ def main(argv=None):
     ap.add_argument("--rule", default="maj")
     ap.add_argument("--csv")
     a = ap.parse_args(argv)
-    rows = compare(json.load(open(a.cells, encoding="utf-8")), json.load(open(a.results, encoding="utf-8")), a.rule)
+    rows = compare(projects_of(json.load(open(a.cells, encoding="utf-8"))), json.load(open(a.results, encoding="utf-8")), a.rule)
     if not rows:
         raise SystemExit("no project of the results is in your cells file")
     both = [r for r in rows if r["ours"] and r["yours"]]

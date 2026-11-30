@@ -123,10 +123,13 @@
       var title = d.u ? '<a href="' + S.esc(d.u) + '" target="_blank" rel="noopener">' + S.esc(d.t) + "</a>" : S.esc(d.t);
       var sub = [d.iss, d.k, d.pg ? d.pg + " pages" : ""].filter(Boolean).map(S.esc).join(" · ");
       var links = [];
-      if (d.u) {
+      if (d.u && /^https?:\/\/[^\/]+\/?$/.test(d.u)) {  // only the issuer's home page is recorded (audit A7b §6)
+        links.push('<a href="' + S.esc(d.u) + '" target="_blank" rel="noopener" title="Only the issuer\'s home page is recorded for this document: search the issuer\'s site for the title. The file is identified by its SHA-256">Issuer\'s site ↗</a>');
+      } else if (d.u) {
         links.push('<a href="' + S.esc(d.u) + '" target="_blank" rel="noopener" title="Open the issuer\'s copy">Original ↗</a>');
-        links.push('<a href="' + S.esc(S.archive(d.u)) + '" target="_blank" rel="noopener" title="Archived copy at the Internet Archive (Wayback Machine)">Archive</a>');
+        links.push('<a href="' + S.esc(S.archive(d.u)) + '" target="_blank" rel="noopener" title="Look up this address at the Internet Archive (Wayback Machine); a capture is not guaranteed">Search Wayback</a>');
       } else links.push('<span class="off" title="No public URL recorded; the file is identified by its SHA-256">No link</span>');
+      if (d.un) links.push('<span class="small muted">' + S.esc(d.un) + "</span>");  // address note (SOURCE_URL_EXACT_2026-11-30.csv)
       if (d.ue) links.push('<a href="' + S.esc(d.ue) + '" target="_blank" rel="noopener" title="English edition published by the issuer">English edition ↗</a>');
       if (d.tr) links.push('<a href="translation.html?id=' + encodeURIComponent(d.id) + '" title="Our English machine translation, published because the issuer\'s licence allows reuse">English translation</a>');
       if (d.u && d.l && d.l !== "en" && d.l !== tl.slice(0, 2)) links.push(translateMenu(d));

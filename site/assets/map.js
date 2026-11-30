@@ -19,7 +19,7 @@
   function init(PP, DD, world, RR) {
     var IX = {}; if (RR) RR.projects.forEach(function (x) { IX[x.id] = x; });
     if (RR) S.prelim(RR.meta);
-    var RK = RR && RR.meta.rules ? RR.meta.rules[0].key : "prov", RLAB = RR && RR.meta.rules ? RR.meta.rules[0].label.toLowerCase() : "provisional reading";
+    var RK = RR && RR.meta.rules ? RR.meta.rules[0].key : "maj", RLAB = RR && RR.meta.rules ? RR.meta.rules[0].label.toLowerCase() : "soft agreement: at least two of three models";
     var meta = PP.meta, projects = PP.projects, docs = DD.documents;
     var P = {}, byGeo = {};
     projects.forEach(function (p) { P[p.code] = p; p.geo.forEach(function (g) { byGeo[g] = p; }); });

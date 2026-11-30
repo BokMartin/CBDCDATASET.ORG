@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CBDC privacy dataset</title>
 <meta name="description" content="What the official documents of 44 retail CBDC projects say about users' privacy, coded cell by cell by three language models. Exploratory results, open method, and code to repeat the test with your own model.">
-<link rel="stylesheet" href="styles.css?v=20261130i">
+<link rel="stylesheet" href="styles.css?v=20261130k">
 </head>
 <body class="home">
 <header class="site"></header>
@@ -13,7 +13,7 @@
   <div class="in">
     <p class="kicker">Open dataset · exploratory results</p>
     <h1>Privacy in retail CBDC designs, read from the official documents</h1>
-    <p class="hero-lead">We read the official documents of 44 retail central bank digital currency projects. For each project we coded whether its stated design lets the central bank, an intermediary or the state see who pays. Every value links to a document, a page and a quotation.</p>
+    <p class="hero-lead">We read the official documents of 44 retail central bank digital currency projects. For each project we coded whether its stated design lets the central bank, an intermediary or the state see who pays. Every value a model states links to a document, a page and a quotation. The one exception is an access route of "none stated", which a model infers once it has searched all documents of a project.</p>
     <div class="hero-stats" id="stats"></div>
     <div class="row hero-cta"><a class="btn light" href="#s-index">See the results</a><a class="btn outline" href="data.html">Download the data</a><a class="btn outline" href="replicate.html">Run it with your own model</a></div>
   </div>
@@ -58,7 +58,7 @@
   <section class="hsec" id="s-cells">
     <p class="sec-k">03 · Cell by cell</p>
     <h2>Answers per design question</h2>
-    <p class="sec-lead">For each design question, the number of projects whose documents state a design with more privacy or with less, where the models disagree, and where there is no value. Core projects have five or more official publications. The exploratory T3 projects have four or fewer.</p>
+    <p class="sec-lead">For each design question, the number of projects whose documents state a design with more privacy or with less, where the models disagree, and where there is no value. Core projects (T1 and T2) had five or more evidence publications when the tiers were frozen on 17 November 2026; Canada has four today and stays in the core. The exploratory T3 projects have fewer.</p>
     <div class="dlslot" id="dl-cells"></div>
     <div class="two" id="cells-fig">
       <div class="card"><h3>Core projects, T1 and T2</h3><div id="bal-core"></div></div>
@@ -98,7 +98,7 @@
     <h2>Use the data</h2>
     <p class="sec-lead">You can download the document list with addresses and SHA-256 fingerprints, the prompts, the code that runs the models and reduces their answers to cells, and each model's answers with their quotations.</p>
     <div class="grid use-grid">
-      <a class="card use" href="documents.html"><b>776 documents</b><span>Every official document collected, with the authors' decision, language, issuer link and archive copy.</span></a>
+      <a class="card use" href="documents.html"><b>776 documents</b><span>Every official document screened, 703 of them for the 44 projects, with its role, who decided it, language, issuer link and Internet Archive lookup.</span></a>
       <a class="card use" href="data.html"><b>Databases</b><span>Results, cells, cell history, privacy paragraphs and PETs as JSON and CSV, CC BY 4.0.</span></a>
       <a class="card use" href="replicate.html"><b>Replicate</b><span>Four steps to re-run the test with your own model or with documents you add.</span></a>
       <a class="card use" href="method.html"><b>Method</b><span>Which documents count, how talk and design are coded, and what the data does not claim.</span></a>
@@ -115,8 +115,8 @@
   <section id="provenance" class="narrow"></section>
 </main>
 <footer class="site"></footer>
-<script src="assets/site.js?v=20261130i"></script>
-<script src="assets/views.js?v=20261130i"></script>
+<script src="assets/site.js?v=20261130k"></script>
+<script src="assets/views.js?v=20261130k"></script>
 <script>
 (function () {
   "use strict";
@@ -128,7 +128,7 @@
     var f = PP.projects.filter(function (p) { return p.frame; }), pubs = 0, docs = 0;
     PP.projects.forEach(function (p) { Object.keys(p.n || {}).forEach(function (k) { docs += p.n[k] || 0; }); });
     f.forEach(function (p) { pubs += p.pubs; });
-    var stats = [[f.length, "retail CBDC projects"], [pubs, "official publications read"], [R.projects.length, "projects measured"], [3, "language models, read independently"]];
+    var stats = [[f.length, "retail CBDC projects"], [pubs, "evidence publications"], [R.projects.length, "projects measured"], [3, "language models, read independently"]];
     $("stats").innerHTML = stats.map(function (s) { return "<div><b>" + S.fmt(s[0]) + "</b><span>" + s[1] + "</span></div>"; }).join("");
     S.provenance(R.meta);
     var RU = S.views.rules(R), rule = RU.main;

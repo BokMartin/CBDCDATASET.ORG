@@ -46,13 +46,13 @@ def test_index_definition_and_hypothesis():
     h = r["hypothesis"]
     assert h["n"] == 16
     if h["withheld"]:
-        assert h["verdict"] is None and "prov" not in h and "strict" not in h
+        assert h["verdict"] is None and "maj" not in h and "strict" not in h
     for p in r["projects"]:
         if p.get("masked"):
             continue
         for lo, hi in (p["talk"]["h"].values() if p.get("talk") else ()):
             assert hi or not lo  # meeting both at the lower reading implies the upper
-        for k in ("prov", "strict", "prov4"):
+        for k in ("maj", "strict", "maj4", "strict4"):
             lo, hi = p["index"][k]
             assert 0 <= lo <= hi <= 1
 
@@ -91,9 +91,31 @@ def test_main_reading_is_two_of_three():
     assert r["meta"]["rules"][0]["key"] == "maj"
     cm = {"claude": {"X": {"cells": {"F1": {"value": "no"}}}}, "sol62": {"X": {"cells": {"F1": {"value": "no"}}}},
           "deepseek": {"X": {"cells": {"F1": {"value": "yes"}}}}}
-    assert b.combine(cm, "X", "F1", "maj") == "no" and b.combine(cm, "X", "F1", "strict") == "" and b.combine(cm, "X", "F1", "prov") == ""
+    assert b.combined(cm, "X", "maj")["F1"]["value"] == "no" and b.combined(cm, "X", "strict")["F1"]["value"] == ""
     cm["sol62"]["X"]["cells"]["F1"]["value"] = ""
-    assert b.combine(cm, "X", "F1", "maj") == ""
+    assert b.combined(cm, "X", "maj")["F1"]["value"] == ""
     for p in r["projects"]:
         if not p.get("masked"):
             assert all(k in p["index"] for k in ("maj", "maj4", "det_maj"))
+
+
+def test_gap_per_reading_and_no_pack_inputs():
+    """Audit A7b: the directional gap follows the reading the site shows; the talk and PET tables come from the research
+    script, not from the results package of 24 Nov."""
+    r = load("results.json")
+    assert not any("PRELIMINARY_2026-11-24" in k for k in r["meta"]["inputs"])
+    for p in r["projects"]:
+        if p.get("talk"):
+            assert set(p["talk"]["gap"]) == {"maj", "strict"}
+            for lo, hi in p["talk"]["gap"].values():
+                assert 0 <= lo <= hi <= 6
+
+
+def test_measured_documents_have_an_exact_address_or_a_note():
+    import csv, re
+    docs = {d["id"]: d for d in load("documents.json")["documents"]}
+    man = csv.DictReader(open(os.path.join(ROOT, "data", "units", "UNITS_MANIFEST_2026-11-23b.csv"), encoding="utf-8"))
+    for r in man:
+        d = docs[r["id"]]
+        if not d["u"] or re.match(r"^https?://[^/]+/?$", d["u"]):
+            assert d.get("un"), r["id"]

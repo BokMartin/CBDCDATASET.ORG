@@ -13,7 +13,12 @@ What it does, from committed code and the production run archive only:
     rule as before (relevance, then voice);
  5. reports beside the headline the sensitivity readings: unanimity (3 of 3), 2 of 3 with a documented and located quote in
     every agreeing model, 2 of 3 without machine-translated documents, and the frozen ADR-012 D2 rule;
- 6. counts the PET profile under the same rule (a technique code named for the project by at least two models).
+ 6. counts the PET profile under the same rule (a technique code named for the project by at least two models);
+ 7. writes the two tables the website reads beside the cells (added 30 Nov 2026 after audit A7b, whose generators of 24 Nov were
+    never committed): TALK_two_of_three.csv (talk counts, the shares of own-voice talk that state a mechanism or report a
+    decision, the aspects talked about and the directional gap under 2 of 3 and 3 of 3) and PET_OBSERVATIONS_two_of_three.csv
+    (every PET observation of every model with its family, page and quote). The talk counts and both shares reproduce the
+    results package of 24 Nov for all 42 projects; the gap is recomputed under the current rules, not the 'provisional' one.
 
 Selection inside one model is unchanged (reduce_v122 step 4): the claims of the highest status class win (endorsed or
 operational, then considered or tested, then unclear) and only among them the newest document. A newer document therefore
@@ -126,8 +131,9 @@ def reduce_all(runs, units, work, drop_route_d):
     return red
 
 
-def talk_counts(runs, units):
-    """Talk measures as in recompute_results.py step 5 (relevance by 2 of 3, then voice by 2 of 3; non-candidates not relevant)."""
+def talk_counts(runs, units, own_labels=None):
+    """Talk measures as in recompute_results.py step 5 (relevance by 2 of 3, then voice by 2 of 3; non-candidates not relevant).
+    own_labels: optional dict, filled with {project: [the three models' L2 labels of each own-voice relevant unit]}."""
     import select_candidates as sc
 
     def labels(stage, k):
@@ -163,7 +169,9 @@ def talk_counts(runs, units):
             if rl is None: T[p]["nomaj"] += 1; pubs_u[p].add(k); continue
             if rl != "R": continue
             vo = maj([(L2[m].get(u["unit_id"]) or {}).get("voice") for m in MODELS])
-            if vo == "OWN": T[p]["own"] += 1; pubs[p].add(k); pubs_u[p].add(k)
+            if vo == "OWN":
+                T[p]["own"] += 1; pubs[p].add(k); pubs_u[p].add(k)
+                if own_labels is not None: own_labels.setdefault(p, []).append([L2[m].get(u["unit_id"]) or {} for m in MODELS])
             elif vo is None: T[p]["nomaj"] += 1; pubs_u[p].add(k)
     out = {}
     for p, c in T.items():
@@ -178,8 +186,59 @@ def talk_counts(runs, units):
 def pet_profile(red, p):
     """PET codes named for the project's retail design by at least two models (any status), with the number of models."""
     by = {m: {str(x["code"]).strip() for x in red[m][p].get("pet", [])} for m in MODELS}
-    cnt = collections.Counter(c for s in by.values() for c in s)
+    cnt = collections.Counter(c for s in by.values() for c in sorted(s))  # sorted: ties keep one order whatever the hash seed
     return {c: n for c, n in cnt.items() if n >= 2}
+
+
+# Families of the PET codes, after Nijsse and Pinto (arXiv 2602.23659); the same grouping as the results package of 24 Nov.
+PET_FAMILY = {**{c: "Cryptographic techniques" for c in ("blind_signatures", "ring_signatures", "schnorr_signatures", "bbs_plus_signatures",
+                                                       "multi_party_computation", "pedersen_commitments", "homomorphic_encryption",
+                                                       "zero_knowledge_proof", "zk_snark", "zk_stark", "mixing_privacy_pools")},
+              **{c: "Privacy architecture" for c in ("identity_payment_separation", "internal_firewall", "pseudonymised_settlement")},
+              **{c: "Other technologies" for c in ("digital_identity", "secure_hardware", "utxo_model")},
+              **{c: "Baseline / context" for c in ("standard_encryption", "digital_signatures", "multi_factor_authentication", "two_tier_model")}}
+
+
+def facet_shares(labels):
+    """Shares of a project's own-voice relevant units that state a mechanism (basis by 2 of 3, other than NONE) or report a
+    decision (decision by 2 of 3 is ENDORSED). The definitions of the results package of 24 Nov (reproduced for all 42 projects)."""
+    if not labels: return None, None
+    maj = lambda xs: (lambda c: c.most_common(1)[0][0] if c and c.most_common(1)[0][1] >= 2 else None)(collections.Counter(x for x in xs if x))
+    mech = sum(maj([x.get("basis") for x in L]) not in (None, "NONE") for L in labels)
+    dec = sum(maj([x.get("decision") for x in L]) == "ENDORSED" for L in labels)
+    return round(mech / len(labels), 3), round(dec / len(labels), 3)
+
+
+def aspects_talked(labels):
+    """Aspects of a project's own-voice talk: the main or the second aspect that at least two models give for a unit."""
+    maj = lambda xs: (lambda c: c.most_common(1)[0][0] if c and c.most_common(1)[0][1] >= 2 else None)(collections.Counter(x for x in xs if x))
+    return {a for L in labels for a in (maj([x.get("aspect") for x in L]), maj([x.get("aspect2") for x in L])) if a}
+
+
+def directional_gap(talked, cells):
+    """Of the six talk aspects with a design cell (schema talk_units_v13_DRAFT.json, scripts/talk_commitment.py), how many the
+    project talks about without a commitment (rule C on a mapped cell, combined under the rule). Lower bound: an aspect whose
+    mapped cells include an undetermined one counts as committed; upper bound: as not committed."""
+    import talk_commitment as tc
+    lo = hi = 0
+    for a, fs in tc.ASPECT_CELLS.items():
+        if a not in talked or any(cells[f]["committed"] for f in fs): continue
+        hi += 1
+        lo += all(cells[f]["vote"] for f in fs)
+    return lo, hi
+
+
+def pet_pages(runs, work):
+    """Page and first quote of every extraction observation, by claim id (the reducer keeps no page for PETs)."""
+    job = os.path.join(work, "PROD_EX2")
+    docs = rd.docs_from_manifest(os.path.join(ROOT, "data/units/UNITS_MANIFEST_2026-11-23b.csv"),
+                                 os.path.join(ROOT, "data/manifest/EXTRACTION_HEADER_EXTRA_2026-11-23b.csv"))
+    out = {}
+    for m, k in MODELS.items():
+        reqs = rd.requests_from_run(os.path.join(runs, "runs", f"PROD_EX2_{k}", "ATTEMPTS.jsonl"), os.path.join(job, "REQUESTS.jsonl"))
+        for o in rd.observations(reqs, docs):
+            s = rd._first(o); out[(m, o["_id"])] = (s["page_index"], s["quote"])
+    return out
 
 
 def tiers():
@@ -204,11 +263,13 @@ def main():
             ref = json.load(open(os.path.join(a.check_cells, f"cells_{k}.json"), encoding="utf-8"))
             mine = json.loads(json.dumps(red[m], ensure_ascii=False))
             if mine != ref: raise SystemExit(f"cells of {m} differ from {a.check_cells}/cells_{k}.json")
-    talk = talk_counts(a.runs, a.units); tier = tiers()
+    own_labels = {}
+    talk = talk_counts(a.runs, a.units, own_labels); tier = tiers()
     projects = sorted(red["Claude"])
     group = lambda p: "core" if tier.get(p) in ("T1", "T2") else "T3"
     variants = {"two": red, "two_located": red, "three": red, "two_noD": red_noD}
     rows, keys, summary = [], [], collections.defaultdict(collections.Counter)
+    talk_rows, pet_rows, pages = [], [], pet_pages(a.runs, work)
     for p in projects:
         g = group(p); row = {"project": p, "tier": tier.get(p, ""), **{f"talk_{k}": v for k, v in talk[p].items()}}
         for var, R in variants.items():
@@ -232,6 +293,25 @@ def main():
                                      "basis": c.get("basis", ""), "committed_rule_C": di.committed(c, f), "document_id": c.get("document_id", ""),
                                      "page_index": c.get("page_index", ""), "text_route": c.get("text_route", ""), "quote": c.get("quote", ""),
                                      "unknown_reason": c.get("unknown_reason", "")})
+        t = talk[p]; mech, dec = facet_shares(own_labels.get(p)); talked = aspects_talked(own_labels.get(p, []))
+        tr = {"project": p, "tier": tier.get(p, ""), "eligible_sentences": t["eligible"], "own_voice_relevant": t["own"],
+              "no_majority": t["nomaj"], "per100_lower": t["per100_lower"], "per100_upper": t["per100_upper"],
+              "publications_with_own_talk": t["pubs"], "publications_upper": t["pubs_upper"],
+              "mechanism_share": "" if mech is None else mech, "decision_share": "" if dec is None else dec,
+              "aspects_talked": ";".join(sorted(talked))}
+        for var in ("two", "three"):
+            tr[f"gap_{var}_lower"], tr[f"gap_{var}_upper"] = directional_gap(talked, combine(red, p, var))
+        talk_rows.append(tr)
+        for m in MODELS:
+            for table, key in (("retail profile", "pet"), ("wholesale context", "pet_wholesale_context")):
+                for o in red[m][p].get(key) or []:
+                    pg, q = pages.get((m, o["claim_id"]), ("", ""))
+                    pet_rows.append({"project": p, "tier": tier.get(p, ""), "model": m, "table": table, "code": o["code"],
+                                     "family": PET_FAMILY.get(o["code"], "other named" if str(o["code"]).startswith("other") else ""),
+                                     "technique_text": o.get("technique_text") or "", "privacy_function": o.get("privacy_function") or "",
+                                     "decision_status": o.get("decision_status") or "", "implementation_status": o.get("implementation_status") or "",
+                                     "scope": o.get("scope") or "", "layer": o.get("layer") or "", "doc_key": o.get("document_id") or "",
+                                     "pdf_page": pg, "quote": q, "claim_id": o["claim_id"]})
         pp = pet_profile(red, p); row["pet_two_of_three"] = "; ".join(f"{c} ({n})" for c, n in sorted(pp.items()))
         for c in pp: summary[("pet", g)][c] += 1
         rows.append(row)
@@ -239,6 +319,9 @@ def main():
         w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     with open(os.path.join(a.out, "CELLS_BY_MODEL_two_of_three.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(keys[0])); w.writeheader(); w.writerows(keys)
+    for name, rs in (("TALK_two_of_three.csv", talk_rows), ("PET_OBSERVATIONS_two_of_three.csv", pet_rows)):  # site inputs
+        with open(os.path.join(a.out, name), "w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(rs[0])); w.writeheader(); w.writerows(rs)
     lines = [f"Exploratory results, two-of-three rule (ADR-021). Requests {EX2_SHA[:12]} match the freeze; reducer of PR 29 (audit A5)."]
     names = {"two": "2 of 3 (headline)", "two_located": "2 of 3, every agreeing model documented and located",
              "three": "3 of 3 (unanimity)", "two_noD": "2 of 3, without machine-translated documents"}

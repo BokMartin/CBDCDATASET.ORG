@@ -11,7 +11,7 @@
   function yn(b) { return b ? "yes" : "no"; }
 
   V.rules = function (R) {
-    var RULES = R.meta.rules || [{ key: "prov", label: "Provisional" }, { key: "strict", label: "Strict" }], RL = {};
+    var RULES = R.meta.rules || [{ key: "maj", label: "Soft agreement: at least two of three models" }, { key: "strict", label: "Hard agreement: all three models" }], RL = {};
     RULES.forEach(function (r) { RL[r.key] = r; });
     return { list: RULES, by: RL, main: RULES[0].key };
   };
@@ -88,9 +88,9 @@
     var M = { astra: "astra (OpenAI)", claude: "Claude", deepseek: "DeepSeek" }, lab = L.meta.value_labels || {};
     var rows = Object.keys(x.fields).map(function (k) {
       var f = x.fields[k], q = f.quote;
-      return "<tr><th scope='row'>" + S.esc(L.meta.fields[k] || k) + "</th><td><b>" + S.esc(f.label) + "</b><div class='small muted'>" + S.esc(f.agreement) + " models" + (f.status === "agreed_verified" ? ", quotation found on the cited page" : f.status === "agreed_unverified" ? ", quotation not confirmed on the page" : "") + "</div></td><td class='small'>" +
+      return "<tr><th scope='row'>" + S.esc(L.meta.fields[k] || k) + "</th><td><b>" + S.esc(f.label) + "</b><div class='small muted'>" + S.esc(f.agreement) + " models" + (f.status === "agreed_verified" ? ", quotation found in the cited document (page not checked)" : f.status === "agreed_unverified" ? ", quotation not found in the cited document" : "") + "</div></td><td class='small'>" +
         Object.keys(f.values_by_model).map(function (m) { var v = f.values_by_model[m]; return S.esc((M[m] || m) + ": " + (lab[v] || v)); }).join("<br>") + "</td><td class='small'>" +
-        (q ? "<blockquote>“" + S.esc(q.text) + "”</blockquote>" + (q.english ? "<div class='muted'>English: " + S.esc(q.english) + "</div>" : "") + "<a href='" + S.esc(q.url) + "' target='_blank' rel='noopener'>" + S.esc(q.article || "source") + (q.pdf_page ? ", p. " + S.esc(q.pdf_page) : "") + " ↗</a>" : "<span class='muted'>no checked quotation</span>") + "</td></tr>";
+        (q ? "<blockquote>“" + S.esc(q.text) + "”</blockquote>" + (q.english ? "<div class='muted'>English: " + S.esc(q.english) + "</div>" : "") + "<a href='" + S.esc(q.url) + "' target='_blank' rel='noopener'>" + S.esc(q.article || "source") + (q.pdf_page ? ", p. " + S.esc(q.pdf_page) : "") + " ↗</a>" : "<span class='muted'>no quotation found in the cited document</span>") + "</td></tr>";
     }).join("");
     return "<h3>Legal basis of the CBDC</h3><p class='small muted'>" + S.esc(L.meta.caveat) + " " + S.esc(L.meta.rule) + " This project rests on " + S.esc(x.summary.basis) + ", as of " + S.esc(L.meta.as_of) + ".</p>" +
       "<div class='scroll-x'><table class='ptable cells'><thead><tr><th>Field</th><th>Value</th><th>Each model</th><th>Quotation</th></tr></thead><tbody>" + rows + "</tbody></table></div>";

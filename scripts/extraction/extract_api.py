@@ -15,6 +15,8 @@ Changes from the 18 Oct version (archived in archive/run_scripts/):
 
 usage: extract_api.py --jur NO --provider anthropic --model claude-opus-5-5 --mode single|two-stage|both \
          --indir <DOCS.csv + texts/> --contract archive/v11/docs/MEASUREMENT_CONTRACT_v1_1_2026-10-18.md --schema schema/cells_v1_1.json --outroot runs
+(v11 development line, not used in production. The contract archive/v11/docs/ left the main branch on 30 Nov 2026: check out the
+full record 54a49b2f4681831acac82e00c3da69686288630e to run this example.)
 providers: anthropic (ANTHROPIC_API_KEY), openai (OPENAI_API_KEY, optional OPENAI_BASE_URL). No key is ever written to the run folder.
 """
 import argparse, csv, datetime as dt, gzip, hashlib, json, os, platform, re, shutil, sys, time

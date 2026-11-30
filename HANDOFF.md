@@ -18,6 +18,15 @@ handoff of 21 Nov with its later notes is in the full record ([`archive/README.m
    ([ADR-022](DECISIONS.md)). The single decision records ADR-001 to ADR-022 were replaced by one page,
    [`DECISIONS.md`](DECISIONS.md); a new method decision is a dated entry there.
 5. The website cbdcdataset.org is built from `site/` and deployed by MB from his computer.
+6. Audit A7b of the website and repository (30 Nov, [`docs/provenance/README.md`](docs/provenance/README.md) §6): the
+   headline numbers reproduce. Fixed after it: the replication scripts read the reducer's file, the site builder uses the
+   combination of `scripts/exploratory_two_of_three.py`, the rule of 24 Nov is no longer published, labels and links.
+   Then (MB, 30 Nov): the research script also writes the talk table and the PET observations that the site reads
+   (`build_results_site.py --exploratory <its --out folder>`; `--pack` is gone), `scripts/site/export_own_talk.py` writes
+   the paragraphs and `scripts/talk/l1_union.py` the L1 list; 17 measured documents got an exact official address
+   (`data/registry/SOURCE_URL_EXACT_2026-11-30.csv`, two have none); the Norges Bank texts stay in the history. Still
+   open: a worked replication example and the decision log points that MB and DS have to settle (A7b dispositions in the
+   project folder).
 
 ## 2. Waiting for the authors
 
