@@ -18,7 +18,6 @@
     var RULES = R.meta.rules || [{ key: "prov", label: "Provisional" }, { key: "strict", label: "Strict" }];
     var rule = RULES[0].key, RL = {};
     RULES.forEach(function (r) { RL[r.key] = r; });
-    $("rule").innerHTML = RULES.map(function (r, i) { return '<option value="' + S.esc(r.key) + '">' + S.esc(r.label + (i === 0 ? " (main reading)" : "")) + "</option>"; }).join("");
 
     function hyp() { S.views.hyp(R, rule, $("hyp")); }
     function glance() { S.views.glance(R, rule, $("glance"), { lb: LB }); }
@@ -45,7 +44,13 @@
           "<td>" + h + "</td></tr>";
       }).join("");
     }
-    $("rule").addEventListener("change", function () { rule = this.value; hyp(); glance(); paint(); });
+    function setRule(k) {
+      rule = k; S.views.ruleSwitchSet($("rulebar"), rule); $("rule-note").textContent = S.views.ruleNote(R, rule);
+      hyp(); glance(); paint();
+    }
+    S.views.ruleSwitch(R, $("rulebar"), rule, setRule);
+    $("rule-note").textContent = S.views.ruleNote(R, rule);
+    $("hyp").addEventListener("click", function (e) { var b = e.target.closest("button[data-k]"); if (b) setRule(b.getAttribute("data-k")); });
     $("glance").addEventListener("click", function (e) { var tr = e.target.closest("tr[data-id]"); if (tr) detail(tr.getAttribute("data-id")); });
     $("glance").addEventListener("keydown", function (e) { var tr = e.target.closest("tr[data-id]"); if (tr && e.key === "Enter") detail(tr.getAttribute("data-id")); });
     $("tier-filter").addEventListener("change", paint);

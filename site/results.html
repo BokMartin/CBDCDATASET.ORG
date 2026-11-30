@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy index · CBDC privacy dataset</title>
 <meta name="description" content="Stated-design privacy index of retail CBDC projects with intervals, privacy talk beside it, and the hypothesis much talk, few commitments (exploratory results).">
-<link rel="stylesheet" href="styles.css?v=20261130f">
+<link rel="stylesheet" href="styles.css?v=20261130g">
 </head>
 <body>
 <header class="site"></header>
@@ -16,15 +16,13 @@
 
   <h2>The hypothesis: much talk, few commitments</h2>
   <p class="small muted">Exploratory. The thresholds are in the <a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/docs/REGISTRATION_A_DRAFT_2026-11-23.md">draft Registration A §3</a>. The frame, the commitment rule, the index and the hypothesis were frozen on 23 November 2026, before the first production run. The rule that combines the three models was set on 30 November 2026, after the authors had seen the results. Much talk means own-voice privacy talk in at least two publications and at least 1 relevant sentence per 100. Few commitments means fewer than 2 of F1, F2, F4 and F7 committed. The hypothesis holds if at least 9 of the 16 core projects meet both at the least favourable reading (L), fails if at most 8 meet both at the most favourable reading (U), and is inconclusive otherwise. No significance test. Commitments are counted from the same cells as the index.</p>
+  <p class="rule-note" id="rule-note"></p>
   <div class="grid" id="hyp"></div>
 
   <h2>Projects</h2>
   <div class="toolbar">
     <div class="row" style="gap:12px">
-      <label class="f">Agreement of the three models<select id="rule">
-        <option value="prov">Provisional: one model gives a value, none contradicts it</option>
-        <option value="strict">Strict: all three models give the same value</option>
-      </select></label>
+      <div class="rulebar" id="rulebar"></div>
       <label class="f">Show<select id="tier-filter">
         <option value="core">Core (T1 and T2)</option>
         <option value="all">All projects</option>
@@ -63,14 +61,14 @@
   <h2>How to read this page</h2>
   <div class="narrow small">
   <p><b>Seven cells.</b> F1 the central bank can link an online payment to a person; F2 an intermediary can; F4 private offline payments are available; F7 a low-identity route (anonymous holding and paying); F8 identity is required at onboarding; F9 targeted re-identification is possible; F10 programmable restrictions. Less access, less identification and no re-identification mean more privacy. The four-cell variant uses F1, F2, F4 and F7. F3, the lawful access route, has no direction and is shown as a category.</p>
-  <p><b>Three models.</b> Each cell was read from the documents by three language models independently (Claude, GPT and DeepSeek). <i>Soft agreement</i>, the main reading: a cell has the value that at least two of the three models give. <i>Hard agreement</i>: a cell has a value only when all three models give the same one. The switch above the grid changes between them. The frame, the commitment rule, the index and the hypothesis were frozen on 23 November 2026, before the first production run. The rule that combines the three models was set on 30 November 2026, after the authors had seen the results. Neither reading is the rule frozen before the run (<a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/DECISIONS/ADR-012-audit-2026-11-22-A4b-dispositions.md">ADR-012</a> D2: all three agree, the evidence is documented and the quotation is located), which leaves far fewer cells with a value. Where documents disagree, the statement of the highest standing wins (endorsed or operational over considered or tested), and among statements of the same standing the newer document wins (<a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/scripts/extraction/reduce_v122.py">reduce_v122.py</a>, rule 4). The results are exploratory: the authors have not verified the cells against the sources.</p>
+  <p><b>Three models.</b> Each cell was read from the documents by three language models independently (Claude, GPT and DeepSeek). <i>Soft agreement</i>, the main reading: a cell has the value that at least two of the three models give. <i>Hard agreement</i>: a cell has a value only when all three models give the same one. The Soft and Hard buttons switch between them. The frame, the commitment rule, the index and the hypothesis were frozen on 23 November 2026, before the first production run. The rule that combines the three models was set on 30 November 2026, after the authors had seen the results. Neither reading is the rule frozen before the run (<a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/DECISIONS/ADR-012-audit-2026-11-22-A4b-dispositions.md">ADR-012</a> D2: all three agree, the evidence is documented and the quotation is located), which leaves far fewer cells with a value. Where documents disagree, the statement of the highest standing wins (endorsed or operational over considered or tested), and among statements of the same standing the newer document wins (<a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/scripts/extraction/reduce_v122.py">reduce_v122.py</a>, rule 4). The results are exploratory: the authors have not verified the cells against the sources.</p>
   <p><b>Talk.</b> Own-voice sentences about users' privacy per 100 eligible sentences of the project's evidence documents (lower and upper count); the share of them that state a mechanism or a decision; and how many of the six aspects with a design cell the project talks about without a commitment.</p>
   </div>
   <section id="provenance" class="narrow"></section>
 </main>
 <footer class="site"></footer>
-<script src="assets/site.js?v=20261130f"></script>
-<script src="assets/views.js?v=20261130f"></script>
-<script src="assets/results.js?v=20261130f"></script>
+<script src="assets/site.js?v=20261130g"></script>
+<script src="assets/views.js?v=20261130g"></script>
+<script src="assets/results.js?v=20261130g"></script>
 </body>
 </html>

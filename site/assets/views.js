@@ -15,6 +15,32 @@
     RULES.forEach(function (r) { RL[r.key] = r; });
     return { list: RULES, by: RL, main: RULES[0].key };
   };
+  /* cells with a value among the core projects under a reading (8 cells x 16 projects) */
+  V.coreDetermined = function (R, rule) {
+    var n = 0, all = 0;
+    R.projects.forEach(function (p) { if (p.masked || (p.tier !== "T1" && p.tier !== "T2")) return; GCOLS.forEach(function (f) { all++; if (p.cells[f][rule]) n++; }); });
+    return [n, all];
+  };
+  /* the soft/hard switch: one button per reading; onPick(key) redraws everything that depends on it */
+  V.ruleSwitch = function (R, el, rule, onPick) {
+    var RU = V.rules(R);
+    el.innerHTML = '<span class="rs-lab">Model agreement</span><span class="seg" role="group" aria-label="Model agreement">' + RU.list.map(function (r) {
+      var d = V.coreDetermined(R, r.key), short = r.label.split(":")[0];
+      return '<button type="button" data-k="' + S.esc(r.key) + '" aria-pressed="' + (r.key === rule) + '" title="' + S.esc(r.label + ". Core cells with a value: " + d[0] + " of " + d[1]) + '"><b>' + S.esc(short) + "</b><span>" + S.esc((r.label.split(":")[1] || "").trim()) + "</span></button>";
+    }).join("") + "</span>";
+    el.onclick = function (e) { var b = e.target.closest("button[data-k]"); if (b) onPick(b.getAttribute("data-k")); };
+  };
+  V.ruleSwitchSet = function (el, rule) { [].forEach.call(el.querySelectorAll("button[data-k]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-k") === rule); }); };
+  /* one sentence on what changes between the readings, with the numbers */
+  V.ruleNote = function (R, rule) {
+    var RU = V.rules(R), H = R.hypothesis;
+    if (RU.list.length < 2) return "";
+    var a = RU.list[0], b = RU.list[1], da = V.coreDetermined(R, a.key), db = V.coreDetermined(R, b.key);
+    var sa = a.label.split(":")[0], sb = b.label.split(":")[0];
+    return "You are looking at " + (rule === a.key ? sa : sb).toLowerCase() + ". " + sa + " keeps a value when at least two of the three models give it, " + sb.toLowerCase() + " only when all three do. " +
+      "Among the core projects " + da[0] + " of " + da[1] + " cells have a value under " + sa.toLowerCase() + " and " + db[0] + " under " + sb.toLowerCase() + "." +
+      (H[a.key] && H[b.key] ? " The lower bound of the hypothesis is L " + H[a.key].L + " under " + sa.toLowerCase() + " and L " + H[b.key].L + " under " + sb.toLowerCase() + ", because fewer committed cells remain when all three must agree." : "");
+  };
   V.sorted = function (R) { return R.projects.slice().sort(function (a, b) { return a.tier.localeCompare(b.tier) || a.name.localeCompare(b.name); }); };
 
   V.hyp = function (R, rule, el) {
@@ -28,11 +54,11 @@
     }
     el.innerHTML = RU.list.filter(function (r) { return H[r.key]; }).map(function (r) {
       var h = H[r.key], n = h.n;
-      return '<div class="card hcard' + (r.key === rule ? " on" : "") + '"><div class="small muted">' + S.esc(r.label) + (r.key === RU.main ? " · main reading" : "") + "</div>" +
-        '<div class="verdict v-' + h.verdict + '">' + VERDICT[h.verdict] + "</div>" +
+      return '<button type="button" class="card hcard' + (r.key === rule ? " on" : "") + '" data-k="' + S.esc(r.key) + '" aria-pressed="' + (r.key === rule) + '"><div class="small muted">' + S.esc(r.label) + (r.key === RU.main ? " · main reading" : "") + (r.key === rule ? ' <span class="hc-on">shown</span>' : ' <span class="hc-pick">click to show</span>') + "</div>" +
+        '<div class="hc-lu">L ' + h.L + ' <span>to</span> U ' + h.U + ' <span>of ' + n + '</span></div><div class="verdict v-' + h.verdict + '">' + VERDICT[h.verdict] + "</div>" +
         '<div class="lu" role="img" aria-label="L ' + h.L + ", U " + h.U + " of " + n + '"><span class="lu-range" style="left:' + (100 * h.L / n) + "%;width:" + (100 * (h.U - h.L) / n) + '%"></span><span class="lu-maj" style="left:' + (100 * 8.5 / n) + '%"><i>9 of ' + n + "</i></span>" +
         '<span class="lu-tick" style="left:' + (100 * h.L / n) + '%">L ' + h.L + '</span><span class="lu-tick" style="left:' + (100 * h.U / n) + '%">U ' + h.U + "</span></div>" +
-        '<div class="lu-axis"><span>0</span><span>' + n + " core projects</span></div></div>";
+        '<div class="lu-axis"><span>0</span><span>' + n + " core projects</span></div></button>";
     }).join("");
   };
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CBDC privacy dataset</title>
 <meta name="description" content="What the official documents of 44 retail CBDC projects say about users' privacy, coded cell by cell by three language models. Exploratory results, open method, and code to repeat the test with your own model.">
-<link rel="stylesheet" href="styles.css?v=20261130f">
+<link rel="stylesheet" href="styles.css?v=20261130g">
 </head>
 <body class="home">
 <header class="site"></header>
@@ -20,6 +20,7 @@
 </section>
 <nav class="secnav" aria-label="Sections of this page"><div class="in">
   <a href="#s-map">Status map</a><a href="#s-index">Privacy index</a><a href="#s-cells">Cell by cell</a><a href="#s-hist">Cell history</a><a href="#s-pets">PETs</a><a href="#s-use">Use the data</a>
+  <div class="rulebar" id="rulebar"></div>
 </div></nav>
 <main id="main" class="home-main">
   <div class="note"><strong>Exploratory.</strong> Three language models read every document. The main reading, soft agreement, keeps a value when at least two of them give it. Hard agreement keeps it only when all three do. The frame, the commitment rule, the index and the hypothesis were frozen on 23 November 2026, before the first production run. The rule that combines the three models was set on 30 November 2026, after the authors had seen the results. The authors have not checked the cells against the sources. You can <a href="replicate.html">check them with your own model</a>.</div>
@@ -37,7 +38,8 @@
     <p class="sec-k">02 · Privacy index</p>
     <h2>Privacy index per project</h2>
     <p class="sec-lead">Seven design questions, each answered from the documents. F1 and F2 ask whether the central bank or an intermediary can link a payment to a person. F4 asks whether there is a private offline mode, and F7 whether there is a route with little identification. F8 asks whether a wallet needs ID, F9 whether a person can be re-identified, and F10 whether money can be programmed. Blue means more privacy, orange less. The index is the mean of the seven answers, from 0 to 1. A question the documents leave open counts 0 for the lower bound and 1 for the upper bound, so the index is an interval.</p>
-    <div class="toolbar"><label class="f">Agreement of the three models<select id="rule"></select></label><div class="dlslot" id="dl-index"></div></div>
+    <p class="rule-note" id="rule-note"></p>
+    <div class="toolbar"><div class="dlslot" id="dl-index"></div></div>
     <div id="index-fig">
     <div class="glance-legend small" aria-hidden="true">
       <span><i class="gc g-pro3"></i>more privacy, 3 of 3 models</span><span><i class="gc g-pro"></i>more privacy, 2 of 3</span>
@@ -112,8 +114,8 @@
   <section id="provenance" class="narrow"></section>
 </main>
 <footer class="site"></footer>
-<script src="assets/site.js?v=20261130f"></script>
-<script src="assets/views.js?v=20261130f"></script>
+<script src="assets/site.js?v=20261130g"></script>
+<script src="assets/views.js?v=20261130g"></script>
 <script>
 (function () {
   "use strict";
@@ -129,14 +131,19 @@
     $("stats").innerHTML = stats.map(function (s) { return "<div><b>" + S.fmt(s[0]) + "</b><span>" + s[1] + "</span></div>"; }).join("");
     S.provenance(R.meta);
     var RU = S.views.rules(R), rule = RU.main;
-    $("rule").innerHTML = RU.list.map(function (x, i) { return '<option value="' + S.esc(x.key) + '">' + S.esc(x.label + (i === 0 ? " (main reading)" : "")) + "</option>"; }).join("");
     function draw() {
       S.views.glance(R, rule, $("glance"), { link: true, lb: LB });
       S.views.hyp(R, rule, $("hyp"));
       S.views.balance(R, rule, $("bal-core"), ["T1", "T2"]);
       S.views.balance(R, rule, $("bal-t3"), ["T3"]);
     }
-    $("rule").addEventListener("change", function () { rule = this.value; draw(); });
+    function setRule(k) {
+      rule = k; S.views.ruleSwitchSet($("rulebar"), rule); $("rule-note").textContent = S.views.ruleNote(R, rule);
+      $("pet-minm").value = rule === "strict" ? "3" : "2"; pmx(); draw();
+    }
+    S.views.ruleSwitch(R, $("rulebar"), rule, setRule);
+    $("rule-note").textContent = S.views.ruleNote(R, rule);
+    $("hyp").addEventListener("click", function (e) { var b = e.target.closest("button[data-k]"); if (b) setRule(b.getAttribute("data-k")); });
     $("glance").addEventListener("click", function (e) { var tr = e.target.closest("tr[data-id]"); if (tr && !e.target.closest("a")) location.href = "results.html#" + tr.getAttribute("data-id"); });
     draw();
     var tiers = {}; PP.projects.forEach(function (p) { tiers[p.code] = p.tier; });

@@ -365,3 +365,25 @@ a.card.use span { color: var(--ink-2); font-size: .93rem; }
 .lb-gen { background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--line); }
 .lb-conf { background: repeating-linear-gradient(45deg, var(--surface-2) 0 4px, transparent 4px 8px); border: 1px dashed var(--line); color: var(--muted); }
 .lbn { display: block; font-size: .7rem; color: var(--muted); margin-top: 2px; white-space: nowrap; }
+
+/* soft/hard switch */
+.rulebar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rs-lab { font-size: .8rem; color: var(--muted); font-weight: 600; }
+.seg { display: inline-flex; border: 1px solid var(--accent); border-radius: 8px; overflow: hidden; }
+.seg button { font: inherit; border: 0; background: var(--surface); color: var(--ink); padding: 5px 12px; cursor: pointer; text-align: left; line-height: 1.15; }
+.seg button + button { border-left: 1px solid var(--accent); }
+.seg button b { display: block; font-size: .86rem; }
+.seg button span { display: block; font-size: .72rem; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.seg button[aria-pressed="true"] span { color: rgba(255,255,255,.85); }
+.rule-note { margin: 8px 0 14px; padding: 10px 14px; border-left: 4px solid var(--accent); background: var(--surface); border-radius: 0 6px 6px 0; font-size: .92rem; }
+button.hcard { font: inherit; color: inherit; text-align: left; width: 100%; cursor: pointer; }
+button.hcard:not(.on) { opacity: .62; }
+button.hcard:not(.on):hover { opacity: .9; }
+.hcard.on { border-width: 2px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent); }
+.hc-on { background: var(--accent); color: #fff; border-radius: 4px; padding: 0 6px; font-size: .72rem; }
+.hc-pick { color: var(--accent); font-size: .72rem; }
+.hc-lu { font-size: 1.9rem; font-weight: 800; line-height: 1.1; margin: 6px 0 0; }
+.hc-lu span { font-size: .9rem; font-weight: 500; color: var(--muted); }
+.secnav .in { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; }
+.secnav .rulebar { margin-left: auto; }
