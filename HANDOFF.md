@@ -18,6 +18,12 @@ handoff of 21 Nov with its later notes is in the full record ([`archive/README.m
    ([ADR-022](DECISIONS.md)). The single decision records ADR-001 to ADR-022 were replaced by one page,
    [`DECISIONS.md`](DECISIONS.md); a new method decision is a dated entry there.
 5. The website cbdcdataset.org is built from `site/` and deployed by MB from his computer.
+6. Audit A7b of the website and repository (30 Nov, [`docs/provenance/README.md`](docs/provenance/README.md) §6): the
+   headline numbers reproduce. Fixed after it: the replication scripts read the reducer's file, the site builder uses the
+   combination of `scripts/exploratory_two_of_three.py` (it now needs `--exploratory PROJECTS_two_of_three.csv`), the rule
+   of 24 Nov is no longer published, labels and links. Still open from it: a worked replication example, the talk and PET
+   tables of `--pack` and the L1 union still have no generator in the repository, document URLs for 17 measured documents
+   (home page only), and the decision log points that MB and DS have to settle (A7b dispositions in the project folder).
 
 ## 2. Waiting for the authors
 

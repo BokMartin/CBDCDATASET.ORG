@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Method · CBDC privacy dataset</title>
 <meta name="description" content="How the CBDC privacy dataset is built: source rule, two layers, checks, and what it will not claim.">
-<link rel="stylesheet" href="styles.css?v=20261130i">
+<link rel="stylesheet" href="styles.css?v=20261130j">
 </head>
 <body>
 <header class="site"></header>
@@ -17,7 +17,7 @@
 </div>
 <ol class="flow" aria-label="Steps of the method">
   <li><b>Frame</b><span>44 retail CBDC projects, one per jurisdiction, the euro area as one</span></li>
-  <li><b>Documents</b><span>only the competent body's own publications, each decided by an author</span></li>
+  <li><b>Documents</b><span>only the competent body's own publications; every evidence document confirmed by an author</span></li>
   <li><b>Sentences</b><span>text split into units before any model sees it</span></li>
   <li><b>Talk</b><span>which sentences speak about users' privacy, in whose voice</span></li>
   <li><b>Cells</b><span>ten design questions, each value with a quotation and page</span></li>
@@ -39,7 +39,7 @@
 <p>Rule: <a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/docs/SOURCE_RULE_D1.md">SOURCE_RULE_D1</a>. The search for missing documents was run for every project with the same rule.</p>
 <h2>Two layers, kept apart</h2>
 <p><b>Talk.</b> Every statement in a project's own documents about users' privacy, identifiability or access to their data, split into sentence units before any model sees them and labelled by aspect and voice.</p>
-<p><b>Commitment.</b> Ten design features, for example whether the central bank can link a payment to a person. A feature counts only when the competent body has decided it or the system runs it, and each value has a quotation with its page. Silence is never read as a commitment.</p>
+<p><b>Commitment.</b> Ten design features, for example whether the central bank can link a payment to a person. A feature counts as a commitment only when the competent body has decided it or the system runs it, and each value has a quotation with its page. The stated-design index also uses features that are only considered: they narrow its interval but are never a commitment. Silence is never read as a commitment.</p>
 <h2>Languages</h2>
 <p>Documents not in English are read in the issuer's own English edition where one exists, otherwise in a machine translation made through a provider's API with a full run record. We translated documents of the projects that had five or more evidence publications on 10 November 2026. Seven translated documents belong to three projects that have fewer today. Translated text counts as different from the original only where a word that sets the weight of a statement changed, such as could and will, or where a passage was paired with the wrong one.</p>
 <h2>Checks</h2>
@@ -49,6 +49,6 @@
 </div>
 </main>
 <footer class="site"></footer>
-<script src="assets/site.js?v=20261130i"></script>
+<script src="assets/site.js?v=20261130j"></script>
 </body>
 </html>

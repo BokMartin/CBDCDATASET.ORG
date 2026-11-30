@@ -15,7 +15,7 @@
   Promise.all([S.get("assets/results.json"), S.get("assets/legal_basis.json").catch(function () { return null; })]).then(function (rr) {
     var R = rr[0], L = rr[1], LB = S.views.lbMap(L);
     S.prelim(R.meta); S.provenance(R.meta);
-    var RULES = R.meta.rules || [{ key: "prov", label: "Provisional" }, { key: "strict", label: "Strict" }];
+    var RULES = R.meta.rules || [{ key: "maj", label: "Soft agreement: at least two of three models" }, { key: "strict", label: "Hard agreement: all three models" }];
     var rule = RULES[0].key, RL = {};
     RULES.forEach(function (r) { RL[r.key] = r; });
 

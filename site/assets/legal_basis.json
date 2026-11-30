@@ -2,8 +2,8 @@
  "meta": {
   "title": "Legal basis of retail CBDC projects (exploratory)",
   "as_of": "2026-11-30",
-  "method": "Each model searched the web for official legal sources (constitution, statutes, official gazette, central bank and ministry sites, EUR-Lex and the Council register) under one fixed prompt (v0.3; B01 on v0.2) and reported seven fields with verbatim quotes. Every quote was checked automatically against the page it cites, without bypassing bot protection.",
-  "rule": "A field takes a value where at least 2 of 3 models agree. Otherwise the field shows 'Models disagree'. 'agreed_verified' means at least one agreeing model's quote was found on the cited official page.",
+  "method": "Each model searched the web for official legal sources (constitution, statutes, official gazette, central bank and ministry sites, EUR-Lex and the Council register) under one fixed prompt (v0.3; B01 on v0.2) and reported seven fields with verbatim quotes. Each quote was looked up automatically in the text of the web page or PDF it cites, without bypassing bot protection. The check covers the whole document: it does not test the PDF page a model names, and parts of a quote separated by an ellipsis are found one by one. A quote found is not a check of the legal reading.",
+  "rule": "A field takes a value where at least 2 of 3 models agree. Otherwise the field shows 'Models disagree'. 'agreed_verified' means at least one agreeing model's quote was found in the cited official document (the page is not checked).",
   "models": {
    "claude": "Claude (Anthropic): B01 in a claude.ai chat, B02-B11 in a Claude session without API",
    "deepseek": "deepseek-v4-pro via API with web search",

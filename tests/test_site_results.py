@@ -46,13 +46,13 @@ def test_index_definition_and_hypothesis():
     h = r["hypothesis"]
     assert h["n"] == 16
     if h["withheld"]:
-        assert h["verdict"] is None and "prov" not in h and "strict" not in h
+        assert h["verdict"] is None and "maj" not in h and "strict" not in h
     for p in r["projects"]:
         if p.get("masked"):
             continue
         for lo, hi in (p["talk"]["h"].values() if p.get("talk") else ()):
             assert hi or not lo  # meeting both at the lower reading implies the upper
-        for k in ("prov", "strict", "prov4"):
+        for k in ("maj", "strict", "maj4", "strict4"):
             lo, hi = p["index"][k]
             assert 0 <= lo <= hi <= 1
 
@@ -91,9 +91,9 @@ def test_main_reading_is_two_of_three():
     assert r["meta"]["rules"][0]["key"] == "maj"
     cm = {"claude": {"X": {"cells": {"F1": {"value": "no"}}}}, "sol62": {"X": {"cells": {"F1": {"value": "no"}}}},
           "deepseek": {"X": {"cells": {"F1": {"value": "yes"}}}}}
-    assert b.combine(cm, "X", "F1", "maj") == "no" and b.combine(cm, "X", "F1", "strict") == "" and b.combine(cm, "X", "F1", "prov") == ""
+    assert b.combined(cm, "X", "maj")["F1"]["value"] == "no" and b.combined(cm, "X", "strict")["F1"]["value"] == ""
     cm["sol62"]["X"]["cells"]["F1"]["value"] = ""
-    assert b.combine(cm, "X", "F1", "maj") == ""
+    assert b.combined(cm, "X", "maj")["F1"]["value"] == ""
     for p in r["projects"]:
         if not p.get("masked"):
             assert all(k in p["index"] for k in ("maj", "maj4", "det_maj"))

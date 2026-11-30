@@ -59,7 +59,13 @@ def main(argv=None):
     ap.add_argument("--max-usd", type=float, help="spending cap; without it the paid run and the reducer are left out")
     ap.add_argument("--execute", action="store_true", help="run the commands instead of printing them")
     a = ap.parse_args(argv)
+    a.work = os.path.abspath(a.work)
+    if a.work == ROOT or a.work.startswith(ROOT + os.sep):
+        raise SystemExit("--work is inside the repository; the answers and cells carry source text (use e.g. ../work)")
     cmds = commands(a)
+    if a.execute:
+        os.makedirs(os.path.join(a.work, "jobs"), exist_ok=True)
+        os.makedirs(os.path.join(a.work, "cells"), exist_ok=True)
     for c in cmds:
         print("$ " + " ".join(shlex.quote(x) for x in c), flush=True)
         if a.execute:

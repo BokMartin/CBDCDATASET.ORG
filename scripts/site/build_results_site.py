@@ -5,8 +5,12 @@ the authors decide the combination rule of ADR-018 and lock the verification of 
 stay as they are.
 
 Inputs are files outside the repository, because the model outputs hold source text (ADR-014, REDUCER_REPAIR_2026-11-26):
-  --cells DIR      cells_claude.json, cells_sol62.json, cells_deepseek.json (scripts/extraction/reduce_v122.py output)
+  --cells DIR      cells_claude.json, cells_sol62.json, cells_deepseek.json (scripts/extraction/reduce_v122.py output: the
+                   file it writes, {"requests": [...], "projects": {...}}, or the bare map of projects)
   --pack DIR       results files: CBDC_privacy_talk_hypothesis_*.csv, CBDC_PET_observations_*.csv
+  --exploratory F  PROJECTS_two_of_three.csv of scripts/exploratory_two_of_three.py: the upper count of publications with
+                   talk (own talk or a unit without a majority) for the upper reading of the hypothesis; the talk counts of
+                   --pack must equal its counts
   --history DIR    CBDC_cell_history_all_projects_*.csv, CBDC_change_log_*.csv (scripts/site/build_cell_history.py)
   --paragraphs F   optional: relevant own-voice units (project, doc_key, page_index, unit_id, aspect, voice, basis, decision, text)
   --status TEXT    what the results are, shown on every page (default: preliminary model output, not verified by the authors)
@@ -16,19 +20,22 @@ Inputs are files outside the repository, because the model outputs hold source t
 
 Rules kept here, not on the pages:
   * Index: scripts/derive_index.py (mean of seven cells F1, F2, F4, F7, F8, F9, F10 as an interval; four-cell variant;
-    F3 a category; ADR-012 D4). Combination of the three models: the readings of RULES, first
-    at least two of the three (the reading of the exploratory results, MB and DS 30 Nov 2026), then all three, and one model
-    with none contradicting (the rules of the results package of 24 Nov).
+    F3 a category; ADR-012 D4). Combination of the three models: the readings of RULES, at least two of the three (the
+    reading of the exploratory results, MB and DS 30 Nov 2026) and all three. The vote, the commitment and the hypothesis
+    are the functions of scripts/exploratory_two_of_three.py, so the site and the research tables cannot differ (audit A7b
+    §16). The reading "one model, none contradicting" of 24 Nov is no longer written (audit A7b §5).
   * Quotes: short quotations only, with the document and the page (MB, 27 Nov 2026; ADR-019). A quote is cut at QUOTE_MAX
     characters, at a sentence or word boundary, and always links to the issuer's own document.
-  * Hypothesis (Registration A §3) from the same cells as the index: C_p counts protective committed cells among F1, F2,
-    F4, F7 (derive_index.committed, for every model giving the combined value); lower reading counts an undetermined cell as
-    committed and a unit without a majority as not relevant, upper the reverse. T_p: own-voice talk in at least two
-    publications and at least 1 relevant unit per 100 eligible. No verdict is written while a core project is withheld or
+  * Hypothesis (Registration A §3) from the same cells as the index: C_p counts protective cells among F1, F2, F4, F7 that
+    at least two models give with cells passing rule C (derive_index.committed); F4 "n.a." (an adopted exclusion of offline)
+    is determined, not committed. The lower reading counts an undetermined cell as committed and a unit without a majority
+    as not relevant, upper the reverse. T_p: own-voice talk in at least two publications and at least 1 relevant unit per
+    100 eligible (upper: publications with own talk or a unit without a majority). No verdict is written while a core project is withheld or
     the combination rule is undecided (ADR-018): only the per-project flags of the projects shown.
   * No ordering by value is written into the data; the pages list by tier and name.
 
-usage: build_results_site.py --cells DIR --pack DIR --history DIR [--paragraphs F] --source commit=... --source tag=...
+usage: build_results_site.py --cells DIR --pack DIR --exploratory PROJECTS_two_of_three.csv --history DIR [--paragraphs F]
+       --source freeze=<commit> ...
 """
 import argparse
 import csv
@@ -42,6 +49,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import derive_index as di  # noqa: E402
+import exploratory_two_of_three as x2  # noqa: E402
 
 OUT = os.path.join(ROOT, "site", "assets")
 MODELS = [("claude", "Claude"), ("sol62", "GPT (sol)"), ("deepseek", "DeepSeek")]
@@ -52,9 +60,10 @@ STATUS = "Exploratory results: output of three language models combined by a sta
 # Readings of the three models, the first is the one the pages open with (MB and DS, 30 Nov 2026: exploratory results where
 # at least two of the three models agree). The others are shown beside it as sensitivity.
 RULES = [("maj", "Soft agreement: at least two of three models", "a cell has the value that at least two of the three models give"),
-         ("strict", "Hard agreement: all three models", "a cell has a value only when all three models give the same value"),
-         ("prov", "One model, none contradicting", "a cell has a value when at least one model gives it and no model gives another")]
-SHOWN_RULES = ("maj", "strict")  # the two readings the site offers (MB, 30 Nov 2026); "prov" stays in the data as sensitivity
+         ("strict", "Hard agreement: all three models", "a cell has a value only when all three models give the same value")]
+SHOWN_RULES = ("maj", "strict")  # the two readings the site offers (MB, 30 Nov 2026)
+X2_RULE = {"maj": "two", "strict": "three"}  # the same readings in scripts/exploratory_two_of_three.py
+X2_MODEL = {"claude": "Claude", "sol62": "Sol", "deepseek": "DeepSeek"}
 MANIFEST = os.path.join(ROOT, "data", "units", "UNITS_MANIFEST_2026-11-23b.csv")
 PET_PAPER = {"title": "Nijsse, J. and Pinto, A. (2026). Central Bank Digital Currencies: Where is the Privacy, Technology, and Anonymity? arXiv:2602.23659v2.",
              "url": "https://arxiv.org/abs/2602.23659"}
@@ -97,17 +106,18 @@ def iv(x):
     return [round(x["lower"], 4), round(x["upper"], 4)]
 
 
-def combine(cells_by_model, p, f, rule):
-    """Combined value of cell f of project p under a reading of RULES (True/False kept for strict/provisional)."""
-    rule = {True: "strict", False: "prov"}.get(rule, rule)
-    vs = [((cells_by_model[k].get(p) or {}).get("cells", {}).get(f) or {}).get("value") or "" for k, _ in MODELS]
-    nz = {v for v in vs if v}
-    if rule == "strict":
-        return vs[0] if len(set(vs)) == 1 and vs[0] else ""
-    if rule == "maj":
-        best = max(nz, key=vs.count, default="")
-        return best if best and vs.count(best) * 2 > len(vs) else ""
-    return next(iter(nz)) if len(nz) == 1 else ""
+def projects_of(data):
+    """The projects of a cells file: reduce_v122.py writes {"requests": [...], "projects": {...}}; older files are the bare map."""
+    if isinstance(data, dict) and isinstance(data.get("projects"), dict) and "requests" in data:
+        return data["projects"]
+    return data
+
+
+def combined(cells_by_model, p, rule):
+    """Combined cells of project p under a reading of RULES, by scripts/exploratory_two_of_three.py combine(): per cell
+    value ('' when undetermined or n.a.), vote, agreement and committed."""
+    red = {X2_MODEL[k]: {p: cells_by_model[k].get(p) or {"cells": {}}} for k, _ in MODELS}
+    return x2.combine(red, p, X2_RULE[rule])
 
 
 def agreement(vals):
@@ -119,21 +129,16 @@ def agreement(vals):
     return "all3" if len(nz) == 3 else "partial"
 
 
-def hypothesis_flags(cells_by_model, p, talk_row, strict):
-    """[lower, upper] for 'meets both' (Registration A §3), from the combined cells and the talk counts."""
+def talk_flags(talk_row, pubs_upper):
+    """T_p lower and upper (Registration A §3), as talk_counts() of scripts/exploratory_two_of_three.py."""
     el, own, nm, pb = (int(talk_row[k]) for k in ("eligible_sentences", "own_voice_relevant", "no_majority", "publications_with_own_talk"))
-    tl = pb >= 2 and el > 0 and own * 100 / el >= 1
-    tu = pb >= 2 and el > 0 and (own + nm) * 100 / el >= 1
-    com = und = 0
-    for f in di.CORE4:
-        v = combine(cells_by_model, p, f, strict)
-        if not v:
-            und += 1
-            continue
-        cs = [((cells_by_model[k].get(p) or {}).get("cells", {}).get(f) or {}) for k, _ in MODELS]
-        if v == di.PROTECTIVE[f] and all(di.committed(c, f) for c in cs if c.get("value") == v):
-            com += 1
-    return [bool(tl and com + und < 2), bool(tu and com < 2)], com
+    return {"T_lower": pb >= 2 and el > 0 and own * 100 / el >= 1, "T_upper": pubs_upper >= 2 and el > 0 and (own + nm) * 100 / el >= 1}
+
+
+def hypothesis_flags(comb, talk_row, pubs_upper):
+    """[lower, upper] for 'meets both' (Registration A §3) and the protective commitments among F1, F2, F4, F7."""
+    lo, hi, com, _ = x2.hypothesis(comb, talk_flags(talk_row, pubs_upper))
+    return [bool(lo), bool(hi)], com
 
 
 def build(a):
@@ -157,7 +162,7 @@ def build(a):
     cells = {}
     for k, _ in MODELS:
         f = os.path.join(a.cells, f"cells_{k}.json")
-        cells[k] = json.load(open(f, encoding="utf-8"))
+        cells[k] = projects_of(json.load(open(f, encoding="utf-8")))
         inputs[os.path.basename(f)] = sha(f)
     talk_f = one(a.pack, "CBDC_privacy_talk_hypothesis_*.csv")
     pet_f = one(a.pack, "CBDC_PET_observations_*.csv")
@@ -166,6 +171,14 @@ def build(a):
     for f in (talk_f, pet_f, hist_f, log_f):
         inputs[os.path.basename(f)] = sha(f)
     talk = {r["project"]: r for r in rows(talk_f)}
+    inputs[os.path.basename(a.exploratory)] = sha(a.exploratory)
+    pubs_upper = {}
+    for r in rows(a.exploratory):
+        t = talk.get(r["project"])
+        if t and [t[k] for k in ("eligible_sentences", "own_voice_relevant", "no_majority", "publications_with_own_talk")] != \
+                [r[k] for k in ("talk_eligible", "talk_own", "talk_nomaj", "talk_pubs")]:
+            raise SystemExit(f"{r['project']}: talk counts of --pack and --exploratory differ")
+        pubs_upper[r["project"]] = int(r["talk_pubs_upper"])
     pet_csv = rows(pet_f)
     families = {r["code"]: r["family"] for r in pet_csv}
     mlabel = {"Claude": "claude", "Sol": "sol62", "DeepSeek": "deepseek"}
@@ -186,7 +199,8 @@ def build(a):
         for k, label in MODELS:
             c = (cells[k].get(p) or {}).get("cells", {})
             per_model[k] = iv(di.axis1(c))
-        C = {r: {f: {"value": combine(cells, p, f, r)} for f in CELLS8 if combine(cells, p, f, r)} for r, _, _ in RULES}
+        CB = {r: combined(cells, p, r) for r, _, _ in RULES}
+        C = {r: {f: {"value": CB[r][f]["value"]} for f in CELLS8 if CB[r][f]["value"]} for r in CB}
         X = {r: di.axis1(C[r]) for r in C}
         X4 = {r: di.axis1(C[r], cells_used=di.CORE4) for r in C}
         for f in CELLS8:
@@ -202,7 +216,7 @@ def build(a):
         t = talk.get(p)
         talk_out = None
         if t:
-            HF = {r: hypothesis_flags(cells, p, t, r) for r in C}
+            HF = {r: hypothesis_flags(CB[r], t, pubs_upper[p]) for r in CB}
             talk_out = {"eligible": int(t["eligible_sentences"]), "own": int(t["own_voice_relevant"]), "nomaj": int(t["no_majority"]),
                         "per100": [float(t["per100_lower"]), float(t["per100_upper"])], "pubs": int(t["publications_with_own_talk"]),
                         "mech": float(t["mechanism_share"]) if t["mechanism_share"] else None,
@@ -303,6 +317,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cells", required=True)
     ap.add_argument("--pack", required=True)
+    ap.add_argument("--exploratory", required=True, help="PROJECTS_two_of_three.csv of scripts/exploratory_two_of_three.py")
     ap.add_argument("--history", required=True)
     ap.add_argument("--paragraphs")
     ap.add_argument("--status")
