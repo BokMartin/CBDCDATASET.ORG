@@ -19,11 +19,12 @@
   function init(PP, DD, world, RR) {
     var IX = {}; if (RR) RR.projects.forEach(function (x) { IX[x.id] = x; });
     if (RR) S.prelim(RR.meta);
+    var RK = RR && RR.meta.rules ? RR.meta.rules[0].key : "prov", RLAB = RR && RR.meta.rules ? RR.meta.rules[0].label.toLowerCase() : "provisional reading";
     var meta = PP.meta, projects = PP.projects, docs = DD.documents;
     var P = {}, byGeo = {};
     projects.forEach(function (p) { P[p.code] = p; p.geo.forEach(function (g) { byGeo[g] = p; }); });
     var frame = projects.filter(function (p) { return p.frame; });
-    $("as-of").innerHTML = "<strong>Corpus as of " + meta.as_of + "; official status as documented up to " + meta.status_as_of + ".</strong>" + (RR ? " The privacy index is preliminary model output, not yet verified by the authors." : "");
+    $("as-of").innerHTML = "<strong>Corpus as of " + meta.as_of + "; official status as documented up to " + meta.status_as_of + ".</strong>" + (RR ? " The privacy index is exploratory: three models, at least two agreeing, not checked by the authors against the sources." : "");
 
     var years = [];
     frame.forEach(function (p) { Object.keys(p.ev_by_year).forEach(function (y) { years.push(+y); }); });
@@ -42,14 +43,14 @@
       if (state.mode === "status") return (S.STATUS[p.status] || S.STATUS.NA)[1];
       if (state.mode === "docs") return DOC_COL[bin(pubsUpTo(p, state.year))];
       if (state.mode === "tier") return (TIER[p.tier] || TIER.T3)[1];
-      if (state.mode === "index") { var x = IX[p.code]; if (!x || x.masked) return DOC_COL[0]; var m = (x.index.prov[0] + x.index.prov[1]) / 2; for (var i = 0; i < IX_BINS.length; i++) if (m < IX_BINS[i][1]) return IX_BINS[i][2]; return DOC_COL[0]; }
+      if (state.mode === "index") { var x = IX[p.code]; if (!x || x.masked) return DOC_COL[0]; var m = (x.index[RK][0] + x.index[RK][1]) / 2; for (var i = 0; i < IX_BINS.length; i++) if (m < IX_BINS[i][1]) return IX_BINS[i][2]; return DOC_COL[0]; }
       return p.ev_years.length ? FIRST(p.ev_years[0]) : DOC_COL[0];
     }
     function label(p) {
       if (state.mode === "status") return (S.STATUS[p.status] || S.STATUS.NA)[0];
       if (state.mode === "docs") { var n = pubsUpTo(p, state.year); return n + " evidence publication" + (n === 1 ? "" : "s") + " up to " + state.year; }
       if (state.mode === "tier") return S.tierLabel(p.tier);
-      if (state.mode === "index") { var x = IX[p.code]; if (x && x.masked) return "privacy index withheld until the authors' verification"; return x ? "privacy index " + x.index.prov[0].toFixed(2) + (x.index.prov[1] !== x.index.prov[0] ? " to " + x.index.prov[1].toFixed(2) : "") + " (preliminary)" : "no index (no readable text)"; }
+      if (state.mode === "index") { var x = IX[p.code]; if (x && x.masked) return "privacy index withheld until the authors' verification"; return x ? "privacy index " + x.index[RK][0].toFixed(2) + (x.index[RK][1] !== x.index[RK][0] ? " to " + x.index[RK][1].toFixed(2) : "") + " (exploratory)" : "no index (no readable text)"; }
       return p.ev_years.length ? "first evidence publication " + p.ev_years[0] : "no evidence publication";
     }
 
@@ -108,7 +109,7 @@
         items = DOC_BINS.map(function (b, i) { return [DOC_COL[i], b[2] + " (" + cnt[i] + ")"]; });
       } else if (state.mode === "index") {
         items = IX_BINS.map(function (b) { return [b[2], b[0].toFixed(1) + " to " + Math.min(b[1], 1).toFixed(1)]; }).concat([[DOC_COL[0], "no index, or withheld until verification"]]);
-        items.push(["transparent", "middle of the interval, provisional reading; preliminary, not a ranking"]);
+        items.push(["transparent", "middle of the interval, " + RLAB + "; exploratory, not a ranking"]);
       } else if (state.mode === "tier") {
         items = ["T1", "T2", "T3"].map(function (t) { return [TIER[t][1], TIER[t][0] + " (" + frame.filter(function (p) { return p.tier === t; }).length + ")"]; });
       } else {
@@ -149,7 +150,7 @@
         (p.status_url ? ' · <a href="' + S.esc(p.status_url) + '" target="_blank" rel="noopener">source ↗</a>' : "") + "</p>" +
         (p.members.length ? "<p class='small muted'>One project for " + p.members.length + " member states; documents of the ECB and of national central banks of the euro area belong to it.</p>" : "") +
         (IX[p.code] && IX[p.code].masked ? "<div class='card' style='padding:10px;margin:10px 0'><div class='small muted'>Privacy index</div>Withheld until the authors' verification.</div>" : "") +
-        (IX[p.code] && !IX[p.code].masked ? "<div class='card' style='padding:10px;margin:10px 0'><div class='small muted'>Privacy index, preliminary</div>provisional " + S.ivbar(IX[p.code].index.prov) + "<br>strict " + S.ivbar(IX[p.code].index.strict) + "<div class='small' style='margin-top:6px'><a href='results.html#" + p.code + "'>Cells and quotations</a> · <a href='cells.html#" + p.code + "'>history of the cells</a> · <a href='pets.html'>PETs</a></div></div>" : "") +
+        (IX[p.code] && !IX[p.code].masked ? "<div class='card' style='padding:10px;margin:10px 0'><div class='small muted'>Privacy index, exploratory (" + S.esc(RLAB) + ")</div>" + S.ivbar(IX[p.code].index[RK]) + "<div class='small' style='margin-top:6px'><a href='results.html#" + p.code + "'>Cells and quotations</a> · <a href='cells.html#" + p.code + "'>history of the cells</a> · <a href='pets.html'>PETs</a></div></div>" : "") +
         bars + spark + en +
         (ev.length ? "<h3>Evidence publications</h3><ul class='plain doclist'>" + ev.slice(0, 8).map(function (d) {
           return "<li><span class='muted'>" + (d.y || "n.d.") + "</span> " + (d.u ? '<a href="' + S.esc(d.u) + '" target="_blank" rel="noopener">' + S.esc(d.t) + "</a>" : S.esc(d.t)) + "</li>";

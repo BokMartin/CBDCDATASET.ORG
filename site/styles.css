@@ -259,3 +259,10 @@ blockquote { margin: 4px 0 2px; padding: 4px 10px; border-left: 3px solid var(--
 .glance-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .glance-legend .gc { display: inline-block; width: 22px; min-height: 14px; height: 14px; padding: 0; }
 .gtable th.gp { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+/* replicate.html: the pipeline as a row of steps */
+.flow { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; padding: 0; margin: 12px 0 28px; }
+.flow li { counter-increment: step; position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 34px 12px 12px; box-shadow: var(--shadow); }
+.flow li::before { content: counter(step); position: absolute; top: 8px; left: 12px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: .75rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.flow li b { display: block; }
+.flow li span { display: block; font-size: .85rem; color: var(--muted); line-height: 1.3; margin-top: 2px; }
+pre { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: .82rem; }

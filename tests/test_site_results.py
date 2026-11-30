@@ -79,3 +79,20 @@ def test_projects_under_verification_are_withheld():
 def test_pet_mentions_have_a_page():
     obs = [o for x in load("pets.json")["rows"] for o in x["obs"]]
     assert obs and all(o["doc"] and o["doc"]["pg"] for o in obs if o["doc"] and o["doc"]["u"].lower().split("?")[0].endswith(".pdf"))
+
+
+def test_main_reading_is_two_of_three():
+    """MB and DS, 30 Nov 2026: exploratory results where at least two of the three models agree."""
+    import sys
+    sys.path.insert(0, os.path.join(ROOT, "scripts", "site"))
+    import build_results_site as b
+    r = load("results.json")
+    assert r["meta"]["rules"][0]["key"] == "maj"
+    cm = {"claude": {"X": {"cells": {"F1": {"value": "no"}}}}, "sol62": {"X": {"cells": {"F1": {"value": "no"}}}},
+          "deepseek": {"X": {"cells": {"F1": {"value": "yes"}}}}}
+    assert b.combine(cm, "X", "F1", "maj") == "no" and b.combine(cm, "X", "F1", "strict") == "" and b.combine(cm, "X", "F1", "prov") == ""
+    cm["sol62"]["X"]["cells"]["F1"]["value"] = ""
+    assert b.combine(cm, "X", "F1", "maj") == ""
+    for p in r["projects"]:
+        if not p.get("masked"):
+            assert all(k in p["index"] for k in ("maj", "maj4", "det_maj"))

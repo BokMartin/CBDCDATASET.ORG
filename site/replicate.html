@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Replicate · CBDC privacy dataset</title>
+<meta name="description" content="How to re-run the CBDC privacy test: where the documents, prompts and code are, how to add a document, and how to plug in your own model.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"></header>
+<main id="main">
+<div class="narrow">
+<h1>Replicate the test</h1>
+<p class="lead">The results on this site are exploratory. The method and every step are open, so you can re-run the whole test, add documents we missed, or put your own language model beside ours and see whether you get the same cells.</p>
+<div class="note"><strong>Text is not in the repository.</strong> The documents belong to their issuers, so the repository keeps their addresses, page counts and SHA-256 fingerprints, never their text. You download each document from the issuer yourself. The fingerprints tell you whether you are reading the same text as we did.</div>
+</div>
+
+<h2>The pipeline</h2>
+<ol class="flow" aria-label="Steps of the pipeline">
+  <li><b>Documents</b><span>official PDFs from the issuers</span></li>
+  <li><b>Pages and units</b><span>text per page, split into sentences</span></li>
+  <li><b>Prompts</b><span>frozen system prompts, one per stage</span></li>
+  <li><b>Models</b><span>each model reads every request on its own</span></li>
+  <li><b>Cells</b><span>each model's answers reduced to cells F1–F10</span></li>
+  <li><b>Combination</b><span>at least two of three models agree</span></li>
+  <li><b>Index and site</b><span>interval index, talk, PETs, these pages</span></li>
+</ol>
+
+<div class="narrow">
+<h2>1. Get the documents</h2>
+<p>The <a href="documents.html">document database</a> lists all 776 documents of the 44 projects, with the role the authors gave each one (evidence, companion, not used) and a link to the issuer's own copy. <a href="data.html">Data &amp; reuse</a> has the same list as files. In the repository:</p>
+<ul>
+  <li><a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/data/manifest/CORPUS_DOCUMENTS_2026-11-21.csv"><code>data/manifest/CORPUS_DOCUMENTS_2026-11-21.csv</code></a>: every document, its project, tier, year, role and address.</li>
+  <li><a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/data/units/UNITS_MANIFEST_2026-11-23b.csv"><code>data/units/UNITS_MANIFEST_2026-11-23b.csv</code></a>: the documents that were measured, with pages, sentence units, the route of the English text (A issuer's English, B issuer's English edition, D machine translation) and the SHA-256 of the text and of the units.</li>
+  <li><a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/data/site/PUBLISHED_TRANSLATIONS_2026-11-21.csv"><code>data/site/PUBLISHED_TRANSLATIONS_2026-11-21.csv</code></a>: machine translations we may publish because the issuer's licence allows it; the rest you translate yourself with <code>scripts/translation/translate_api.py</code>.</li>
+</ul>
+
+<h2>2. Turn them into pages and sentence units</h2>
+<pre><code>python scripts/frame/pdf_to_pages.py --pdf doc.pdf --doc 1 --doc-id ID --title "…" --year 2023 --core KEEP --kind other --lang en --out texts/NO/doc01.txt
+python scripts/frame/ocr_pdf.py --pdf doc.pdf --id ID --out ocr/ --date YYYY-MM-DD      # pages without a text layer
+python scripts/units/unitise.py --tiers data/manifest/TIERS_2026-11-21.csv … --out units/ --date YYYY-MM-DD
+python scripts/units/select_candidates.py --units units/ --date YYYY-MM-DD</code></pre>
+<p>Pages are PDF page indices, never printed labels. Compare <code>text_sha256</code> and <code>units_sha256</code> with the manifest: if they match, your models read exactly what ours read.</p>
+
+<h2>3. The prompts</h2>
+<p>Every prompt sent to a model is a plain file in <a href="https://github.com/BokMartin/cbdc-dataset-v11/tree/main/pipeline/prompts"><code>pipeline/prompts/</code></a>, with its SHA-256 in the <a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/docs/FREEZE_2026-11-23.md">freeze record</a> (tag <code>freeze-2026-11-23</code>):</p>
+<ul>
+  <li><code>talk_L1_relevance.system.md</code>: is a sentence about users' privacy?</li>
+  <li><code>talk_L2_facets.system.md</code>: voice, aspect, mechanism, decision of each relevant sentence (codebook <code>docs/TALK_CODEBOOK_cs.tsv</code>).</li>
+  <li><code>extraction_v12.2.system.md</code>: the design cells F1–F10 with a verbatim quotation and page for every value (schema <code>schema/cells_v12_DRAFT.json</code>).</li>
+</ul>
+
+<h2>4. Run the models</h2>
+<pre><code>python scripts/pipeline/build_jobs.py --stage extraction_single --units units/ --projects NO UK \
+    --prompt pipeline/prompts/extraction_v12.2.system.md --header-extra data/manifest/EXTRACTION_HEADER_EXTRA_2026-11-23b.csv --out jobs/ex
+python scripts/pipeline/runner.py plan --job jobs/ex --provider anthropic --model claude-opus-5-5 --batch
+python scripts/pipeline/runner.py run  --job jobs/ex --provider anthropic --model claude-opus-5-5 --batch --work work/ --purpose production --max-usd 20
+python scripts/pipeline/runner.py record --work work/ --run &lt;run&gt;</code></pre>
+<p><code>plan</code> prints the tokens and a cost estimate and makes no call. <code>run</code> will not start without a spending cap, checks every answer (complete coverage, quotations verbatim on the named page) and never pays twice for the same request. Your API key comes from the environment (<code>ANTHROPIC_API_KEY</code>, <code>OPENAI_API_KEY</code>, <code>DEEPSEEK_API_KEY</code>). Details: <a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/docs/RUNNER.md"><code>docs/RUNNER.md</code></a>. Do the same for the stages <code>talk_L1</code> and <code>talk_L2</code>.</p>
+
+<h2>5. From answers to cells, index and pages</h2>
+<pre><code>python scripts/extraction/reduce_v122.py --job jobs/ex --run-dir work/&lt;run&gt; --out cells/cells_&lt;model&gt;.json
+python scripts/site/build_results_site.py --cells cells/ --pack results/ --history history/ --paragraphs units.csv --source freeze=…</code></pre>
+<p>The reducer turns one model's answers into the cells. Where documents disagree, the statement of the highest standing wins (endorsed or operational over considered), and among equals the newer document wins. <a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/scripts/derive_index.py"><code>scripts/derive_index.py</code></a> computes the index: the mean of F1, F2, F4, F7, F8, F9 and F10 as an interval, with an open question counting 0 at the lower end and 1 at the upper end. The site builder combines the models (at least two of three as the main reading) and writes the JSON files these pages read; drop your files into <code>site/</code> and open <code>index.html</code> to see your own results.</p>
+
+<h2>Add a document</h2>
+<ol>
+  <li>Check it against the <a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/docs/SOURCE_RULE_D1.md">source rule</a>: an official document of the body competent for the project, on its own channel.</li>
+  <li>Add a row to the corpus list with its project, year, kind, role and the issuer's address, then make its pages and units (step 2).</li>
+  <li>Re-run steps 4 and 5 for that project only (<code>--projects</code>, <code>--docs</code>). The other projects do not change.</li>
+  <li>To give it to us: open an <a href="https://github.com/BokMartin/cbdc-dataset-v11/issues">issue</a> or a pull request with the row and the address. Never attach the document's text.</li>
+</ol>
+
+<h2>Plug in your own model</h2>
+<ol>
+  <li>A provider with an OpenAI-compatible API needs only a base address and a key: <code>DeepSeekBackend</code> in <a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/scripts/pipeline/runner.py"><code>scripts/pipeline/runner.py</code></a> is the pattern (about 25 lines). Add it to <code>make_backend</code> and to the <code>--provider</code> choices.</li>
+  <li>Send the same requests with the same prompts (step 4). The runner's checks apply to every model alike.</li>
+  <li>Reduce its answers (step 5) and add it to <code>MODELS</code> in <code>scripts/site/build_results_site.py</code>. With more than three models, "at least two of three" becomes "more than half".</li>
+  <li>Compare cell by cell with <a href="assets/results.json" download>our results</a>: every cell there carries each model's value, quotation and page.</li>
+</ol>
+
+<h2>What is not yet in the repository</h2>
+<ul>
+  <li>The step that turns the talk labels of the three models into the counts per project (majority of two of three), and the generator of the cell history, are being committed.</li>
+  <li>The models' raw answers contain source text, so they stay outside the repository; only their SHA-256 are in the run records.</li>
+</ul>
+<p class="small muted">Questions and corrections: <a href="about.html">About</a>. Licences: <a href="data.html">Data &amp; reuse</a>.</p>
+</div>
+</main>
+<footer class="site"></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var S = (window.SITE = {});
-  var NAV = [["index.html", "Home"], ["map.html", "Map"], ["results.html", "Privacy index"], ["cells.html", "Cell history"], ["paragraphs.html", "Paragraphs"], ["pets.html", "PETs"], ["documents.html", "Documents"], ["paper.html", "Paper"], ["method.html", "Method"], ["data.html", "Data & reuse"], ["about.html", "About"]];
+  var NAV = [["index.html", "Home"], ["map.html", "Map"], ["results.html", "Index"], ["cells.html", "History"], ["paragraphs.html", "Paragraphs"], ["pets.html", "PETs"], ["documents.html", "Documents"], ["paper.html", "Paper"], ["method.html", "Method"], ["replicate.html", "Replicate"], ["data.html", "Data"], ["about.html", "About"]];
   S.REPO = "https://github.com/BokMartin/cbdc-dataset-v11";
   var here = location.pathname.split("/").pop() || "index.html";
 
@@ -68,7 +68,7 @@
     var el = document.getElementById("prelim");
     if (!el || !meta) return;
     el.hidden = false;
-    el.innerHTML = "<strong>" + S.esc(meta.status) + ".</strong> Numbers can still change: the authors are verifying the cells against the sources and have not yet chosen how the three models are combined, so both readings are shown." + (meta.masked && meta.masked.length ? " The model values of " + meta.masked.length + " projects are withheld until the authors have verified them." : "") + " <a href='#provenance'>Where these numbers come from</a>.";
+    el.innerHTML = "<strong>" + S.esc(meta.status) + ".</strong> The main reading keeps a value where at least two of the three models agree; the authors have not checked the cells against the sources." + (meta.masked && meta.masked.length ? " The model values of " + meta.masked.length + " projects are withheld for now." : "") + " <a href='replicate.html'>Re-run it yourself</a> · <a href='#provenance'>where these numbers come from</a>.";
   };
   S.provenance = function (meta, id) {
     var el = document.getElementById(id || "provenance");

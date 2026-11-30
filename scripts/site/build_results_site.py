@@ -16,9 +16,9 @@ Inputs are files outside the repository, because the model outputs hold source t
 
 Rules kept here, not on the pages:
   * Index: scripts/derive_index.py (mean of seven cells F1, F2, F4, F7, F8, F9, F10 as an interval; four-cell variant;
-    F3 a category; ADR-012 D4). Combination of the three models, both readings until ADR-018 is decided:
-    strict = all three models give the same value; provisional = at least one model gives a value and none gives another
-    (the rule stated in the results package of 24 Nov and in scripts/audit/recompute_results.py, step 4).
+    F3 a category; ADR-012 D4). Combination of the three models: the readings of RULES, first
+    at least two of the three (the reading of the exploratory results, MB and DS 30 Nov 2026), then all three, and one model
+    with none contradicting (the rules of the results package of 24 Nov).
   * Quotes: short quotations only, with the document and the page (MB, 27 Nov 2026; ADR-019). A quote is cut at QUOTE_MAX
     characters, at a sentence or word boundary, and always links to the issuer's own document.
   * Hypothesis (Registration A §3) from the same cells as the index: C_p counts protective committed cells among F1, F2,
@@ -48,7 +48,12 @@ MODELS = [("claude", "Claude"), ("sol62", "GPT (sol)"), ("deepseek", "DeepSeek")
 CELLS7 = list(di.CORE)
 CELLS8 = list(di.CELLS)
 QUOTE_MAX = 300
-STATUS = "Preliminary model output, not verified by the authors"
+STATUS = "Exploratory results: output of three language models combined by a stated rule, not verified by the authors"
+# Readings of the three models, the first is the one the pages open with (MB and DS, 30 Nov 2026: exploratory results where
+# at least two of the three models agree). The others are shown beside it as sensitivity.
+RULES = [("maj", "At least two of the three models", "a cell has the value that at least two of the three models give"),
+         ("strict", "All three models", "a cell has a value only when all three models give the same value"),
+         ("prov", "One model, none contradicting", "a cell has a value when at least one model gives it and no model gives another")]
 MANIFEST = os.path.join(ROOT, "data", "units", "UNITS_MANIFEST_2026-11-23b.csv")
 PET_PAPER = {"title": "Nijsse, J. and Pinto, A. (2026). Central Bank Digital Currencies: Where is the Privacy, Technology, and Anonymity? arXiv:2602.23659v2.",
              "url": "https://arxiv.org/abs/2602.23659"}
@@ -91,11 +96,16 @@ def iv(x):
     return [round(x["lower"], 4), round(x["upper"], 4)]
 
 
-def combine(cells_by_model, p, f, strict):
+def combine(cells_by_model, p, f, rule):
+    """Combined value of cell f of project p under a reading of RULES (True/False kept for strict/provisional)."""
+    rule = {True: "strict", False: "prov"}.get(rule, rule)
     vs = [((cells_by_model[k].get(p) or {}).get("cells", {}).get(f) or {}).get("value") or "" for k, _ in MODELS]
     nz = {v for v in vs if v}
-    if strict:
+    if rule == "strict":
         return vs[0] if len(set(vs)) == 1 and vs[0] else ""
+    if rule == "maj":
+        best = max(nz, key=vs.count, default="")
+        return best if best and vs.count(best) * 2 > len(vs) else ""
     return next(iter(nz)) if len(nz) == 1 else ""
 
 
@@ -175,9 +185,9 @@ def build(a):
         for k, label in MODELS:
             c = (cells[k].get(p) or {}).get("cells", {})
             per_model[k] = iv(di.axis1(c))
-        S = {f: {"value": combine(cells, p, f, True)} for f in CELLS8 if combine(cells, p, f, True)}
-        P = {f: {"value": combine(cells, p, f, False)} for f in CELLS8 if combine(cells, p, f, False)}
-        xs, xp, x4 = di.axis1(S), di.axis1(P), di.axis1(P, cells_used=di.CORE4)
+        C = {r: {f: {"value": combine(cells, p, f, r)} for f in CELLS8 if combine(cells, p, f, r)} for r, _, _ in RULES}
+        X = {r: di.axis1(C[r]) for r in C}
+        X4 = {r: di.axis1(C[r], cells_used=di.CORE4) for r in C}
         for f in CELLS8:
             by = {}
             for k, _ in MODELS:
@@ -186,20 +196,19 @@ def build(a):
                          "is": c.get("implementation_status") or "", "ur": c.get("unknown_reason") or "",
                          "doc": doc_ref(c.get("document_id"), c.get("page_index")),
                          "q": short(c.get("quote")) if c.get("quote") else ""}
-            cellinfo[f] = {"strict": (S.get(f) or {}).get("value", ""), "prov": (P.get(f) or {}).get("value", ""),
-                           "agree": agreement([by[k]["v"] for k, _ in MODELS]), "models": by}
+            cellinfo[f] = dict({r: (C[r].get(f) or {}).get("value", "") for r in C},
+                               agree=agreement([by[k]["v"] for k, _ in MODELS]), models=by)
         t = talk.get(p)
         talk_out = None
         if t:
-            hp, com_p = hypothesis_flags(cells, p, t, False)
-            hs, com_s = hypothesis_flags(cells, p, t, True)
+            HF = {r: hypothesis_flags(cells, p, t, r) for r in C}
             talk_out = {"eligible": int(t["eligible_sentences"]), "own": int(t["own_voice_relevant"]), "nomaj": int(t["no_majority"]),
                         "per100": [float(t["per100_lower"]), float(t["per100_upper"])], "pubs": int(t["publications_with_own_talk"]),
                         "mech": float(t["mechanism_share"]) if t["mechanism_share"] else None,
                         "dec": float(t["decision_share"]) if t["decision_share"] else None,
-                        "commit4": {"prov": com_p, "strict": com_s},
+                        "commit4": {r: HF[r][1] for r in HF},
                         "gap": [int(t["gap_lower"]), int(t["gap_upper"])],
-                        "h": {"prov": hp, "strict": hs}}
+                        "h": {r: HF[r][0] for r in HF}}
         pets = {}
         for k, label in MODELS:
             pr = cells[k].get(p) or {}
@@ -219,21 +228,28 @@ def build(a):
             e["committed"] = any(o["ds"] == "endorsed" or o["is"] == "operational" for o in e["obs"])
             pet_rows.append(dict(e, project=p, tier=tier))
         out.append({"id": p, "name": (names.get(p) or {}).get("name") or p, "tier": tier,
-                    "index": {"prov": iv(xp), "strict": iv(xs), "prov4": iv(x4), "models": per_model,
-                              "det_prov": xp["determined"], "det_strict": xs["determined"]},
-                    "f3": {"prov": (P.get("F3") or {}).get("value", ""), "strict": (S.get("F3") or {}).get("value", "")},
+                    "index": dict({r: iv(X[r]) for r in X}, **{r + "4": iv(X4[r]) for r in X4}, **{"det_" + r: X[r]["determined"] for r in X},
+                                  models=per_model),
+                    "f3": {r: (C[r].get("F3") or {}).get("value", "") for r in C},
                     "cells": cellinfo, "talk": talk_out,
                     "pets": sorted({c for (tb, c) in pets if tb == "retail"})})
 
     core = [x for x in out if x["tier"] in ("T1", "T2")]
     shown = [x for x in core if not x.get("masked") and x.get("talk")]
-    hyp = {"n": len(core), "shown": [x["id"] for x in shown], "withheld": [x["id"] for x in core if x.get("masked")],
-           "verdict": None,
-           "reason": "No verdict until the authors have verified the cells of the core projects and decided how the three "
-                     "models are combined (ADR-018). The per-project flags of the projects shown are in each row."}
+    withheld = [x["id"] for x in core if x.get("masked")]
+    hyp = {"n": len(core), "shown": [x["id"] for x in shown], "withheld": withheld, "verdict": None, "status": "exploratory",
+           "reason": "No verdict while the model values of core projects are withheld. The per-project flags of the projects "
+                     "shown are in each row."}
+    if not withheld:
+        for r, _, _ in RULES:
+            L = sum(x["talk"]["h"][r][0] for x in shown)
+            U = sum(x["talk"]["h"][r][1] for x in shown)
+            hyp[r] = {"L": L, "U": U, "n": len(core), "verdict": "holds" if L >= 9 else "fails" if U <= 8 else "inconclusive"}
+        hyp["verdict"] = hyp[RULES[0][0]]["verdict"]
+        hyp["reason"] = "Exploratory: the thresholds were recorded before the run; the combination of the models was chosen after it."
 
     meta = {"status": a.status or STATUS, "sources": sources, "inputs": inputs, "models": dict(MODELS),
-            "cells7": CELLS7, "cells4": list(di.CORE4), "quote_max": QUOTE_MAX, "pet_paper": PET_PAPER, "masked": masked,
+            "rules": [{"key": r, "label": l, "def": d} for r, l, d in RULES], "cells7": CELLS7, "cells4": list(di.CORE4), "quote_max": QUOTE_MAX, "pet_paper": PET_PAPER, "masked": masked,
             "masked_note": "Withheld until the authors' verification: the model values of these projects are not published."}
     results = {"meta": meta, "hypothesis": hyp, "projects": out}
 

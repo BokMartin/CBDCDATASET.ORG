@@ -14,21 +14,24 @@
 
   S.get("assets/results.json").then(function (R) {
     S.prelim(R.meta); S.provenance(R.meta);
-    var rule = "prov";
+    var RULES = R.meta.rules || [{ key: "prov", label: "Provisional" }, { key: "strict", label: "Strict" }];
+    var rule = RULES[0].key, RL = {};
+    RULES.forEach(function (r) { RL[r.key] = r; });
+    $("rule").innerHTML = RULES.map(function (r, i) { return '<option value="' + S.esc(r.key) + '">' + S.esc(r.label + (i === 0 ? " (main reading)" : "")) + "</option>"; }).join("");
 
     function hyp() {
       var H = R.hypothesis;
-      if (!H.prov) {  /* no verdict written: core projects withheld or the combination rule undecided */
+      if (!H[RULES[0].key]) {  /* no verdict written: core projects withheld */
         var shown = R.projects.filter(function (p) { return H.shown.indexOf(p.id) >= 0; });
         $("hyp").innerHTML = '<div class="card"><div class="small muted">Verdict</div><div class="verdict v-inconclusive">not yet given</div>' +
           "<p class='small'>" + S.esc(H.reason) + "</p>" +
           "<p class='small'>Core projects: " + H.n + ". Withheld until the authors' verification: " + H.withheld.length + (H.withheld.length ? " (" + H.withheld.map(function (c) { var p = R.projects.filter(function (x) { return x.id === c; })[0]; return S.esc(p ? p.name : c); }).join(", ") + ")" : "") + ". " +
-          "Shown: " + (shown.length ? shown.map(function (p) { return S.esc(p.name) + " (meets both at L · U, " + (rule === "prov" ? "provisional" : "strict") + ": " + yn(p.talk.h[rule][0]) + " · " + yn(p.talk.h[rule][1]) + ")"; }).join("; ") : "none") + ".</p></div>";
+          "Shown: " + (shown.length ? shown.map(function (p) { return S.esc(p.name) + " (meets both at L · U, " + S.esc(RL[rule].label.toLowerCase()) + ": " + yn(p.talk.h[rule][0]) + " · " + yn(p.talk.h[rule][1]) + ")"; }).join("; ") : "none") + ".</p></div>";
         return;
       }
-      $("hyp").innerHTML = ["prov", "strict"].map(function (k) {
+      $("hyp").innerHTML = RULES.map(function (r) { return r.key; }).filter(function (k) { return H[k]; }).map(function (k) {
         var h = R.hypothesis[k], n = h.n;
-        return '<div class="card' + (k === rule ? " on" : "") + '"><div class="small muted">' + (k === "prov" ? "Provisional reading" : "Strict reading") + "</div>" +
+        return '<div class="card' + (k === rule ? " on" : "") + '"><div class="small muted">' + S.esc(RL[k].label) + (k === RULES[0].key ? " · main reading" : "") + "</div>" +
           '<div class="verdict v-' + h.verdict + '">' + VERDICT[h.verdict] + "</div>" +
           '<div class="lu" role="img" aria-label="L ' + h.L + ", U " + h.U + ' of ' + n + '"><span class="lu-range" style="left:' + (100 * h.L / n) + "%;width:" + (100 * (h.U - h.L) / n) + '%"></span><span class="lu-maj" style="left:' + (100 * 8.5 / n) + '%"><i>9 of ' + n + "</i></span>" +
           '<span class="lu-tick" style="left:' + (100 * h.L / n) + '%">L ' + h.L + '</span><span class="lu-tick" style="left:' + (100 * h.U / n) + '%">U ' + h.U + "</span></div>" +
@@ -42,15 +45,15 @@
     var PROT = { F1: "no", F2: "no", F4: "yes", F7: "yes", F8: "no", F9: "no", F10: "no" };
     function gcell(p, f) {
       var c = p.cells[f], v = c[rule], n = 0;
-      if (c.agree === "conflict") return '<td><span class="gc g-conf" title="' + S.esc(f + ": the models disagree") + '">≠</span></td>';
-      if (!v) return '<td><span class="gc g-un" title="' + S.esc(f + ": no value" + (rule === "strict" && c.prov ? " in the strict reading" : "")) + '">·</span></td>';
+      if (!v && c.agree === "conflict") return '<td><span class="gc g-conf" title="' + S.esc(f + ": the models disagree") + '">≠</span></td>';
+      if (!v) return '<td><span class="gc g-un" title="' + S.esc(f + ": no value in this reading") + '">·</span></td>';
       S.MODELS.forEach(function (m) { if (c.models[m[0]].v === v) n++; });
       var cls = f === "F3" ? "g-cat" : (v === PROT[f] ? "g-pro" : "g-non") + (n === 3 ? "3" : "");
       return '<td><span class="gc ' + cls + '" title="' + S.esc(f + ": " + (S.VAL[v] || v) + ", " + n + " of 3 models") + '">' + S.esc(S.VAL[v] || v) + "<sup>" + n + "/3</sup></span></td>";
     }
     function glance() {
       var head = "<thead><tr><th scope='col' class='gp'>Project</th>" + GCOLS.map(function (f) { return "<th scope='col'><b>" + f + "</b><span>" + GHEAD[f] + "</span></th>"; }).join("") +
-        "<th scope='col'><b>Index</b><span>7 cells, " + (rule === "prov" ? "provisional" : "strict") + "</span></th><th scope='col'><b>Legal basis</b><span>of the CBDC</span></th></tr></thead>";
+        "<th scope='col'><b>Index</b><span>7 cells</span></th><th scope='col'><b>Legal basis</b><span>of the CBDC</span></th></tr></thead>";
       $("glance").innerHTML = ["T1", "T2", "T3"].map(function (t) {
         var ps = rows.filter(function (p) { return p.tier === t; });
         if (!ps.length) return "";
@@ -77,7 +80,7 @@
         return head + '<tr tabindex="0" data-id="' + S.esc(p.id) + '" id="p-' + S.esc(p.id) + '">' +
           "<td><b>" + S.esc(p.name) + "</b><div class='small muted'>" + S.esc(p.tier) + (p.tier === "T3" ? " · exploratory" : "") + "</div></td>" +
           "<td class='ivc'>" + S.ivbar(ix[rule]) + "<div class='small muted'>" + ix["det_" + rule] + " of 7 cells determined</div></td>" +
-          "<td class='ivc'>" + (rule === "prov" ? S.ivbar(ix.prov4, "thin") : "<span class='muted small'>provisional only</span>") + "</td>" +
+          "<td class='ivc'>" + (ix[rule + "4"] ? S.ivbar(ix[rule + "4"], "thin") : "–") + "</td>" +
           "<td class='ivc'>" + models + "</td>" +
           "<td>" + S.esc(S.VAL[p.f3[rule]] || p.f3[rule] || "–") + "</td>" +
           "<td class='n'>" + (t ? t.per100[0].toFixed(1) + (t.per100[1] !== t.per100[0] ? "–" + t.per100[1].toFixed(1) : "") + "<div class='small muted'>" + t.pubs + " publications</div>" : "–") + "</td>" +
@@ -105,13 +108,13 @@
             (st ? " <span class='small muted'>(" + S.esc(st) + ")</span>" : "") +
             (x.q ? "<blockquote>“" + S.esc(x.q) + "”</blockquote><div class='small'>" + S.docLink(x.doc) + "</div>" : (x.doc ? "<div class='small'>" + S.docLink(x.doc) + "</div>" : "")) + "</div>";
         }).join("");
-        return "<tr><th scope='row'><b>" + f + "</b><div class='small muted'>" + S.esc(CELL[f]) + "</div></th><td><b>" + S.esc(S.VAL[c.prov] || c.prov || "–") + "</b> / " + S.esc(S.VAL[c.strict] || c.strict || "–") + "<div class='small muted'>" + AGREE[c.agree] + "</div></td><td>" + ms + "</td></tr>";
+        return "<tr><th scope='row'><b>" + f + "</b><div class='small muted'>" + S.esc(CELL[f]) + "</div></th><td>" + RULES.map(function (r, i) { var v = c[r.key]; return (i === 0 ? "<b>" : "<span class='small'>") + S.esc(r.label) + ": " + S.esc(S.VAL[v] || v || "–") + (i === 0 ? "</b>" : "</span>"); }).join("<br>") + "<div class='small muted'>" + AGREE[c.agree] + "</div></td><td>" + ms + "</td></tr>";
       }).join("");
       var d = $("detail");
       d.hidden = false;
       d.innerHTML = "<h2 style='margin-top:0'>" + S.esc(p.name) + " <span class='small muted'>" + S.esc(S.TIERLABEL[p.tier] || p.tier) + "</span></h2>" +
-        "<p class='small'>Index, provisional " + S.ivbar(p.index.prov) + " · strict " + S.ivbar(p.index.strict) + ". <a href='cells.html#" + S.esc(p.id) + "'>How the cells developed document by document</a> · <a href='documents.html#project=" + S.esc(p.id) + "'>documents</a> · <a href='map.html#" + S.esc(p.id) + "'>map</a>.</p>" +
-        "<div class='scroll-x'><table class='ptable cells'><thead><tr><th>Cell</th><th>Provisional / strict</th><th>The three models, with the quotation each value rests on</th></tr></thead><tbody>" + cells + "</tbody></table></div>" +
+        "<p class='small'>Index: " + RULES.map(function (r) { return S.esc(r.label.toLowerCase()) + " " + S.ivbar(p.index[r.key]); }).join(" · ") + ". <a href='cells.html#" + S.esc(p.id) + "'>How the cells developed document by document</a> · <a href='documents.html#project=" + S.esc(p.id) + "'>documents</a> · <a href='map.html#" + S.esc(p.id) + "'>map</a>.</p>" +
+        "<div class='scroll-x'><table class='ptable cells'><thead><tr><th>Cell</th><th>Value in each reading</th><th>The three models, with the quotation each value rests on</th></tr></thead><tbody>" + cells + "</tbody></table></div>" +
         "<p class='small muted'>Quotations are short extracts (at most " + R.meta.quote_max + " characters) from the official documents; the link opens the issuer's own copy at the page.</p>";
       d.scrollIntoView({ behavior: "smooth", block: "start" });
       history.replaceState(null, "", "#" + p.id);
