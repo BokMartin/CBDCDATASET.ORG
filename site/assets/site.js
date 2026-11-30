@@ -36,7 +36,7 @@
   }
   /* feedback: a plain e-mail link to the authors (no form, no server, nothing stored by the site). The addresses are put
      together in the browser, not written whole in the page, which keeps simple address harvesters away. Empty: no link. */
-  var FEEDBACK = [];  // [user, domain] pairs, filled with the addresses the authors give
+  var FEEDBACK = [["martin.bok", "vse.cz"]];  // [user, domain] pairs (MB 30 Nov 2026: his address only)
   S.feedbackHref = function (topic) {
     if (!FEEDBACK.length) return "";
     return "mailto:" + FEEDBACK.map(function (a) { return a[0] + "@" + a[1]; }).join(",") + "?subject=" + encodeURIComponent("CBDC privacy dataset: " + (topic || "feedback or idea"));
@@ -47,7 +47,7 @@
   var footer = document.querySelector("footer.site");
   if (footer && !S.embed) footer.innerHTML = '<div class="in"><div><strong>Bok, M. &amp; Stroukal, D. (2026).</strong> CBDC privacy dataset (in development). Prague University of Economics and Business.</div>' +
     '<div>Data and documentation CC BY 4.0 · code MIT · source on <a href="https://github.com/BokMartin/cbdc-dataset-v11">GitHub</a>. Official documents are not redistributed: every row links to its issuer.</div>' +
-    (S.feedbackHref() ? "<div>Questions, corrections or ideas? " + S.feedbackLink("Send feedback to the authors") + ".</div>" : "") +
+    (S.feedbackHref() ? "<div>Questions, corrections or ideas? " + S.feedbackLink("Send feedback to Martin Bok") + ".</div>" : "") +
     '<div>No cookies, no analytics, no third-party scripts.</div></div>';
 
   S.esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
@@ -117,7 +117,7 @@
   S.TIERLABEL = { T1: "T1 · core", T2: "T2 · core", T3: "T3 · exploratory, often unfinished CBDC research" };
 
   // downloads of a chart (PNG) and of the numbers behind it (CSV, Excel). The libraries are vendored and load on first use.
-  S.VER = "20261130l";
+  S.VER = "20261130m";
   var loaded = {};
   S.load = function (src) {
     if (!loaded[src]) loaded[src] = new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src + "?v=" + S.VER; s.onload = ok; s.onerror = function () { no(new Error(src)); }; document.head.appendChild(s); });
