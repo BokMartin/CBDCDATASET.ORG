@@ -11,10 +11,26 @@
 <header class="site"></header>
 <main id="main">
 <div class="narrow">
+<p class="sec-k">Build on the dataset</p>
 <h1>Replicate the test</h1>
 <p class="lead">The results on this site are exploratory. The method and every step are open, so you can re-run the whole test, add documents we missed, or put your own language model beside ours and see whether you get the same cells.</p>
 <div class="note"><strong>Text is not in the repository.</strong> The documents belong to their issuers, so the repository keeps their addresses, page counts and SHA-256 fingerprints, never their text. You download each document from the issuer yourself. The fingerprints tell you whether you are reading the same text as we did.</div>
 </div>
+
+<section class="quick card">
+  <p class="sec-k">Quick start</p>
+  <h2 style="margin-top:0">Your model on our documents, in four steps</h2>
+  <ol class="qs">
+    <li><b>Get the code.</b><pre><code>git clone https://github.com/BokMartin/cbdc-dataset-v11 &amp;&amp; cd cbdc-dataset-v11
+pip install anthropic openai</code></pre></li>
+    <li><b>Get the documents of the projects you want</b> from the <a href="documents.html">document list</a> and make the sentence units (step 2 below). The fingerprints in the unit manifest tell you that your text is ours.</li>
+    <li><b>See what it costs, then run.</b> Without <code>--max-usd</code> nothing is sent; the command only prints the plan.<pre><code>export ANTHROPIC_API_KEY=…        # or OPENAI_API_KEY, DEEPSEEK_API_KEY
+python scripts/pipeline/replicate.py --units units/ --projects NO UK \
+    --provider anthropic --model claude-opus-5-5 --work ../work --label mine --max-usd 20 --execute</code></pre></li>
+    <li><b>Compare.</b> One command sets your cells beside ours, cell by cell, and counts how often you agree:<pre><code>python scripts/site/compare_cells.py ../work/cells/cells_mine.json --csv compare.csv</code></pre></li>
+  </ol>
+  <p class="small muted" style="margin:0">Another provider with an OpenAI-compatible API: see <a href="#own-model">plug in your own model</a>. More documents: see <a href="#add-doc">add a document</a>.</p>
+</section>
 
 <h2>The pipeline</h2>
 <ol class="flow" aria-label="Steps of the pipeline">
@@ -29,7 +45,7 @@
 
 <div class="narrow">
 <h2>1. Get the documents</h2>
-<p>The <a href="documents.html">document database</a> lists all 776 documents of the 44 projects, with the role the authors gave each one (evidence, companion, not used) and a link to the issuer's own copy. <a href="data.html">Data &amp; reuse</a> has the same list as files. In the repository:</p>
+<p>The <a href="documents.html">document database</a> lists all 776 documents of the 44 projects, with the role the authors gave each one (evidence, companion, not used) and a link to the issuer's own copy. <a href="data.html">Databases</a> has the same list as files. In the repository:</p>
 <ul>
   <li><a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/data/manifest/CORPUS_DOCUMENTS_2026-11-21.csv"><code>data/manifest/CORPUS_DOCUMENTS_2026-11-21.csv</code></a>: every document, its project, tier, year, role and address.</li>
   <li><a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/data/units/UNITS_MANIFEST_2026-11-23b.csv"><code>data/units/UNITS_MANIFEST_2026-11-23b.csv</code></a>: the documents that were measured, with pages, sentence units, the route of the English text (A issuer's English, B issuer's English edition, D machine translation) and the SHA-256 of the text and of the units.</li>
@@ -64,7 +80,7 @@ python scripts/pipeline/runner.py record --work work/ --run &lt;run&gt;</code></
 python scripts/site/build_results_site.py --cells cells/ --pack results/ --history history/ --paragraphs units.csv --source freeze=…</code></pre>
 <p>The reducer turns one model's answers into the cells. Where documents disagree, the statement of the highest standing wins (endorsed or operational over considered), and among equals the newer document wins. <a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/scripts/derive_index.py"><code>scripts/derive_index.py</code></a> computes the index: the mean of F1, F2, F4, F7, F8, F9 and F10 as an interval, with an open question counting 0 at the lower end and 1 at the upper end. The site builder combines the models (at least two of three as the main reading) and writes the JSON files these pages read; drop your files into <code>site/</code> and open <code>index.html</code> to see your own results.</p>
 
-<h2>Add a document</h2>
+<h2 id="add-doc">Add a document</h2>
 <ol>
   <li>Check it against the <a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/docs/SOURCE_RULE_D1.md">source rule</a>: an official document of the body competent for the project, on its own channel.</li>
   <li>Add a row to the corpus list with its project, year, kind, role and the issuer's address, then make its pages and units (step 2).</li>
@@ -72,7 +88,7 @@ python scripts/site/build_results_site.py --cells cells/ --pack results/ --histo
   <li>To give it to us: open an <a href="https://github.com/BokMartin/cbdc-dataset-v11/issues">issue</a> or a pull request with the row and the address. Never attach the document's text.</li>
 </ol>
 
-<h2>Plug in your own model</h2>
+<h2 id="own-model">Plug in your own model</h2>
 <ol>
   <li>A provider with an OpenAI-compatible API needs only a base address and a key: <code>DeepSeekBackend</code> in <a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/scripts/pipeline/runner.py"><code>scripts/pipeline/runner.py</code></a> is the pattern (about 25 lines). Add it to <code>make_backend</code> and to the <code>--provider</code> choices.</li>
   <li>Send the same requests with the same prompts (step 4). The runner's checks apply to every model alike.</li>
@@ -85,7 +101,7 @@ python scripts/site/build_results_site.py --cells cells/ --pack results/ --histo
   <li>The step that turns the talk labels of the three models into the counts per project (majority of two of three), and the generator of the cell history, are being committed.</li>
   <li>The models' raw answers contain source text, so they stay outside the repository; only their SHA-256 are in the run records.</li>
 </ul>
-<p class="small muted">Questions and corrections: <a href="about.html">About</a>. Licences: <a href="data.html">Data &amp; reuse</a>.</p>
+<p class="small muted">Questions and corrections: <a href="about.html">About</a>. Licences: <a href="data.html">Databases</a>.</p>
 </div>
 </main>
 <footer class="site"></footer>

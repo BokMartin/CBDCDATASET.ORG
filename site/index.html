@@ -4,42 +4,125 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CBDC privacy dataset</title>
-<meta name="description" content="An open dataset, in development, of what the makers of retail central bank digital currencies say about privacy and what they have committed to, built only from official documents.">
+<meta name="description" content="Open dataset of what retail CBDC projects say about users' privacy and what they have committed to, read from their official documents. Exploratory results, open method, replicable with your own model.">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="home">
 <header class="site"></header>
-<main id="main">
-<section style="padding:18px 0 10px">
-  <h1>What do central banks say about CBDC privacy, and what have they committed to?</h1>
-  <p class="lead">An open dataset, in development, built only from official documents of the bodies that design retail central bank digital currencies. Every value will lead to a document, a page and a sentence. Two layers are kept apart: what a project <em>says</em> about users' privacy, and what it has <em>committed</em> to.</p>
-  <div class="row" style="margin-top:18px"><a class="btn" href="map.html">Explore the map</a><a class="btn ghost" href="documents.html">Browse the documents</a></div>
+<section class="hero">
+  <div class="in">
+    <p class="kicker">Open dataset · exploratory results</p>
+    <h1>Privacy in retail CBDCs: what the projects say, and what they have committed to</h1>
+    <p class="hero-lead">We read the official documents of 44 retail central bank digital currency projects and coded, cell by cell, how much their designs let the central bank, intermediaries and the state see who pays. Every value leads to a document, a page and a quotation.</p>
+    <div class="hero-stats" id="stats"></div>
+    <div class="row hero-cta"><a class="btn light" href="#s-index">Explore the results</a><a class="btn outline" href="data.html">Download the data</a><a class="btn outline" href="replicate.html">Run it with your own model</a></div>
+  </div>
 </section>
-<div class="note" style="margin-top:26px"><strong>Exploratory results.</strong> The documents have been read by three language models; a cell has a value where at least two of the three agree. The authors have not checked the cells against the sources. Everything is open, the documents, prompts, code, decisions and run records, so anyone can <a href="replicate.html">re-run the test, add documents or plug in their own model</a>. The <a href="https://github.com/BokMartin/cbdc-dataset-v11">repository</a> has it all.</div>
-<div class="grid" id="stats" style="margin:22px 0"></div>
-<h2>What is here now</h2>
-<div class="grid">
-  <div class="card"><h3 style="margin-top:0"><a href="results.html">Privacy index</a></h3><p class="small">What the documents state about each design, as an interval from 0 to 1, with every cell traced to a quotation, and the hypothesis "much talk, few commitments".</p></div>
-  <div class="card"><h3 style="margin-top:0"><a href="cells.html">Cell history</a></h3><p class="small">How each design question developed, document by document, and where documents reversed or contradicted one another.</p></div>
-  <div class="card"><h3 style="margin-top:0"><a href="paragraphs.html">Privacy paragraphs</a></h3><p class="small">The passages in which projects speak about users' privacy in their own voice, searchable, each linked to its page.</p></div>
-  <div class="card"><h3 style="margin-top:0"><a href="pets.html">PETs</a></h3><p class="small">Privacy-enhancing technologies named in the design documents, coded with the list of Nijsse and Pinto (2026).</p></div>
-  <div class="card"><h3 style="margin-top:0"><a href="map.html">Map of the 44 projects</a></h3><p class="small">43 national retail CBDC projects and the digital euro, coloured by official status or by the official documents we read, year by year.</p></div>
-  <div class="card"><h3 style="margin-top:0"><a href="documents.html">Every document</a></h3><p class="small">Which documents are evidence, which are cited as companions and which were not used, who decided, in which language, with links to the issuer and an archived copy.</p></div>
-  <div class="card"><h3 style="margin-top:0"><a href="replicate.html">Replicate it</a></h3><p class="small">Where the documents, prompts and code are, how to add a document and how to put your own model beside ours.</p></div>
-  <div class="card"><h3 style="margin-top:0"><a href="method.html">How it is built</a></h3><p class="small">The source rule, the two layers, the checks, and what the dataset will not claim.</p></div>
-</div>
-<h2>What comes next</h2>
-<p class="narrow">The authors verify every value-bearing cell against the cited page and decide how the three models are combined; the numbers on this site are then replaced by the verified ones, with the same pages. The <a href="paper.html">paper</a> follows.</p>
+<nav class="secnav" aria-label="Sections of this page"><div class="in">
+  <a href="#s-map">Status map</a><a href="#s-index">Privacy index</a><a href="#s-cells">Cell by cell</a><a href="#s-pets">PETs</a><a href="#s-use">Use the data</a>
+</div></nav>
+<main id="main" class="home-main">
+  <div class="note"><strong>Exploratory.</strong> Three language models read every document; the main reading keeps a value where at least two of the three agree. The authors have not checked each cell against its source, so treat the numbers as a well-documented first reading, and <a href="replicate.html">check them with your own model</a>.</div>
+
+  <section class="hsec" id="s-map">
+    <p class="sec-k">01 · Where the projects stand</p>
+    <h2>44 projects, 43 countries and the euro area</h2>
+    <p class="sec-lead">The official status of every retail CBDC project in the frame, as its central bank documents it. Drag the year to see the official record grow; click a country for its documents and index.</p>
+    <div class="embed-box"><iframe src="map.html?embed&amp;mode=status" title="Map of the 44 retail CBDC projects" loading="lazy"></iframe></div>
+    <p class="small"><a href="map.html">Open the full map</a> · colour by status, documents read, first publication, tier or privacy index.</p>
+  </section>
+
+  <section class="hsec" id="s-index">
+    <p class="sec-k">02 · Privacy index</p>
+    <h2>How much do the stated designs protect who pays?</h2>
+    <p class="sec-lead">Seven design questions, each answered from the documents: can the central bank or an intermediary link a payment to a person, is there a private offline mode and a low-identity route, is ID required to open a wallet, can a person be re-identified, can money be programmed. Blue is more privacy, orange less. The index is their mean, from 0 to 1, as an interval: a question the documents leave open counts 0 at the lower end and 1 at the upper end.</p>
+    <div class="toolbar"><label class="f">Combination of the three models<select id="rule"></select></label></div>
+    <div class="glance-legend small" aria-hidden="true">
+      <span><i class="gc g-pro3"></i>more privacy, 3 of 3 models</span><span><i class="gc g-pro"></i>more privacy, 2 of 3</span>
+      <span><i class="gc g-non3"></i>less privacy, 3 of 3</span><span><i class="gc g-non"></i>less privacy, 2 of 3</span>
+      <span><i class="gc g-cat"></i>lawful access route (no direction)</span><span><i class="gc g-conf"></i>models disagree</span><span><i class="gc g-un"></i>no value</span>
+    </div>
+    <div id="glance"></div>
+    <p class="small"><a href="results.html">Every project in detail</a>: each model's value, the quotation and the page it rests on, talk measures and the four-cell index.</p>
+    <h3 class="sub-h">The hypothesis: much talk, few commitments</h3>
+    <p class="small muted narrow">Much talk: own-voice privacy talk in at least two publications and at least one relevant sentence in 100. Few commitments: fewer than two of F1, F2, F4 and F7 committed. It holds if at least 9 of the 16 core projects meet both at the least favourable reading (L), fails if at most 8 do at the most favourable (U).</p>
+    <div class="grid" id="hyp"></div>
+  </section>
+
+  <section class="hsec" id="s-cells">
+    <p class="sec-k">03 · Cell by cell</p>
+    <h2>Where designs commit, and where documents stay silent</h2>
+    <p class="sec-lead">For each design question, how many projects state a design that protects privacy, one that does not, or say nothing a model could read as a value. Core projects (eight or more official publications, or five to seven) against the exploratory ones.</p>
+    <div class="two">
+      <div class="card"><h3>Core projects, T1 and T2</h3><div id="bal-core"></div></div>
+      <div class="card"><h3>Exploratory projects, T3</h3><div id="bal-t3"></div></div>
+    </div>
+    <p class="small"><a href="cells.html">How each cell developed, document by document</a> · where a later document reversed or contradicted an earlier one.</p>
+  </section>
+
+  <section class="hsec" id="s-pets">
+    <p class="sec-k">04 · Privacy-enhancing technologies</p>
+    <h2>Which PETs the design documents name</h2>
+    <p class="sec-lead">Number of projects whose documents name each technique, by at least two of the three models, coded with the list of <a href="https://arxiv.org/abs/2602.23659">Nijsse and Pinto (2026)</a>. The dark part of a bar is projects where the technique is endorsed or running. A profile, not a score: naming more techniques is not more privacy.</p>
+    <div class="card" id="petbars"></div>
+    <div class="pet-legend small"><span><i class="pf-c"></i>cryptographic</span><span><i class="pf-a"></i>privacy architecture</span><span><i class="pf-o"></i>other technologies</span><span><i class="pf-dark"></i>endorsed or operational</span></div>
+    <p class="small"><a href="pets.html">The full PET matrix and every mention</a>.</p>
+  </section>
+
+  <section class="hsec" id="s-use">
+    <p class="sec-k">05 · Use the data</p>
+    <h2>Build on it</h2>
+    <p class="sec-lead">Everything behind these charts is open: the list of documents with addresses and fingerprints, the prompts, the code that sends them to a model and turns the answers into cells, and every model's answer with its quotation.</p>
+    <div class="grid use-grid">
+      <a class="card use" href="documents.html"><b>776 documents</b><span>Every official document collected, with the authors' decision, language, issuer link and archive copy.</span></a>
+      <a class="card use" href="data.html"><b>Databases</b><span>Results, cells, cell history, privacy paragraphs and PETs as JSON and CSV, CC BY 4.0.</span></a>
+      <a class="card use" href="replicate.html"><b>Replicate</b><span>Four steps to re-run the test with your own model or with documents you add.</span></a>
+      <a class="card use" href="method.html"><b>Method</b><span>Which documents count, the two layers, the cells, the rules and what the data will not claim.</span></a>
+    </div>
+    <h3 class="sub-h">Cite</h3>
+    <div class="cite card"><pre id="bib">@misc{bok_stroukal_2026_cbdcprivacy,
+  author = {Bok, Martin and Stroukal, Dominik},
+  title  = {CBDC privacy dataset: what retail CBDC projects say about privacy and what they have committed to},
+  year   = {2026},
+  note   = {Exploratory release. Prague University of Economics and Business},
+  url    = {https://cbdcdataset.org}
+}</pre><button class="btn sm" type="button" id="copy-bib">Copy BibTeX</button></div>
+  </section>
+  <section id="provenance" class="narrow"></section>
 </main>
 <footer class="site"></footer>
 <script src="assets/site.js"></script>
+<script src="assets/views.js"></script>
 <script>
-SITE.get("assets/projects.json").then(function (PP) {
-  var f = PP.projects.filter(function (p) { return p.frame; }), pubs = 0, comp = 0, out = 0, mt = 0, orig = 0;
-  f.forEach(function (p) { pubs += p.pubs; comp += p.n.companion; out += (p.n.dropped || 0) + (p.n.wholesale || 0); mt += p.english["machine translation"]; orig += p.english["English original"] + p.english["issuer's English edition"]; });
-  var S = [[f.length, "projects in the frame"], [pubs, "evidence publications, each decided by an author"], [comp, "companion documents, cited for status and law"], [out, "documents collected and not used (another issuer, off topic, or wholesale only)"]];
-  document.getElementById("stats").innerHTML = S.map(function (s) { return '<div class="card stat"><b>' + SITE.fmt(s[0]) + "</b><span>" + s[1] + "</span></div>"; }).join("");
-});
+(function () {
+  "use strict";
+  var S = SITE, $ = function (id) { return document.getElementById(id); };
+  Promise.all([S.get("assets/projects.json"), S.get("assets/results.json"), S.get("assets/pets.json")]).then(function (r) {
+    var PP = r[0], R = r[1], P = r[2];
+    var f = PP.projects.filter(function (p) { return p.frame; }), pubs = 0, docs = 0;
+    PP.projects.forEach(function (p) { Object.keys(p.n || {}).forEach(function (k) { docs += p.n[k] || 0; }); });
+    f.forEach(function (p) { pubs += p.pubs; });
+    var stats = [[f.length, "retail CBDC projects"], [pubs, "official publications read"], [R.projects.length, "projects measured"], [3, "language models, read independently"]];
+    $("stats").innerHTML = stats.map(function (s) { return "<div><b>" + S.fmt(s[0]) + "</b><span>" + s[1] + "</span></div>"; }).join("");
+    S.provenance(R.meta);
+    var RU = S.views.rules(R), rule = RU.main;
+    $("rule").innerHTML = RU.list.map(function (x, i) { return '<option value="' + S.esc(x.key) + '">' + S.esc(x.label + (i === 0 ? " (main reading)" : "")) + "</option>"; }).join("");
+    function draw() {
+      S.views.glance(R, rule, $("glance"), { link: true });
+      S.views.hyp(R, rule, $("hyp"));
+      S.views.balance(R, rule, $("bal-core"), ["T1", "T2"]);
+      S.views.balance(R, rule, $("bal-t3"), ["T3"]);
+    }
+    $("rule").addEventListener("change", function () { rule = this.value; draw(); });
+    $("glance").addEventListener("click", function (e) { var tr = e.target.closest("tr[data-id]"); if (tr && !e.target.closest("a")) location.href = "results.html#" + tr.getAttribute("data-id"); });
+    draw();
+    S.views.pets(P, $("petbars"), { minModels: 2, top: 14 });
+  }).catch(function (e) { $("glance").textContent = "The results could not be loaded (" + e.message + ")."; });
+  $("copy-bib").addEventListener("click", function () {
+    var t = $("bib").textContent, b = this;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = "Copied"; }, function () { b.textContent = "Select and copy the text"; });
+  });
+})();
 </script>
 </body>
 </html>

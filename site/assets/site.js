@@ -4,9 +4,17 @@
 (function () {
   "use strict";
   var S = (window.SITE = {});
-  var NAV = [["index.html", "Home"], ["map.html", "Map"], ["results.html", "Index"], ["cells.html", "History"], ["paragraphs.html", "Paragraphs"], ["pets.html", "PETs"], ["documents.html", "Documents"], ["paper.html", "Paper"], ["method.html", "Method"], ["replicate.html", "Replicate"], ["data.html", "Data"], ["about.html", "About"]];
+  var NAV = [["index.html", "Results"], ["documents.html", "Documents"], ["data.html", "Databases"], ["method.html", "Method"], ["replicate.html", "Replicate"], ["paper.html", "Paper"], ["about.html", "About"]];
+  var UNDER = { "results.html": "index.html", "cells.html": "index.html", "pets.html": "index.html", "map.html": "index.html", "paragraphs.html": "data.html", "translation.html": "documents.html" };
   S.REPO = "https://github.com/BokMartin/cbdc-dataset-v11";
   var here = location.pathname.split("/").pop() || "index.html";
+  var navHere = UNDER[here] || here;
+  // embed mode (a page shown inside another, e.g. the map on the home page): no header or footer, links open in the parent
+  S.embed = /[?&]embed\b/.test(location.search);
+  if (S.embed) {
+    document.documentElement.classList.add("embed");
+    var base = document.createElement("base"); base.target = "_top"; document.head.appendChild(base);
+  }
 
   // theme: follows the system, a visitor may override it (kept only in their browser)
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -15,9 +23,9 @@
   S.store = store;
 
   var header = document.querySelector("header.site");
-  if (header) {
+  if (header && !S.embed) {
     header.innerHTML = '<a class="skip" href="#main">Skip to content</a><div class="in"><a class="brand" href="index.html">CBDC <span>privacy</span> dataset</a>' +
-      '<nav class="main" aria-label="Main">' + NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[0] === here ? ' aria-current="page"' : "") + ">" + n[1] + "</a>"; }).join("") + "</nav>" +
+      '<nav class="main" aria-label="Main">' + NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[0] === navHere ? ' aria-current="page"' : "") + ">" + n[1] + "</a>"; }).join("") + "</nav>" +
       '<button class="theme-btn" type="button" aria-label="Switch colour theme">◐</button></div>';
     header.querySelector(".theme-btn").addEventListener("click", function () {
       var cur = document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -27,7 +35,7 @@
     });
   }
   var footer = document.querySelector("footer.site");
-  if (footer) footer.innerHTML = '<div class="in"><div><strong>Bok, M. &amp; Stroukal, D. (2026).</strong> CBDC privacy dataset (in development). Prague University of Economics and Business.</div>' +
+  if (footer && !S.embed) footer.innerHTML = '<div class="in"><div><strong>Bok, M. &amp; Stroukal, D. (2026).</strong> CBDC privacy dataset (in development). Prague University of Economics and Business.</div>' +
     '<div>Data and documentation CC BY 4.0 · code MIT · source on <a href="https://github.com/BokMartin/cbdc-dataset-v11">GitHub</a>. Official documents are not redistributed: every row links to its issuer.</div>' +
     '<div>No cookies, no analytics, no third-party scripts.</div></div>';
 
