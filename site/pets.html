@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PETs · CBDC privacy dataset</title>
 <meta name="description" content="Privacy-enhancing technologies named in the official design documents of retail CBDC projects, coded with the list of Nijsse and Pinto (2026).">
-<link rel="stylesheet" href="styles.css?v=20261130c">
+<link rel="stylesheet" href="styles.css?v=20261130e">
 </head>
 <body>
 <header class="site"></header>
@@ -21,7 +21,7 @@
   <p>The differences come from our method. Three models read every official document of a project, and a technique counts when at least two of them name it. A model may read a description of a running system as only considered, and techniques named outside the list can split the votes when the models word them differently.</p>
   </div>
   <div class="toolbar">
-    <label class="f">Show<select id="tier-filter"><option value="core">Core (T1 and T2)</option><option value="all">All projects</option><option value="T3">T3 (exploratory)</option></select></label>
+    <label class="f">Show<select id="tier-filter"><option value="all" selected>All projects</option><option value="core">Core (T1 and T2)</option><option value="T3">T3 (exploratory)</option></select></label>
     <label class="f">Mentioned by<select id="minm"><option value="1">at least one model</option><option value="2" selected>at least two models</option><option value="3">all three models</option></select></label>
     <span class="small legend-inline"><span><span class="dotc"></span> named</span><span><span class="dotc c"></span> endorsed or operational</span></span>
   </div>
@@ -37,7 +37,7 @@
   <section id="provenance" class="narrow"></section>
 </main>
 <footer class="site"></footer>
-<script src="assets/site.js?v=20261130c"></script>
+<script src="assets/site.js?v=20261130e"></script>
 <script>
 (function () {
   "use strict";

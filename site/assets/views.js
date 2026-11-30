@@ -145,6 +145,43 @@
     return out;
   };
 
+  /* the PET matrix: a row per technique, a column per project, a dot where at least minm models name it (filled: endorsed or operational) */
+  var PFAM = ["Cryptographic techniques", "Privacy architecture", "Other technologies", "other named", "Baseline / context"];
+  var PFAMLAB = { "other named": "Named outside the list of Nijsse and Pinto" };
+  V.petMatrix = function (P, names, tiers, el, opts) {
+    opts = opts || {};
+    var minm = opts.minModels || 2, tf = opts.tiers;
+    var nice = function (c) { return c.replace(/^other:/, "").replace(/_/g, " "); };
+    var rows = P.rows.filter(function (x) { return x.table === "retail" && x.models.length >= minm && (!tf || tf.indexOf(x.tier) >= 0) && (opts.baseline || x.family !== "Baseline / context"); });
+    var projs = {}; (opts.projects || []).forEach(function (k) { projs[k] = 1; }); rows.forEach(function (x) { projs[x.project] = 1; });
+    var PR = Object.keys(projs).sort(function (a, b) { return ((tiers[a] || "") + (names[a] || a)).localeCompare((tiers[b] || "") + (names[b] || b)); });
+    var by = {}; rows.forEach(function (x) { (by[x.code] = by[x.code] || {})[x.project] = x; });
+    var html = "<tr><th></th>" + PR.map(function (p, i) { return '<th class="proj' + (i && tiers[p] !== tiers[PR[i - 1]] ? " tsep" : "") + '" title="' + S.esc((names[p] || p) + ", " + (tiers[p] || "")) + '">' + S.esc(names[p] || p) + "</th>"; }).join("") + "<th>projects</th></tr>";
+    PFAM.forEach(function (fam) {
+      var codes = Object.keys(by).filter(function (c) { var x = by[c][Object.keys(by[c])[0]]; return x.family === fam; })
+        .sort(function (a, b) { return Object.keys(by[b]).length - Object.keys(by[a]).length || a.localeCompare(b); });
+      if (!codes.length) return;
+      if (fam === "other named" && opts.foldOther) {
+        var any = {}; codes.forEach(function (c) { Object.keys(by[c]).forEach(function (p) { any[p] = (any[p] || 0) + 1; }); });
+        html += '<tr class="fam"><th colspan="' + (PR.length + 2) + '">' + S.esc(PFAMLAB[fam]) + "</th></tr>" + '<tr><td class="code">techniques in the documents\' own words</td>' + PR.map(function (p, i) {
+          var sep = i && tiers[p] !== tiers[PR[i - 1]] ? ' class="tsep"' : "";
+          return "<td" + sep + (any[p] ? ' title="' + S.esc((names[p] || p) + ": " + any[p] + " named") + '"><b class="small">' + any[p] + "</b>" : ">") + "</td>";
+        }).join("") + '<td class="n">' + Object.keys(any).length + "</td></tr>";
+        return;
+      }
+      html += '<tr class="fam"><th colspan="' + (PR.length + 2) + '">' + S.esc(PFAMLAB[fam] || fam) + "</th></tr>";
+      codes.forEach(function (c) {
+        html += '<tr><td class="code">' + S.esc(nice(c)) + "</td>" + PR.map(function (p, i) {
+          var x = by[c][p], sep = i && tiers[p] !== tiers[PR[i - 1]] ? ' class="tsep"' : "";
+          if (!x) return "<td" + sep + "></td>";
+          return "<td" + sep + ' title="' + S.esc((names[p] || p) + " · " + nice(c) + ": " + x.models.length + " of 3 models" + (x.committed ? ", endorsed or operational" : "")) + '"><span class="dotc' + (x.committed ? " c" : "") + '"></span></td>';
+        }).join("") + '<td class="n">' + Object.keys(by[c]).length + "</td></tr>";
+      });
+    });
+    el.innerHTML = "<div class='scroll-x'><table class='pmatrix'>" + html + "</table></div>";
+    return PR.length;
+  };
+
   /* the techniques named by the most projects, by family */
   V.pets = function (P, el, opts) {
     opts = opts || {};

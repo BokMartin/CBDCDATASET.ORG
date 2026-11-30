@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CBDC privacy dataset</title>
 <meta name="description" content="What the official documents of 44 retail CBDC projects say about users' privacy, coded cell by cell by three language models. Exploratory results, open method, and code to repeat the test with your own model.">
-<link rel="stylesheet" href="styles.css?v=20261130c">
+<link rel="stylesheet" href="styles.css?v=20261130e">
 </head>
 <body class="home">
 <header class="site"></header>
@@ -83,11 +83,10 @@
   <section class="hsec" id="s-pets">
     <p class="sec-k">05 · Privacy-enhancing technologies</p>
     <h2>PETs named in the documents</h2>
-    <p class="sec-lead">The number of projects whose documents name each technique, counted when at least two of the three models find it. The list of techniques is from <a href="https://arxiv.org/abs/2602.23659">Nijsse and Pinto (2026)</a>. The dark part of a bar counts the projects where the technique is endorsed or running. Naming more techniques does not mean more privacy, so the chart is no score.</p>
-    <div class="dlslot" id="dl-pets"></div>
-    <div id="pets-fig"><div class="card" id="petbars"></div>
-    <div class="pet-legend small"><span><i class="pf-c"></i>cryptographic</span><span><i class="pf-a"></i>privacy architecture</span><span><i class="pf-o"></i>other technologies</span><span><i class="pf-dark"></i>endorsed or operational</span></div></div>
-    <p class="small"><a href="pets.html">PET matrix and every mention</a>, and how our reading compares with Nijsse and Pinto (2026).</p>
+    <p class="sec-lead">Which techniques the documents of each project name, for all 42 measured projects. A dot means the models found the technique in the project's documents. A filled dot means the documents say the technique is endorsed or running. The list of techniques is from <a href="https://arxiv.org/abs/2602.23659">Nijsse and Pinto (2026)</a>. Naming more techniques does not mean more privacy, so the matrix is no score.</p>
+    <div class="toolbar"><label class="f">Named by<select id="pet-minm"><option value="1">at least one model</option><option value="2" selected>at least two models</option><option value="3">all three models</option></select></label><span class="small legend-inline"><span><span class="dotc"></span> named</span><span><span class="dotc c"></span> endorsed or operational</span></span><div class="dlslot" id="dl-pets"></div></div>
+    <div class="card" id="pets-fig" style="padding:10px"><p class="small muted" id="pet-n" style="margin:0 0 6px"></p><div id="petmx"></div></div>
+    <p class="small">The <a href="pets.html">PET page</a> lists every mention with its document and page, and compares our reading with Nijsse and Pinto (2026).</p>
   </section>
 
   <section class="hsec" id="s-use">
@@ -112,8 +111,8 @@
   <section id="provenance" class="narrow"></section>
 </main>
 <footer class="site"></footer>
-<script src="assets/site.js?v=20261130c"></script>
-<script src="assets/views.js?v=20261130c"></script>
+<script src="assets/site.js?v=20261130e"></script>
+<script src="assets/views.js?v=20261130e"></script>
 <script>
 (function () {
   "use strict";
@@ -139,7 +138,12 @@
     $("rule").addEventListener("change", function () { rule = this.value; draw(); });
     $("glance").addEventListener("click", function (e) { var tr = e.target.closest("tr[data-id]"); if (tr && !e.target.closest("a")) location.href = "results.html#" + tr.getAttribute("data-id"); });
     draw();
-    S.views.pets(P, $("petbars"), { minModels: 2, top: 14 });
+    var tiers = {}; PP.projects.forEach(function (p) { tiers[p.code] = p.tier; });
+    function pmx() {
+      var m = +$("pet-minm").value, n = S.views.petMatrix(P, names, tiers, $("petmx"), { minModels: m, foldOther: true, projects: R.projects.filter(function (p) { return !p.masked; }).map(function (p) { return p.id; }) });
+      $("pet-n").textContent = n + " projects, ordered by tier (T1, T2, T3) and then by name. A dot counts when " + (m === 1 ? "at least one model" : m === 2 ? "at least two models" : "all three models") + " name the technique. An empty column means no technique was found. Techniques outside the list are counted in one row; the PET page names them.";
+    }
+    $("pet-minm").addEventListener("change", pmx); pmx();
     S.views.historySummary(H, $("hist-core"), ["T1", "T2"]);
     S.views.historySummary(H, $("hist-t3"), ["T3"]);
     var hids = Object.keys(H.projects).filter(function (k) { return !H.projects[k].masked; }).sort(function (a, b) { return (H.projects[a].tier + (names[a] || a)).localeCompare(H.projects[b].tier + (names[b] || b)); });
@@ -158,7 +162,7 @@
     S.dlbar($("dl-cells"), "cbdc_cells_by_question", { png: function () { return [$("cells-fig")]; }, rows: function () { return S.views.rowsBalance(R, rule); } });
     S.dlbar($("dl-hist"), "cbdc_cell_history", { png: function () { return [$("hist-fig")]; }, rows: function () { return S.views.rowsHistory(H, names); } });
     S.dlbar($("dl-hproj"), "cbdc_cell_history_project", { png: function () { return [$("hist-proj-fig")]; }, rows: function () { var k = $("hist-proj").value; return S.views.rowsHistory({ changes: H.changes.filter(function (c) { return c.project === k; }) }, names); } });
-    S.dlbar($("dl-pets"), "cbdc_pets", { png: function () { return [$("pets-fig")]; }, rows: function () { return S.views.rowsPets(P, names, 2); } });
+    S.dlbar($("dl-pets"), "cbdc_pets", { png: function () { return [$("pets-fig")]; }, rows: function () { return S.views.rowsPets(P, names, +$("pet-minm").value); } });
   }).catch(function (e) { $("glance").textContent = "The results could not be loaded (" + e.message + ")."; });
   $("copy-bib").addEventListener("click", function () {
     var t = $("bib").textContent, b = this;
