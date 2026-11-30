@@ -28,8 +28,6 @@ Earlier versions that nothing reads are in the full record ([archive/README.md](
 | `data/manifest/MASTER_MANIFEST.csv` | [2026-11-21](../data/manifest/MASTER_MANIFEST_2026-11-21.csv) | **current** | `26104a86641411be` |
 | `data/manifest/TIERS.csv` | [2026-11-17](../data/manifest/TIERS_2026-11-17.csv) | superseded by 2026-11-21 | `e1b4391e7d781580` |
 | `data/manifest/TIERS.csv` | [2026-11-21](../data/manifest/TIERS_2026-11-21.csv) | **current** | `e49a87129eaa0f2b` |
-| `data/registry/SOURCE_URL_AMENDMENT.csv` | [2026-11-02](../data/registry/SOURCE_URL_AMENDMENT_2026-11-02.csv) | superseded by 2026-11-30 | `1c6c9bf3ad26a9c1` |
-| `data/registry/SOURCE_URL_AMENDMENT.csv` | [2026-11-30](../data/registry/SOURCE_URL_AMENDMENT_2026-11-30.csv) | **current** | `725a2238a9fde2d7` |
 | `data/units/CANDIDATES.csv` | [2026-11-23](../data/units/CANDIDATES_2026-11-23.csv) | superseded by 2026-11-23b | `f9abe7e127ef3543` |
 | `data/units/CANDIDATES.csv` | [2026-11-23b](../data/units/CANDIDATES_2026-11-23b.csv) | **current** | `31d1ea8377eaefff` |
 | `data/units/EXPOSURE_REGISTRY.csv` | [2026-11-23](../data/units/EXPOSURE_REGISTRY_2026-11-23.csv) | superseded by 2026-11-26 | `795e753a0459b4fd` |
@@ -47,7 +45,7 @@ The production pipeline of 23 and 24 Nov 2026 does not use them. Each stays for 
 | [`scripts/extraction/extract_api.py`](../scripts/extraction/extract_api.py) | extractor of the v1.1 development runs; its API client is still used by scripts/frame/prescreen_gap_check.py; production uses scripts/pipeline/runner.py with scripts/extraction/v122.py | ADR-002 |
 | [`scripts/index_mock.py`](../scripts/index_mock.py) | generator of synthetic (MOCK) projects; the tests use it to run the index chain end to end; its output is not a result | ADR-009, tests/test_derive_index.py |
 
-## 3. Dated files with a single version (76)
+## 3. Dated files with a single version (78)
 
 Each is the only version of its family and therefore current, unless a document names it as a dated record.
 
@@ -87,6 +85,8 @@ Each is the only version of its family and therefore current, unless a document 
 - `data/registry/LICENCES_BY_INSTITUTION_2026-11-02.csv`
 - `data/registry/REGISTRY_ADDITIONS_2026-11-02.csv`
 - `data/registry/REGISTRY_AMENDMENT_2026-11-02.csv`
+- `data/registry/SOURCE_URL_AMENDMENT_2026-11-02.csv`
+- `data/registry/SOURCE_URL_EXACT_2026-11-30.csv`
 - `data/site/PUBLISHED_TRANSLATIONS_2026-11-21.csv`
 - `data/translation/ENGLISH_EDITIONS_2026-11-10.csv`
 - `data/translation/TRANSLATION_QUEUE_2026-11-13.csv`

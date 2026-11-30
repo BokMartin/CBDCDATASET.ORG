@@ -24,7 +24,7 @@ handoff of 21 Nov with its later notes is in the full record ([`archive/README.m
    Then (MB, 30 Nov): the research script also writes the talk table and the PET observations that the site reads
    (`build_results_site.py --exploratory <its --out folder>`; `--pack` is gone), `scripts/site/export_own_talk.py` writes
    the paragraphs and `scripts/talk/l1_union.py` the L1 list; 17 measured documents got an exact official address
-   (`data/registry/SOURCE_URL_AMENDMENT_2026-11-30.csv`, two have none); the Norges Bank texts stay in the history. Still
+   (`data/registry/SOURCE_URL_EXACT_2026-11-30.csv`, two have none); the Norges Bank texts stay in the history. Still
    open: a worked replication example and the decision log points that MB and DS have to settle (A7b dispositions in the
    project folder).
 

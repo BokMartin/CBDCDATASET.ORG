@@ -134,7 +134,8 @@ def build():
         if i and u and u.startswith("http"):
             url.setdefault(i, u.strip())
     url_note = {}  # documents whose exact address could not be found, or whose file is an excerpt (audit A7b, 30 Nov 2026)
-    for f in sorted(glob.glob(D("registry", "SOURCE_URL_AMENDMENT_2*.csv")), reverse=True):  # newest amendment first
+    # exact addresses found after audit A7b first, then the amendment of 2 Nov (both are read; neither replaces the other)
+    for f in (D("registry", "SOURCE_URL_EXACT_2026-11-30.csv"), D("registry", "SOURCE_URL_AMENDMENT_2026-11-02.csv")):
         for r in read(f):
             add(r["doc_id"], r["url"])
             if r["url_kind"] == "not_found":
