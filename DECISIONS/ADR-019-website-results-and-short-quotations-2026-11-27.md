@@ -41,3 +41,9 @@ enough. Earlier commits of the branch keep the unmasked files; history is not re
 projects withheld, and the combination rule undecided, the hypothesis has no verdict on the site; the flags of the
 projects shown are computed from the same cells as the index. `tests/test_site_results.py` checks the masking, a quotation
 limit of exactly 300 characters (the ellipsis included) and a page on every PET reference to a PDF.
+
+## Addendum, 30 Nov 2026: masking lifted
+
+MB and DS decided on 30 Nov 2026 to present the results as exploratory (at least two of the three models agree) and not to
+run the blind verification. MB then chose on the decision card (30 Nov 2026 08:35 UTC) to show the values of the 14
+projects again. The site data are rebuilt without `--mask`; the option stays in the builder.

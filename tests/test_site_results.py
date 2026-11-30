@@ -5,8 +5,9 @@ import json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = os.path.join(ROOT, "site", "assets")
 FILES = ("results.json", "cell_history.json", "pets.json", "paragraphs.json")
-# Withheld until the authors' verification ends; a change here needs MB's decision.
-UNDER_VERIFICATION = {"AU", "BS", "CA", "EU", "HK", "IL", "IN", "JM", "JP", "KZ", "NZ", "RU", "SE", "TW"}
+# Projects whose model values are withheld (--mask). 27 Nov: the 14 under verification; 30 Nov: none, the verification is
+# not done and the results are exploratory (MB). A change here needs MB's decision.
+UNDER_VERIFICATION = set()
 
 
 def load(n):
