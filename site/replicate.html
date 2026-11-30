@@ -99,7 +99,7 @@ python scripts/site/build_results_site.py --cells cells/ --pack results/ --histo
 <h2>What stays outside the repository</h2>
 <ul>
   <li>The models' raw answers contain source text, so they stay outside the repository. The run records keep their SHA-256, so a copy can be checked against them.</li>
-  <li>Talk counts per project under the two-of-three rule are computed by <a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/scripts/exploratory_two_of_three.py"><code>scripts/exploratory_two_of_three.py</code></a>. The cell history on the home page was built from the production run of 23 and 24 November 2026. The script that built it is not in the repository yet.</li>
+  <li>Talk counts per project under the two-of-three rule are computed by <a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/scripts/exploratory_two_of_three.py"><code>scripts/exploratory_two_of_three.py</code></a>. The cell history and its change log are rebuilt from the production run by <a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/scripts/site/build_cell_history.py"><code>scripts/site/build_cell_history.py</code></a>, which reduces each model's answers again as the documents of a project are added one by one.</li>
 </ul>
 <p class="small muted">Questions and corrections: <a href="about.html">About</a>. Licences: <a href="data.html">Databases</a>.</p>
 </div>

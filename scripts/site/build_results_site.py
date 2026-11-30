@@ -7,7 +7,7 @@ stay as they are.
 Inputs are files outside the repository, because the model outputs hold source text (ADR-014, REDUCER_REPAIR_2026-11-26):
   --cells DIR      cells_claude.json, cells_sol62.json, cells_deepseek.json (scripts/extraction/reduce_v122.py output)
   --pack DIR       results files: CBDC_privacy_talk_hypothesis_*.csv, CBDC_PET_observations_*.csv
-  --history DIR    CBDC_cell_history_all_projects_*.csv, CBDC_change_log_*.csv
+  --history DIR    CBDC_cell_history_all_projects_*.csv, CBDC_change_log_*.csv (scripts/site/build_cell_history.py)
   --paragraphs F   optional: relevant own-voice units (project, doc_key, page_index, unit_id, aspect, voice, basis, decision, text)
   --status TEXT    what the results are, shown on every page (default: preliminary model output, not verified by the authors)
   --mask CODES     projects whose model values are withheld (comma list): the authors verify them blind, so no model value,
