@@ -9,10 +9,11 @@
 </head>
 <body>
 <header class="site"></header>
+<div class="prelim noembed" id="prelim" hidden role="note"></div>
 <main id="main">
-  <h1>The 44 projects</h1>
-  <p class="lead">43 national retail CBDC projects and the digital euro. Colour a project by its official status or by how many official documents we read as evidence, and drag the year to watch the record grow. Click a project for its documents.</p>
-  <div class="note" id="as-of"></div>
+  <h1 class="noembed">The 44 projects</h1>
+  <p class="lead noembed">43 national retail CBDC projects and the digital euro. You can colour each project by its official status or by the number of evidence documents, and move the year slider to see when the documents appeared. Click a project to see its documents and its privacy index.</p>
+  <div class="note noembed" id="as-of"></div>
   <div class="map-layout">
     <div>
       <div class="map-box">
@@ -21,6 +22,8 @@
             <option value="status">Official project status</option>
             <option value="docs">Evidence publications up to the year</option>
             <option value="first">Year of the first evidence publication</option>
+            <option value="tier">Analysis tier (core or exploratory)</option>
+            <option value="index">Privacy index (exploratory)</option>
           </select></label>
           <div class="f" id="yr-box"><span class="f" style="display:block">Year</span><span class="yr"><input type="range" id="year" min="2016" max="2026" step="1" value="2026" aria-label="Year"><output id="year-out" for="year">2026</output><button class="btn ghost sm" type="button" id="play" aria-label="Play the years">▶</button></span></div>
         </div>
@@ -29,19 +32,19 @@
         <div class="tip" id="tip"></div>
         <div class="legend" id="legend"></div>
       </div>
-      <p class="small muted" style="margin-top:10px">Small territories (for example the Bahamas, Aruba, Hong Kong, Macao, Singapore, Mauritius, Palau) are drawn as circles. The euro area is one project: its members share one colour. Countries in a darker grey hold documents we collected but are outside the frame (no national retail project, wholesale only, or a currency union not in the frame). Status is the official one as documented on the date shown in each profile; it is not a result of this dataset.</p>
+      <p class="small muted noembed" style="margin-top:10px">Small territories (for example the Bahamas, Aruba, Hong Kong, Macao, Singapore, Mauritius, Palau) are drawn as circles. The euro area is one project: its members share one colour. Countries in a darker grey hold documents we collected but are outside the frame (no national retail project, wholesale only, or a currency union not in the frame). Status is the official one, as documented on the date shown in each profile. It is not a result of this dataset.</p>
     </div>
     <aside class="panel card" id="panel" aria-live="polite"></aside>
   </div>
 
-  <h2>All projects</h2>
-  <div class="scroll-x card" style="padding:6px 10px">
+  <h2 class="noembed">All projects</h2>
+  <div class="scroll-x card noembed" style="padding:6px 10px">
     <table class="ptable" id="ptable">
       <thead><tr><th scope="col">Project</th><th scope="col">Status</th><th scope="col">Tier</th><th scope="col" class="n">Evidence publications</th><th scope="col">Years</th><th scope="col" class="n">Companions</th><th scope="col" class="n">Not used</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
-  <p class="small muted">Tiers group projects by the number of evidence publications (T1 eight or more, T2 five to seven, T3 four or fewer); they decide how deep the later analysis can go for a project, not how much a project cares about privacy.</p>
+  <p class="small muted noembed">Tiers group projects by the number of evidence publications, frozen on 17 November 2026 (T1 eight or more, T2 five to seven, T3 four or fewer). T1 and T2 are the 16 core projects of the analysis. T3 projects are reported as exploratory, and many of them are unfinished CBDC research. A tier sets how far the analysis can go for a project. It says nothing about how much a project cares about privacy.</p>
 </main>
 <footer class="site"></footer>
 <script src="assets/vendor/d3.v7.min.js"></script>

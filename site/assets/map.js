@@ -1,22 +1,30 @@
-/* Map page: D3 + TopoJSON, world geometry vendored (Natural Earth 1:50m via world-atlas). Reads site/assets/projects.json
-   and site/assets/documents.json. Shows corpus facts and official status only; never a measurement result. */
+/* Map page: D3 + TopoJSON, world geometry vendored (Natural Earth 1:50m via world-atlas). Reads site/assets/projects.json,
+   site/assets/documents.json and, for the privacy index, site/assets/results.json (preliminary, marked as such). */
 (function () {
   "use strict";
   var S = window.SITE, $ = function (id) { return document.getElementById(id); };
   var W = 960, H = 500;
   var DOC_BINS = [[0, 0, "none yet"], [1, 2, "1 to 2"], [3, 4, "3 to 4"], [5, 7, "5 to 7 (T2 level)"], [8, 999, "8 or more (T1 level)"]];
   var DOC_COL = ["#e9e5da", "#c6dbef", "#85b6da", "#3d88c2", "#0f4d85"];
+  // analysis tiers of 17 Nov 2026: T1 and T2 are the 16 core projects, T3 is exploratory (Registration A §1, ADR-012 D1)
+  var TIER = { T1: ["T1 · core", "#0f4d85"], T2: ["T2 · core", "#3d88c2"], T3: ["T3 · exploratory, often unfinished CBDC research", "#e3b45c"] };
+  S.tierLabel = function (t) { return (TIER[t] || [t])[0]; };
 
-  Promise.all([S.get("assets/projects.json"), S.get("assets/documents.json"), S.get("assets/vendor/countries-50m.json")])
-    .then(function (r) { init(r[0], r[1], r[2]); })
+  Promise.all([S.get("assets/projects.json"), S.get("assets/documents.json"), S.get("assets/vendor/countries-50m.json"),
+    S.get("assets/results.json").catch(function () { return null; })])
+    .then(function (r) { init(r[0], r[1], r[2], r[3]); })
     .catch(function (e) { $("panel").innerHTML = "<p>Could not load the map (" + S.esc(e.message) + ").</p>"; });
 
-  function init(PP, DD, world) {
+  var IX_BINS = [[0, 0.2, "#b5523b"], [0.2, 0.4, "#de8f6e"], [0.4, 0.6, "#e9e1c9"], [0.6, 0.8, "#7fb89b"], [0.8, 1.01, "#1f6f50"]];
+  function init(PP, DD, world, RR) {
+    var IX = {}; if (RR) RR.projects.forEach(function (x) { IX[x.id] = x; });
+    if (RR) S.prelim(RR.meta);
+    var RK = RR && RR.meta.rules ? RR.meta.rules[0].key : "prov", RLAB = RR && RR.meta.rules ? RR.meta.rules[0].label.toLowerCase() : "provisional reading";
     var meta = PP.meta, projects = PP.projects, docs = DD.documents;
     var P = {}, byGeo = {};
     projects.forEach(function (p) { P[p.code] = p; p.geo.forEach(function (g) { byGeo[g] = p; }); });
     var frame = projects.filter(function (p) { return p.frame; });
-    $("as-of").innerHTML = "<strong>Corpus as of " + meta.as_of + "; official status as documented up to " + meta.status_as_of + ".</strong> No measurement result is shown: the coding of the documents has not been run yet.";
+    $("as-of").innerHTML = "<strong>Corpus as of " + meta.as_of + "; official status as documented up to " + meta.status_as_of + ".</strong>" + (RR ? " The privacy index is exploratory. It keeps the values that at least two of three models agree on, and the authors have not checked them against the sources." : "");
 
     var years = [];
     frame.forEach(function (p) { Object.keys(p.ev_by_year).forEach(function (y) { years.push(+y); }); });
@@ -34,11 +42,15 @@
     function colour(p) {
       if (state.mode === "status") return (S.STATUS[p.status] || S.STATUS.NA)[1];
       if (state.mode === "docs") return DOC_COL[bin(pubsUpTo(p, state.year))];
+      if (state.mode === "tier") return (TIER[p.tier] || TIER.T3)[1];
+      if (state.mode === "index") { var x = IX[p.code]; if (!x || x.masked) return DOC_COL[0]; var m = (x.index[RK][0] + x.index[RK][1]) / 2; for (var i = 0; i < IX_BINS.length; i++) if (m < IX_BINS[i][1]) return IX_BINS[i][2]; return DOC_COL[0]; }
       return p.ev_years.length ? FIRST(p.ev_years[0]) : DOC_COL[0];
     }
     function label(p) {
       if (state.mode === "status") return (S.STATUS[p.status] || S.STATUS.NA)[0];
       if (state.mode === "docs") { var n = pubsUpTo(p, state.year); return n + " evidence publication" + (n === 1 ? "" : "s") + " up to " + state.year; }
+      if (state.mode === "tier") return S.tierLabel(p.tier);
+      if (state.mode === "index") { var x = IX[p.code]; if (x && x.masked) return "privacy index withheld until the authors' verification"; return x ? "privacy index " + x.index[RK][0].toFixed(2) + (x.index[RK][1] !== x.index[RK][0] ? " to " + x.index[RK][1].toFixed(2) : "") + " (exploratory)" : "no index (no readable text)"; }
       return p.ev_years.length ? "first evidence publication " + p.ev_years[0] : "no evidence publication";
     }
 
@@ -95,6 +107,11 @@
       } else if (state.mode === "docs") {
         var cnt = DOC_BINS.map(function () { return 0; }); frame.forEach(function (p) { cnt[bin(pubsUpTo(p, state.year))]++; });
         items = DOC_BINS.map(function (b, i) { return [DOC_COL[i], b[2] + " (" + cnt[i] + ")"]; });
+      } else if (state.mode === "index") {
+        items = IX_BINS.map(function (b) { return [b[2], b[0].toFixed(1) + " to " + Math.min(b[1], 1).toFixed(1)]; }).concat([[DOC_COL[0], "no index, or withheld until verification"]]);
+        items.push(["transparent", "middle of the interval, " + RLAB + "; exploratory, not a ranking"]);
+      } else if (state.mode === "tier") {
+        items = ["T1", "T2", "T3"].map(function (t) { return [TIER[t][1], TIER[t][0] + " (" + frame.filter(function (p) { return p.tier === t; }).length + ")"]; });
       } else {
         items = [y0, Math.round((y0 + y1) / 2), y1].map(function (y) { return [FIRST(y), String(y)]; }).concat([[DOC_COL[0], "none"]]);
       }
@@ -110,10 +127,10 @@
     }
     function panel(p) {
       if (!p) {
-        var n = { evidence: 0, companion: 0, dropped: 0, wholesale: 0 }, pubs = 0;
-        frame.forEach(function (q) { Object.keys(n).forEach(function (k) { n[k] += q.n[k]; }); pubs += q.pubs; });
+        var n = {}, pubs = 0;
+        frame.forEach(function (q) { Object.keys(q.n).forEach(function (k) { n[k] = (n[k] || 0) + q.n[k]; }); pubs += q.pubs; });
         $("panel").innerHTML = "<h2>44 projects</h2><div class='sub'>Click a country or a row of the table below.</div>" +
-          "<p><b>" + pubs + "</b> evidence publications, <b>" + n.companion + "</b> companions and <b>" + (n.dropped + n.wholesale) + "</b> documents not used, for the projects in the frame.</p>" +
+          "<p><b>" + pubs + "</b> evidence publications, <b>" + n.companion + "</b> companions and <b>" + ((n.dropped || 0) + (n.wholesale || 0)) + "</b> documents not used, for the projects in the frame.</p>" +
           "<p><a class='btn sm' href='documents.html'>Browse all documents</a></p>";
         return;
       }
@@ -128,10 +145,12 @@
       var mx = Math.max.apply(null, ys.map(function (y) { return p.ev_by_year[y] || 0; }).concat([1]));
       var spark = p.frame ? '<div class="small muted">Evidence publications by year</div><div class="spark" aria-hidden="true">' + ys.map(function (y) { return '<i style="height:' + (100 * (p.ev_by_year[y] || 0) / mx) + '%" title="' + y + ": " + (p.ev_by_year[y] || 0) + '"></i>'; }).join("") + '</div><div class="spark-x"><span>' + y0 + "</span><span>" + y1 + "</span></div>" : "";
       var en = p.frame && p.pubs ? '<p class="small" style="margin-top:12px">English text for measurement: ' + Object.keys(p.english).filter(function (k) { return p.english[k]; }).map(function (k) { return p.english[k] + " " + k; }).join(", ") + ".</p>" : "";
-      $("panel").innerHTML = "<h2>" + S.esc(p.name) + "</h2><div class='sub'>" + (p.project_name ? S.esc(p.project_name) + " · " : "") + (p.frame ? "tier " + S.esc(p.tier) : "outside the frame") + "</div>" +
+      $("panel").innerHTML = "<h2>" + S.esc(p.name) + "</h2><div class='sub'>" + (p.project_name ? S.esc(p.project_name) + " · " : "") + (p.frame ? "tier " + S.esc(S.tierLabel(p.tier)) : "outside the frame") + "</div>" +
         '<p><span class="dot" style="background:' + st[1] + '"></span> <b>' + S.esc(st[0]) + "</b>" + (p.status_date ? " as of " + S.esc(p.status_date) : "") +
         (p.status_url ? ' · <a href="' + S.esc(p.status_url) + '" target="_blank" rel="noopener">source ↗</a>' : "") + "</p>" +
         (p.members.length ? "<p class='small muted'>One project for " + p.members.length + " member states; documents of the ECB and of national central banks of the euro area belong to it.</p>" : "") +
+        (IX[p.code] && IX[p.code].masked ? "<div class='card' style='padding:10px;margin:10px 0'><div class='small muted'>Privacy index</div>Withheld until the authors' verification.</div>" : "") +
+        (IX[p.code] && !IX[p.code].masked ? "<div class='card' style='padding:10px;margin:10px 0'><div class='small muted'>Privacy index, exploratory (" + S.esc(RLAB) + ")</div>" + S.ivbar(IX[p.code].index[RK]) + "<div class='small' style='margin-top:6px'><a href='results.html#" + p.code + "'>Cells and quotations</a> · <a href='cells.html#" + p.code + "'>history of the cells</a> · <a href='pets.html'>PETs</a></div></div>" : "") +
         bars + spark + en +
         (ev.length ? "<h3>Evidence publications</h3><ul class='plain doclist'>" + ev.slice(0, 8).map(function (d) {
           return "<li><span class='muted'>" + (d.y || "n.d.") + "</span> " + (d.u ? '<a href="' + S.esc(d.u) + '" target="_blank" rel="noopener">' + S.esc(d.t) + "</a>" : S.esc(d.t)) + "</li>";
@@ -145,9 +164,9 @@
       .html(function (p) {
         var st = S.STATUS[p.status] || S.STATUS.NA;
         return "<td><b>" + S.esc(p.name) + "</b>" + (p.project_name ? "<div class='small muted'>" + S.esc(p.project_name) + "</div>" : "") + "</td>" +
-          '<td><span class="dot" style="background:' + st[1] + '"></span> ' + S.esc(st[0]) + "</td><td>" + S.esc(p.tier) + "</td>" +
+          '<td><span class="dot" style="background:' + st[1] + '"></span> ' + S.esc(st[0]) + "</td><td>" + S.esc(p.tier) + (p.tier === "T3" ? "<div class='small muted'>exploratory</div>" : "") + "</td>" +
           '<td class="n">' + p.pubs + "</td><td>" + (p.ev_years.length ? p.ev_years[0] + (p.ev_years[1] !== p.ev_years[0] ? " to " + p.ev_years[1] : "") : "") + "</td>" +
-          '<td class="n">' + p.n.companion + '</td><td class="n">' + (p.n.dropped + p.n.wholesale) + "</td>";
+          '<td class="n">' + p.n.companion + '</td><td class="n">' + ((p.n.dropped || 0) + (p.n.wholesale || 0)) + "</td>";
       })
       .on("click", function (ev, p) { select(p.code); window.scrollTo({ top: 0, behavior: "smooth" }); })
       .on("keydown", function (ev, p) { if (ev.key === "Enter") select(p.code); });
