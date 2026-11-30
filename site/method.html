@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Method · CBDC privacy dataset</title>
 <meta name="description" content="How the CBDC privacy dataset is built: source rule, two layers, checks, and what it will not claim.">
-<link rel="stylesheet" href="styles.css?v=20261130e">
+<link rel="stylesheet" href="styles.css?v=20261130f">
 </head>
 <body>
 <header class="site"></header>
@@ -21,7 +21,7 @@
   <li><b>Sentences</b><span>text split into units before any model sees it</span></li>
   <li><b>Talk</b><span>which sentences speak about users' privacy, in whose voice</span></li>
   <li><b>Cells</b><span>ten design questions, each value with a quotation and page</span></li>
-  <li><b>Three models</b><span>each reads on its own, and a value needs two of three</span></li>
+  <li><b>Three models</b><span>each reads on its own; soft agreement needs two of three, hard agreement all three</span></li>
   <li><b>Index</b><span>mean of seven cells as an interval, with talk reported beside it</span></li>
 </ol>
 <div class="narrow">
@@ -43,12 +43,12 @@
 <h2>Languages</h2>
 <p>Documents not in English are read in the issuer's own English edition where one exists, otherwise in a machine translation made through a provider's API with a full run record. We translated documents of the projects that had five or more evidence publications on 10 November 2026. Seven translated documents belong to three projects that have fewer today. Translated text counts as different from the original only where a word that sets the weight of a statement changed, such as could and will, or where a passage was paired with the wrong one.</p>
 <h2>Checks</h2>
-<p>Every model run leaves a run record with the exact model, the prompt hash, the inputs and a log of each call. An independent model audited the instrument four times, and the open findings are listed in the repository. The authors have not checked the cells against the sources, so the results are exploratory and none of them is reported as validated.</p>
+<p>The frame, the commitment rule, the index and the hypothesis were frozen on 23 November 2026, before the first production run. The rule that combines the three models was set on 30 November 2026, after the authors had seen the results. Soft agreement, at least two of three models, is the main reading. Hard agreement, all three models, is shown beside it. Every model run leaves a run record with the exact model, the prompt hash, the inputs and a log of each call. An independent model audited the instrument four times, and the open findings are listed in the repository. The authors have not checked the cells against the sources, so the results are exploratory and none of them is reported as validated.</p>
 <h2>What the dataset will not claim</h2>
 <p>The dataset does not rank projects by how much they talk about privacy and does not call any project silent. It does not combine talk and commitment in one score, and it makes no causal claims.</p>
 </div>
 </main>
 <footer class="site"></footer>
-<script src="assets/site.js?v=20261130e"></script>
+<script src="assets/site.js?v=20261130f"></script>
 </body>
 </html>

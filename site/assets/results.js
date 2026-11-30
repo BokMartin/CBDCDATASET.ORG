@@ -12,7 +12,8 @@
   function pct(x) { return x == null ? "–" : Math.round(100 * x) + "%"; }
   function yn(b) { return b ? "yes" : "no"; }
 
-  S.get("assets/results.json").then(function (R) {
+  Promise.all([S.get("assets/results.json"), S.get("assets/legal_basis.json").catch(function () { return null; })]).then(function (rr) {
+    var R = rr[0], L = rr[1], LB = S.views.lbMap(L);
     S.prelim(R.meta); S.provenance(R.meta);
     var RULES = R.meta.rules || [{ key: "prov", label: "Provisional" }, { key: "strict", label: "Strict" }];
     var rule = RULES[0].key, RL = {};
@@ -20,7 +21,7 @@
     $("rule").innerHTML = RULES.map(function (r, i) { return '<option value="' + S.esc(r.key) + '">' + S.esc(r.label + (i === 0 ? " (main reading)" : "")) + "</option>"; }).join("");
 
     function hyp() { S.views.hyp(R, rule, $("hyp")); }
-    function glance() { S.views.glance(R, rule, $("glance")); }
+    function glance() { S.views.glance(R, rule, $("glance"), { lb: LB }); }
     var rows = R.projects.slice().sort(function (a, b) { return a.tier.localeCompare(b.tier) || a.name.localeCompare(b.name); });
     function paint() {
       var f = $("tier-filter").value, last = "";
@@ -70,7 +71,8 @@
       d.innerHTML = "<h2 style='margin-top:0'>" + S.esc(p.name) + " <span class='small muted'>" + S.esc(S.TIERLABEL[p.tier] || p.tier) + "</span></h2>" +
         "<p class='small'>Index: " + RULES.map(function (r) { return S.esc(r.label.toLowerCase()) + " " + S.ivbar(p.index[r.key]); }).join(" · ") + ". <a href='cells.html#" + S.esc(p.id) + "'>How the cells developed document by document</a> · <a href='documents.html#project=" + S.esc(p.id) + "'>documents</a> · <a href='map.html#" + S.esc(p.id) + "'>map</a>.</p>" +
         "<div class='scroll-x'><table class='ptable cells'><thead><tr><th>Cell</th><th>Value in each reading</th><th>The three models, with the quotation each value rests on</th></tr></thead><tbody>" + cells + "</tbody></table></div>" +
-        "<p class='small muted'>Quotations are short extracts (at most " + R.meta.quote_max + " characters) from the official documents; the link opens the issuer's own copy at the page.</p>";
+        "<p class='small muted'>Quotations are short extracts (at most " + R.meta.quote_max + " characters) from the official documents; the link opens the issuer's own copy at the page.</p>" +
+        (L ? S.views.lbDetail(L, LB[p.id]) : "");
       d.scrollIntoView({ behavior: "smooth", block: "start" });
       history.replaceState(null, "", "#" + p.id);
     }

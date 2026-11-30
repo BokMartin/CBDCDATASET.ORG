@@ -51,9 +51,10 @@ QUOTE_MAX = 300
 STATUS = "Exploratory results: output of three language models combined by a stated rule, not verified by the authors"
 # Readings of the three models, the first is the one the pages open with (MB and DS, 30 Nov 2026: exploratory results where
 # at least two of the three models agree). The others are shown beside it as sensitivity.
-RULES = [("maj", "At least two of the three models", "a cell has the value that at least two of the three models give"),
-         ("strict", "All three models", "a cell has a value only when all three models give the same value"),
+RULES = [("maj", "Soft agreement: at least two of three models", "a cell has the value that at least two of the three models give"),
+         ("strict", "Hard agreement: all three models", "a cell has a value only when all three models give the same value"),
          ("prov", "One model, none contradicting", "a cell has a value when at least one model gives it and no model gives another")]
+SHOWN_RULES = ("maj", "strict")  # the two readings the site offers (MB, 30 Nov 2026); "prov" stays in the data as sensitivity
 MANIFEST = os.path.join(ROOT, "data", "units", "UNITS_MANIFEST_2026-11-23b.csv")
 PET_PAPER = {"title": "Nijsse, J. and Pinto, A. (2026). Central Bank Digital Currencies: Where is the Privacy, Technology, and Anonymity? arXiv:2602.23659v2.",
              "url": "https://arxiv.org/abs/2602.23659"}
@@ -249,7 +250,7 @@ def build(a):
         hyp["reason"] = "Exploratory: the thresholds were recorded before the run; the combination of the models was chosen after it."
 
     meta = {"status": a.status or STATUS, "sources": sources, "inputs": inputs, "models": dict(MODELS),
-            "rules": [{"key": r, "label": l, "def": d} for r, l, d in RULES], "cells7": CELLS7, "cells4": list(di.CORE4), "quote_max": QUOTE_MAX, "pet_paper": PET_PAPER, "masked": masked,
+            "rules": [{"key": r, "label": l, "def": d} for r, l, d in RULES if r in SHOWN_RULES], "cells7": CELLS7, "cells4": list(di.CORE4), "quote_max": QUOTE_MAX, "pet_paper": PET_PAPER, "masked": masked,
             "masked_note": "Withheld until the authors' verification: the model values of these projects are not published."}
     results = {"meta": meta, "hypothesis": hyp, "projects": out}
 

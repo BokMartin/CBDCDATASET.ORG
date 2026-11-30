@@ -1,0 +1,5380 @@
+{
+ "meta": {
+  "title": "Legal basis of retail CBDC projects (exploratory)",
+  "as_of": "2026-11-30",
+  "method": "Each model searched the web for official legal sources (constitution, statutes, official gazette, central bank and ministry sites, EUR-Lex and the Council register) under one fixed prompt (v0.3; B01 on v0.2) and reported seven fields with verbatim quotes. Every quote was checked automatically against the page it cites, without bypassing bot protection.",
+  "rule": "A field takes a value where at least 2 of 3 models agree; where only two models answered, both must agree. Otherwise the field shows 'Models disagree'. 'agreed_verified' means at least one agreeing model's quote was found on the cited official page.",
+  "models": {
+   "claude": "Claude (Anthropic): B01 in a claude.ai chat, B02-B11 in a Claude session without API",
+   "deepseek": "deepseek-v4-pro via API with web search",
+   "astra": "astra (OpenAI chat), B01-B03 only"
+  },
+  "caveat": "Exploratory. A description of what official texts say, not a legal opinion.",
+  "fields": {
+   "specific_norm": "CBDC-specific legal norm",
+   "authority_basis": "What the work rests on today",
+   "issuance_decider": "Who decides on issuance",
+   "required_step": "Legal step required before issuance",
+   "privacy_in_law": "Privacy provision in law",
+   "constitution.currency_clause": "Constitution assigns currency issue",
+   "amendment.class": "How hard the highest norm is to change"
+  },
+  "value_labels": {
+   "in_force": "In force",
+   "adopted_not_effective": "Adopted, not yet in force",
+   "bill": "Bill before the legislature",
+   "proposal": "Published proposal",
+   "announced_intent": "Announced intention only",
+   "none_found": "None found",
+   "not_determined": "Not determined",
+   "specific_cbdc_norm": "CBDC-specific norm",
+   "cb_act_explicit_digital": "Central bank act covers digital currency",
+   "cb_general_mandate_only": "Central bank's general mandate only",
+   "government_decision": "Government decision",
+   "central_bank": "Central bank",
+   "legislature": "Legislature",
+   "government": "Government",
+   "central_bank_with_government_consent": "Central bank with government consent",
+   "joint_central_bank_government": "Central bank and government jointly",
+   "not_stated": "Not stated",
+   "none_stated_as_required": "None stated as required",
+   "statute_required": "A statute is required",
+   "statute_amendment_required": "An amendment of a statute is required",
+   "constitutional_amendment_required": "A constitutional amendment is required",
+   "completed": "Required step completed",
+   "in_bill_or_proposal": "In a bill or proposal",
+   "promised_future_law": "Promised in a future law",
+   "security_duty_only": "Only information-security duties",
+   "yes": "Yes",
+   "no": "No",
+   "no_codified_constitution": "No codified constitution",
+   "not_checked": "Not checked",
+   "constitution": "Constitution",
+   "treaty_revision": "Treaty revision",
+   "supranational_regulation": "EU regulation",
+   "statute_qualified": "Statute (qualified majority)",
+   "statute_ordinary": "Ordinary statute",
+   "secondary": "Secondary legislation",
+   "n/a": "Not applicable",
+   "no_agreement": "Models disagree"
+  }
+ },
+ "projects": [
+  {
+   "project": "BS",
+   "name": "Bahamas",
+   "tier": "T2",
+   "issuer": "Central Bank of The Bahamas",
+   "models": [
+    "astra",
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 3,
+   "fields": {
+    "specific_norm": {
+     "value": "in_force",
+     "label": "In force",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "in_force",
+      "claude": "in_force",
+      "deepseek": "in_force"
+     },
+     "quote": {
+      "text": "passed into law in November, 2021.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.centralbankbahamas.com/news/press-releases/central-bank-of-the-bahamas-annual-report-statement-of-accounts-2021-1",
+      "article": "Central Bank 2021 annual report announcement, paragraph on the regulations",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "authority_basis": {
+     "value": "specific_cbdc_norm",
+     "label": "CBDC-specific norm",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "specific_cbdc_norm",
+      "claude": "specific_cbdc_norm",
+      "deepseek": "specific_cbdc_norm"
+     },
+     "quote": {
+      "text": "Empower the Central Bank to issue digital currency",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.centralbankbahamas.com/news/public-notices/overview-of-crisis-management-legislation-synopsis-of-cbb-legislation-crisis-management-framework-document",
+      "article": "Central bank synopsis of the 2020 legislation",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "central_bank",
+     "label": "Central bank",
+     "agreement": "3/3",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "astra": "central_bank",
+      "claude": "central_bank",
+      "deepseek": "central_bank"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/3",
+     "status": "no_agreement",
+     "values_by_model": {
+      "astra": "statute_required",
+      "claude": "not_stated",
+      "deepseek": "none_stated_as_required"
+     },
+     "quote": null
+    },
+    "privacy_in_law": {
+     "value": "in_force",
+     "label": "In force",
+     "agreement": "2/3",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "astra": "in_force",
+      "claude": "none_found",
+      "deepseek": "in_force"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "no",
+     "label": "No",
+     "agreement": "2/3",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "astra": "no",
+      "claude": "no",
+      "deepseek": "not_checked"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "statute_ordinary",
+     "label": "Ordinary statute",
+     "agreement": "2/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "statute_ordinary",
+      "claude": "secondary",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": {
+      "text": "Bills passed by both Houses",
+      "english": null,
+      "translation": "none",
+      "url": "https://cdn.bahamas.gov.bs/tenant/tenantbngisc/documents/All%20Documents/1973-10801-20240627154256.pdf",
+      "article": "Constitution, Article 52(2), ordinary legislative procedure",
+      "pdf_page": "51",
+      "model": "astra"
+     }
+    }
+   },
+   "summary": {
+    "authority_basis": "CBDC-specific norm",
+    "specific_norm": "In force",
+    "basis": "three models"
+   }
+  },
+  {
+   "project": "EU",
+   "name": "Euro area",
+   "tier": "T1",
+   "issuer": "European Central Bank (Eurosystem)",
+   "models": [
+    "astra",
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 3,
+   "fields": {
+    "specific_norm": {
+     "value": "bill",
+     "label": "Bill before the legislature",
+     "agreement": "2/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "bill",
+      "claude": "proposal",
+      "deepseek": "bill"
+     },
+     "quote": {
+      "text": "Awaiting Parliament's position in 1st reading",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023%2F0212%28COD%29",
+      "article": "European Parliament Legislative Observatory, stage reached in procedure 2023/0212(COD)",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "2/3",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "astra": "cb_general_mandate_only",
+      "claude": "not_determined",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": null
+    },
+    "issuance_decider": {
+     "value": "central_bank",
+     "label": "Central bank",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "central_bank",
+      "claude": "central_bank",
+      "deepseek": "central_bank"
+     },
+     "quote": {
+      "text": "will not make a decision on whether to issue the digital euro",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.ecb.europa.eu/euro/digital_euro/faqs/html/ecb.faq_digital_euro.en.html",
+      "article": "ECB FAQs on the digital euro (page dated 17 August 2026)",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "required_step": {
+     "value": "statute_required",
+     "label": "A statute is required",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "statute_required",
+      "claude": "statute_required",
+      "deepseek": "statute_required"
+     },
+     "quote": {
+      "text": "will only be taken once the legislative act is adopted",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.ecb.europa.eu/euro/digital_euro/progress/html/ecb.deprp202510.en.html",
+      "article": "Preparation phase closing report, executive summary (October 2025)",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "privacy_in_law": {
+     "value": "in_bill_or_proposal",
+     "label": "In a bill or proposal",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "in_bill_or_proposal",
+      "claude": "in_bill_or_proposal",
+      "deepseek": "in_bill_or_proposal"
+     },
+     "quote": {
+      "text": "do not directly identify individual digital euro users",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://data.consilium.europa.eu/doc/document/ST-11605-2023-INIT/en/pdf",
+      "article": "Commission proposal, Article 34(4), safeguard for data communicated by payment service providers",
+      "pdf_page": "58",
+      "model": "astra"
+     }
+    },
+    "constitution.currency_clause": {
+     "value": "yes",
+     "label": "Yes",
+     "agreement": "2/3",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "astra": "yes",
+      "claude": "not_checked",
+      "deepseek": "yes"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "statute_ordinary",
+     "label": "Ordinary statute",
+     "agreement": "3/3",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "astra": "statute_ordinary",
+      "claude": "statute_ordinary",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "Bill before the legislature",
+    "basis": "three models"
+   }
+  },
+  {
+   "project": "RU",
+   "name": "Russian Federation",
+   "tier": "T2",
+   "issuer": "Bank of Russia",
+   "models": [
+    "astra",
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 3,
+   "fields": {
+    "specific_norm": {
+     "value": "in_force",
+     "label": "In force",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "in_force",
+      "claude": "in_force",
+      "deepseek": "in_force"
+     },
+     "quote": {
+      "text": "digital ruble is defined as a non-cash monetary means",
+      "english": null,
+      "translation": "official_english",
+      "url": "http://en.kremlin.ru/acts/news/71740/print",
+      "article": "Kremlin summary of the law",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "authority_basis": {
+     "value": "specific_cbdc_norm",
+     "label": "CBDC-specific norm",
+     "agreement": "2/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "specific_cbdc_norm",
+      "claude": "cb_act_explicit_digital",
+      "deepseek": "specific_cbdc_norm"
+     },
+     "quote": {
+      "text": "статью 4 дополнить пунктом 42 следующего содержания: \"42) организует и обеспечивает функционирование платформы цифрового рубля;\"",
+      "english": "supplement Article 4 with point 4.2 reading: \"4.2) organises and ensures the functioning of the digital ruble platform;\"",
+      "translation": "model",
+      "url": "http://kremlin.ru/acts/bank/49579/print",
+      "article": "ст. 2, п. 1 Федерального закона № 340-ФЗ (изменение ст. 4 Федерального закона № 86-ФЗ)",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "issuance_decider": {
+     "value": "central_bank",
+     "label": "Central bank",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "central_bank",
+      "claude": "central_bank",
+      "deepseek": "central_bank"
+     },
+     "quote": {
+      "text": "The Bank of Russia is going to issue digital rubles",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://www.cbr.ru/eng/press/event/?id=16900",
+      "article": "Bank of Russia, Law on digital ruble adopted, 2023-07-11, opening paragraph",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "required_step": {
+     "value": "not_stated",
+     "label": "Not stated",
+     "agreement": "2/3",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "astra": "statute_amendment_required",
+      "claude": "not_stated",
+      "deepseek": "not_stated"
+     },
+     "quote": null
+    },
+    "privacy_in_law": {
+     "value": "in_force",
+     "label": "In force",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "in_force",
+      "claude": "in_force",
+      "deepseek": "in_force"
+     },
+     "quote": {
+      "text": "Оператор платформы цифрового рубля гарантирует тайну о счетах цифрового рубля",
+      "english": "The operator of the digital ruble platform guarantees secrecy of digital ruble accounts",
+      "translation": "model",
+      "url": "http://www.kremlin.ru/acts/bank/49579",
+      "article": "N1 provision adding new parts to Art. 26 of an amended law (context indicates the law on banks and banking activity; not confirmed)",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "constitution.currency_clause": {
+     "value": "yes",
+     "label": "Yes",
+     "agreement": "2/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "yes",
+      "claude": "yes",
+      "deepseek": "not_checked"
+     },
+     "quote": {
+      "text": "Денежная эмиссия осуществляется исключительно Центральным банком Российской Федерации",
+      "english": "Monetary emission is carried out exclusively by the Central Bank of the Russian Federation",
+      "translation": "model",
+      "url": "http://duma.gov.ru/legislative/documents/constitution/",
+      "article": "Art. 75(1)",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "amendment.class": {
+     "value": "statute_ordinary",
+     "label": "Ordinary statute",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "statute_ordinary",
+      "claude": "statute_ordinary",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": {
+      "text": "Принят Государственной Думой 11 июля 2023 года",
+      "english": "Adopted by the State Duma on 11 July 2023",
+      "translation": "model",
+      "url": "http://kremlin.ru/acts/bank/49579/print",
+      "article": "шапка Федерального закона № 340-ФЗ",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    }
+   },
+   "summary": {
+    "authority_basis": "CBDC-specific norm",
+    "specific_norm": "In force",
+    "basis": "three models"
+   }
+  },
+  {
+   "project": "UK",
+   "name": "United Kingdom",
+   "tier": "T1",
+   "issuer": "Bank of England",
+   "models": [
+    "astra",
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 3,
+   "fields": {
+    "specific_norm": {
+     "value": "announced_intent",
+     "label": "Announced intention only",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "announced_intent",
+      "claude": "announced_intent",
+      "deepseek": "announced_intent"
+     },
+     "quote": {
+      "text": "if a digital pound were to be implemented, primary legislation would be introduced",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.bankofengland.co.uk/news/2024/january/boe-hmt-respond-to-digital-pound-consultation",
+      "article": "Joint news release, paragraph beginning “To address these concerns”",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "authority_basis": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/3",
+     "status": "no_agreement",
+     "values_by_model": {
+      "astra": "government_decision",
+      "claude": "not_determined",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": null
+    },
+    "issuance_decider": {
+     "value": "joint_central_bank_government",
+     "label": "Central bank and government jointly",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "joint_central_bank_government",
+      "claude": "joint_central_bank_government",
+      "deepseek": "joint_central_bank_government"
+     },
+     "quote": {
+      "text": "a joint, evidence-based assessment by the Bank and HM Treasury",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.bankofengland.co.uk/report/2025/digital-pound-update-october",
+      "article": "Digital pound update (October 2025), Introduction",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "required_step": {
+     "value": "statute_required",
+     "label": "A statute is required",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "statute_required",
+      "claude": "statute_required",
+      "deepseek": "statute_required"
+     },
+     "quote": {
+      "text": "primary legislation would be introduced before the launch of any digital pound.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.gov.uk/government/consultations/the-digital-pound-a-new-form-of-money-for-households-and-businesses",
+      "article": "The digital pound: A new form of money for households and businesses?",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "privacy_in_law": {
+     "value": "promised_future_law",
+     "label": "Promised in a future law",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "promised_future_law",
+      "claude": "promised_future_law",
+      "deepseek": "promised_future_law"
+     },
+     "quote": {
+      "text": "would guarantee users’ privacy",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.bankofengland.co.uk/the-digital-pound/progress-update-digital-pound-design-phase",
+      "article": "Progress update, 2026-03-04, annex, “Privacy and data protection”",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "constitution.currency_clause": {
+     "value": "yes",
+     "label": "Yes",
+     "agreement": "2/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "yes",
+      "claude": "not_checked",
+      "deepseek": "yes"
+     },
+     "quote": {
+      "text": "Fiscal, economic and monetary policy, including the issue and circulation of money",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.legislation.gov.uk/ukpga/1998/46/schedule/5/data.html",
+      "article": "Scotland Act 1998, Schedule 5, Part II, Head A, section A1, revised online text accessed 2026-11-30. This reserves competence to the UK level in the devolution settlement.",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "amendment.class": {
+     "value": "n/a",
+     "label": "Not applicable",
+     "agreement": "2/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "n/a",
+      "claude": "n/a",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": {
+      "text": "We haven’t made a decision on whether we will introduce a digital pound.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.bankofengland.co.uk/digital-pound",
+      "article": "Bank of England, The digital pound, Next steps",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    }
+   },
+   "summary": {
+    "authority_basis": "Models disagree",
+    "specific_norm": "Announced intention only",
+    "basis": "three models"
+   }
+  },
+  {
+   "project": "IL",
+   "name": "Israel",
+   "tier": "T1",
+   "issuer": "Bank of Israel",
+   "models": [
+    "astra",
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 3,
+   "fields": {
+    "specific_norm": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "3/3",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "astra": "none_found",
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "cb_general_mandate_only",
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "Issuing Currency and regulating and guiding the cash system of the economy",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://www.boi.org.il/en/bank-of-israel/about-the-bank-of-israel/the-bank-of-israels-functions/issuing-currency-and-regulating-and-guiding-the-cash-system-of-the-economy/",
+      "article": "Bank of Israel Law, section 4(6), as quoted by the Bank",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "issuance_decider": {
+     "value": "central_bank",
+     "label": "Central bank",
+     "agreement": "2/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "central_bank",
+      "claude": "central_bank",
+      "deepseek": "not_stated"
+     },
+     "quote": {
+      "text": "The Bank of Israel has not yet reached a decision regarding the issuance of a Digital Shekel.",
+      "english": null,
+      "translation": "none",
+      "url": "https://boi.org.il/en/questions-and-answers/digital-shekel/",
+      "article": "BoI Q&A Digital Shekel",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "required_step": {
+     "value": "statute_amendment_required",
+     "label": "An amendment of a statute is required",
+     "agreement": "2/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "statute_amendment_required",
+      "claude": "statute_amendment_required",
+      "deepseek": "not_stated"
+     },
+     "quote": {
+      "text": "Issuing a retail Digital Shekel is expected to require amendments to primary legislation.",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://www.boi.org.il/media/ubvbmsak/digital-shekel-2025-progress-report.pdf",
+      "article": "Section 2.3.1, Legal Tender Status and Issuance Authority, first paragraph",
+      "pdf_page": "31",
+      "model": "astra"
+     }
+    },
+    "privacy_in_law": {
+     "value": "promised_future_law",
+     "label": "Promised in a future law",
+     "agreement": "2/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "promised_future_law",
+      "claude": "promised_future_law",
+      "deepseek": "none_found"
+     },
+     "quote": {
+      "text": "Such information will be accessible only to system participants (FIs, PSPs, ASPs)",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://www.boi.org.il/media/ubvbmsak/digital-shekel-2025-progress-report.pdf",
+      "article": "Progress report, section 2.3.3, Privacy Protection. The preceding sentence identifies the information as end users’ personally identifiable information.",
+      "pdf_page": "32",
+      "model": "astra"
+     }
+    },
+    "constitution.currency_clause": {
+     "value": "no_codified_constitution",
+     "label": "No codified constitution",
+     "agreement": "3/3",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "astra": "no_codified_constitution",
+      "claude": "no_codified_constitution",
+      "deepseek": "no_codified_constitution"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "n/a",
+     "label": "Not applicable",
+     "agreement": "3/3",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "astra": "n/a",
+      "claude": "n/a",
+      "deepseek": "n/a"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "None found",
+    "basis": "three models"
+   }
+  },
+  {
+   "project": "JM",
+   "name": "Jamaica",
+   "tier": "T1",
+   "issuer": "Bank of Jamaica",
+   "models": [
+    "astra",
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 3,
+   "fields": {
+    "specific_norm": {
+     "value": "in_force",
+     "label": "In force",
+     "agreement": "3/3",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "astra": "in_force",
+      "claude": "in_force",
+      "deepseek": "in_force"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "specific_cbdc_norm",
+     "label": "CBDC-specific norm",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "specific_cbdc_norm",
+      "claude": "specific_cbdc_norm",
+      "deepseek": "specific_cbdc_norm"
+     },
+     "quote": {
+      "text": "Given these amendments the Bank can now advance the national issuance of CBDC and in that regard, members of the public are encouraged to sign up for a digital wallet",
+      "english": null,
+      "translation": "none",
+      "url": "https://boj.org.jm/?p=30378",
+      "article": "BOJ press release 'JAM-DEX Phased Rollout Progresses' (29 June 2022)",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "central_bank",
+     "label": "Central bank",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "central_bank",
+      "claude": "central_bank",
+      "deepseek": "central_bank"
+     },
+     "quote": {
+      "text": "the Bank as the sole authority to issue Central Bank Digital Currency",
+      "english": null,
+      "translation": "none",
+      "url": "https://boj.org.jm/jam-dex-phased-rollout-progresses/",
+      "article": "JAM-DEX Phased Rollout Progresses, second substantive paragraph",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "required_step": {
+     "value": "completed",
+     "label": "Required step completed",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "completed",
+      "claude": "completed",
+      "deepseek": "completed"
+     },
+     "quote": {
+      "text": "Given these amendments the Bank can now advance the national issuance of CBDC",
+      "english": null,
+      "translation": "none",
+      "url": "https://boj.org.jm/jam-dex-phased-rollout-progresses/",
+      "article": "JAM-DEX Phased Rollout Progresses, third substantive paragraph",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "privacy_in_law": {
+     "value": "in_force",
+     "label": "In force",
+     "agreement": "2/3",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "astra": "none_found",
+      "claude": "in_force",
+      "deepseek": "in_force"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "no",
+     "label": "No",
+     "agreement": "2/3",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "astra": "no",
+      "claude": "no",
+      "deepseek": "not_checked"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "statute_ordinary",
+     "label": "Ordinary statute",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "statute_ordinary",
+      "claude": "statute_ordinary",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": {
+      "text": "the votes of the members thereof present and voting",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.legislation.gov.uk/uksi/1962/1550/pdfs/uksi_19621550_en.pdf",
+      "article": "Constitution, section 54(1)",
+      "pdf_page": "46",
+      "model": "astra"
+     }
+    }
+   },
+   "summary": {
+    "authority_basis": "CBDC-specific norm",
+    "specific_norm": "In force",
+    "basis": "three models"
+   }
+  },
+  {
+   "project": "JP",
+   "name": "Japan",
+   "tier": "T1",
+   "issuer": "Bank of Japan",
+   "models": [
+    "astra",
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 3,
+   "fields": {
+    "specific_norm": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "3/3",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "astra": "none_found",
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "2/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "government_decision",
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "The Bank has been proceeding with its experiments based on this approach",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://www.boj.or.jp/en/research/brp/psr/data/psr240910e.pdf",
+      "article": "VI. The Bank's Approach to General Purpose CBDC",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "issuance_decider": {
+     "value": "not_stated",
+     "label": "Not stated",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "not_stated",
+      "claude": "not_stated",
+      "deepseek": "not_stated"
+     },
+     "quote": {
+      "text": "Whether to issue a CBDC should be decided by discussions among the Japanese public.",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://www.boj.or.jp/en/paym/digital/dig230217b.pdf",
+      "article": "Bank of Japan, pilot-program announcement, 17 February 2023, introductory statement",
+      "pdf_page": "1",
+      "model": "astra"
+     }
+    },
+    "required_step": {
+     "value": "statute_required",
+     "label": "A statute is required",
+     "agreement": "2/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "statute_required",
+      "claude": "statute_required",
+      "deepseek": "statute_amendment_required"
+     },
+     "quote": {
+      "text": "Thus, legislation would be required in order to make CBDC legal tender.",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://www.boj.or.jp/en/research/wps_rev/lab/lab19e03.htm",
+      "article": "Summary of the Report of the Study Group, CBDC as legal tender",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "3/3",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "astra": "none_found",
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "no",
+     "label": "No",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "no",
+      "claude": "no",
+      "deepseek": "no"
+     },
+     "quote": {
+      "text": "The Diet shall be the highest organ of state power, and shall be the sole law-making organ of the State.",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://www.shugiin.go.jp/internet/itdb_english.nsf/%20html/statics/english/constitution_e.htm",
+      "article": "Constitution of Japan, article 41, general legislative authority",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "amendment.class": {
+     "value": "n/a",
+     "label": "Not applicable",
+     "agreement": "2/3",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "astra": "n/a",
+      "claude": "n/a",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "None found",
+    "basis": "three models"
+   }
+  },
+  {
+   "project": "KZ",
+   "name": "Kazakhstan",
+   "tier": "T1",
+   "issuer": "National Bank of Kazakhstan",
+   "models": [
+    "astra",
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 3,
+   "fields": {
+    "specific_norm": {
+     "value": "in_force",
+     "label": "In force",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "in_force",
+      "claude": "in_force",
+      "deepseek": "in_force"
+     },
+     "quote": {
+      "text": "Цифровой тенге вправе выпускать и погашать исключительно Национальный Банк Республики Казахстан.",
+      "english": "Only the National Bank of the Republic of Kazakhstan may issue and redeem the digital tenge.",
+      "translation": "model",
+      "url": "https://kazpravda.kz/n/zakon-respubliki-kazahstan-o-vnesenii-izmeneniy-i-dopolneniy-v-nekotorye-zakonodatelnye-akty-respubliki-kazahstan-po-voprosam-regulirovaniya-i-razvitiya-finansovogo-rynka-svyazi-i-bankrotstva/",
+      "article": "Article 41-3(1)",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "authority_basis": {
+     "value": "specific_cbdc_norm",
+     "label": "CBDC-specific norm",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "specific_cbdc_norm",
+      "claude": "specific_cbdc_norm",
+      "deepseek": "specific_cbdc_norm"
+     },
+     "quote": {
+      "text": "Выпуск, обращение и погашение цифрового тенге осуществляется на Платформе цифрового тенге Национального Банка.",
+      "english": "Issuance, circulation and redemption of the digital tenge take place on the National Bank’s digital tenge platform.",
+      "translation": "model",
+      "url": "https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/18604",
+      "article": "National Bank, 4 February 2026, paragraph explaining the statutory framework for the platform",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "issuance_decider": {
+     "value": "central_bank",
+     "label": "Central bank",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "central_bank",
+      "claude": "central_bank",
+      "deepseek": "central_bank"
+     },
+     "quote": {
+      "text": "Цифровой тенге эмитируется Национальным Банком и является его обязательством",
+      "english": "The digital tenge is issued by the National Bank and is its liability.",
+      "translation": "model",
+      "url": "https://nationalbank.kz/ru/news/suraqtar/16225",
+      "article": "National Bank, Digital Tenge FAQ, question 2. See also N1, article 41-3(1), for exclusivity.",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "required_step": {
+     "value": "completed",
+     "label": "Required step completed",
+     "agreement": "2/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "completed",
+      "claude": "completed",
+      "deepseek": "not_stated"
+     },
+     "quote": {
+      "text": "Главой государства подписан Закон Республики Казахстан «О внесении изменений и дополнений в некоторые законодательные акты Республики Казахстан",
+      "english": "The Head of State signed the Law of the Republic of Kazakhstan on amendments and additions to certain legislative acts of the Republic of Kazakhstan.",
+      "translation": "model",
+      "url": "https://www.akorda.kz/ru/glavoy-gosudarstva-podpisan-zakon-po-voprosam-regulirovaniya-i-razvitiya-finansovogo-rynka-svyazi-i-bankrotstva-160729",
+      "article": "Presidential announcement of signature, 16 January 2026",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "privacy_in_law": {
+     "value": "in_force",
+     "label": "In force",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "in_force",
+      "claude": "in_force",
+      "deepseek": "in_force"
+     },
+     "quote": {
+      "text": "по основаниям и в пределах, которые предусмотрены статьей 69 Закона Республики Казахстан",
+      "english": "on the grounds and within the limits provided for by article 69 of the Law of the Republic of Kazakhstan",
+      "translation": "model",
+      "url": "https://kazpravda.kz/n/zakon-respubliki-kazahstan-o-vnesenii-izmeneniy-i-dopolneniy-v-nekotorye-zakonodatelnye-akty-respubliki-kazahstan-po-voprosam-regulirovaniya-i-razvitiya-finansovogo-rynka-svyazi-i-bankrotstva/",
+      "article": "Article 41-1(8). Disclosure of holders, amounts and operations is limited by article 69 of the Banking Law.",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "constitution.currency_clause": {
+     "value": "yes",
+     "label": "Yes",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "yes",
+      "claude": "yes",
+      "deepseek": "yes"
+     },
+     "quote": {
+      "text": "The Republic of Kazakhstan shall have the exclusive right to issue the tenge.",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://www.gov.kz/org/mfa-kuala-lumpur/press/news/details/1251382?lang=en",
+      "article": "Constitution, article 2(6), second sentence",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "amendment.class": {
+     "value": "statute_ordinary",
+     "label": "Ordinary statute",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "statute_ordinary",
+      "claude": "statute_ordinary",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": {
+      "text": "by a majority of the total number of deputies",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://www.gov.kz/org/mfa-kuala-lumpur/press/news/details/1251382?lang=en",
+      "article": "Constitution, article 61(4)",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    }
+   },
+   "summary": {
+    "authority_basis": "CBDC-specific norm",
+    "specific_norm": "In force",
+    "basis": "three models"
+   }
+  },
+  {
+   "project": "AU",
+   "name": "Australia",
+   "tier": "T2",
+   "issuer": "Reserve Bank of Australia",
+   "models": [
+    "astra",
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 3,
+   "fields": {
+    "specific_norm": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "3/3",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "astra": "none_found",
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "cb_general_mandate_only",
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "it was created as a contractual commitment of the RBA",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.rba.gov.au/payments-and-infrastructure/tokenised-money/pdf/cbdc-and-the-future-of-digital-money-in-australia.pdf",
+      "article": "RBA and Treasury, Central Bank Digital Currency and the Future of Digital Money in Australia, discussion of the legal basis of the 2023 pilot",
+      "pdf_page": "34",
+      "model": "astra"
+     }
+    },
+    "issuance_decider": {
+     "value": "government",
+     "label": "Government",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "government",
+      "claude": "government",
+      "deepseek": "government"
+     },
+     "quote": {
+      "text": "the Australian Government would be the ultimate decision authority",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.rba.gov.au/speeches/2024/sp-ag-2024-09-18.html",
+      "article": "Financial Innovation and the Future of CBDC in Australia, third opening finding, 18 September 2024",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "required_step": {
+     "value": "statute_required",
+     "label": "A statute is required",
+     "agreement": "2/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "statute_amendment_required",
+      "claude": "statute_required",
+      "deepseek": "statute_required"
+     },
+     "quote": {
+      "text": "the soundest legal basis for issuing any future CBDC would be statutory",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.rba.gov.au/payments-and-infrastructure/central-bank-digital-currency/pdf/cbdc-and-the-future-of-digital-money-in-australia.pdf",
+      "article": "s 3.4.1",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "3/3",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "astra": "none_found",
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "yes",
+     "label": "Yes",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "yes",
+      "claude": "yes",
+      "deepseek": "yes"
+     },
+     "quote": {
+      "text": "the incorporation of banks, and the issue of paper money",
+      "english": null,
+      "translation": "none",
+      "url": "https://peo.gov.au/understand-our-parliament/how-parliament-works/the-australian-constitution/the-australian-constitution-online/chapter-i/part-v",
+      "article": "Australian Constitution, section 51(xii)–(xiii), Commonwealth legislative competence",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "amendment.class": {
+     "value": "n/a",
+     "label": "Not applicable",
+     "agreement": "2/3",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "astra": "n/a",
+      "claude": "n/a",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "None found",
+    "basis": "three models"
+   }
+  },
+  {
+   "project": "CA",
+   "name": "Canada",
+   "tier": "T2",
+   "issuer": "Bank of Canada",
+   "models": [
+    "astra",
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 3,
+   "fields": {
+    "specific_norm": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/3",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "astra": "none_found",
+      "claude": "none_found",
+      "deepseek": "bill"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "cb_general_mandate_only",
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "the Bank would need proper legislative authority to issue a CBDC should the decision be made to issue one",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.bankofcanada.ca/wp-content/uploads/2020/02/remarks-250220.pdf",
+      "article": "Speech 'Money and Payments in the Digital Age', Deputy Governor Timothy Lane",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "issuance_decider": {
+     "value": "legislature",
+     "label": "Legislature",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "legislature",
+      "claude": "legislature",
+      "deepseek": "legislature"
+     },
+     "quote": {
+      "text": "any decision to issue a CBDC in Canada ultimately rests with Parliament.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.bankofcanada.ca/publications/annual-reports-quarterly-financial-reports/annual-report-2021/preparing-for-a-central-bank-digital-currency/",
+      "article": "Bank of Canada, Preparing for a central bank digital currency, opening paragraph",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "required_step": {
+     "value": "statute_amendment_required",
+     "label": "An amendment of a statute is required",
+     "agreement": "2/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "statute_amendment_required",
+      "claude": "statute_amendment_required",
+      "deepseek": "statute_required"
+     },
+     "quote": {
+      "text": "Given that legislative amendments would be required, any decision",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.bankofcanada.ca/publications/annual-reports-quarterly-financial-reports/annual-report-2021/preparing-for-a-central-bank-digital-currency/",
+      "article": "Preparing for a central bank digital currency, opening paragraph",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "3/3",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "astra": "none_found",
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "yes",
+     "label": "Yes",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "yes",
+      "claude": "yes",
+      "deepseek": "yes"
+     },
+     "quote": {
+      "text": "Banking, Incorporation of Banks, and the Issue of Paper Money.",
+      "english": null,
+      "translation": "none",
+      "url": "https://laws-lois.justice.gc.ca/eng/Const/section-91.html",
+      "article": "Constitution Act, 1867, section 91(14)–(15), exclusive federal legislative competence",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "amendment.class": {
+     "value": "n/a",
+     "label": "Not applicable",
+     "agreement": "2/3",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "astra": "n/a",
+      "claude": "n/a",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "None found",
+    "basis": "three models"
+   }
+  },
+  {
+   "project": "SE",
+   "name": "Sweden",
+   "tier": "T1",
+   "issuer": "Sveriges Riksbank",
+   "models": [
+    "astra",
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 3,
+   "fields": {
+    "specific_norm": {
+     "value": "in_force",
+     "label": "In force",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "in_force",
+      "claude": "in_force",
+      "deepseek": "in_force"
+     },
+     "quote": {
+      "text": "Riksbanken får, efter riksdagens medgivande, ge ut digitala betalningsmedel.",
+      "english": "The Riksbank may, with the consent of the Riksdag, issue digital means of payment.",
+      "translation": "model",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-20221568-om-sveriges-riksbank_sfs-2022-1568/",
+      "article": "4 kap. 9 §",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "authority_basis": {
+     "value": "cb_act_explicit_digital",
+     "label": "Central bank act covers digital currency",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "cb_act_explicit_digital",
+      "claude": "cb_act_explicit_digital",
+      "deepseek": "cb_act_explicit_digital"
+     },
+     "quote": {
+      "text": "The Riksbank may, with the consent of the Riksdag, issue digital means of payment.",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://www.riksbank.se/en-gb/payments--cash/payments-in-sweden/payments-report-2026/the-riksbanks-responsibility-for-payments/the-riksbanks-mandate-in-the-area-of-payments/",
+      "article": "Payments Report 2026, The Riksbank’s mandate in the area of payments",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "issuance_decider": {
+     "value": "legislature",
+     "label": "Legislature",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "legislature",
+      "claude": "legislature",
+      "deepseek": "legislature"
+     },
+     "quote": {
+      "text": "The introduction of an e-krona in Sweden requires a decision by the Riksdag.",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://www.riksbank.se/en-gb/payments--cash/payments-in-sweden/payments-report-2026/the-riksbanks-policy-recommendations/recommendation-for-riksdag-and-government-to-set-up-an-inquiry-on-an-e-krona",
+      "article": "Payments Report 2026, recommendation for an e-krona inquiry, final paragraph",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "required_step": {
+     "value": "statute_amendment_required",
+     "label": "An amendment of a statute is required",
+     "agreement": "2/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "statute_amendment_required",
+      "claude": "statute_amendment_required",
+      "deepseek": "statute_required"
+     },
+     "quote": {
+      "text": "necessary legislative amendments to enable the introduction of an e-krona",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://www.riksbank.se/en-gb/payments--cash/payments-in-sweden/payments-report-2026/the-riksbanks-policy-recommendations/recommendation-for-riksdag-and-government-to-set-up-an-inquiry-on-an-e-krona",
+      "article": "Payments Report 2026, recommendation for an e-krona inquiry, first paragraph",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "3/3",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "astra": "none_found",
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "yes",
+     "label": "Yes",
+     "agreement": "2/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "yes",
+      "claude": "yes",
+      "deepseek": "not_checked"
+     },
+     "quote": {
+      "text": "The Riksbank alone has the right to issue banknotes and coins.",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://www.riksbank.se/en-gb/about-the-riksbank/how-the-riksbank-is-governed/the-instrument-of-government/",
+      "article": "Instrument of Government, chapter 9, article 14",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "amendment.class": {
+     "value": "statute_ordinary",
+     "label": "Ordinary statute",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "statute_ordinary",
+      "claude": "statute_ordinary",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": {
+      "text": "the opinion supported by more than half of those voting constitutes the decision of the Riksdag",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://www.riksdagen.se/globalassets/05.-sa-fungerar-riksdagen/demokrati/the-instrument-of-government-2023-eng.pdf",
+      "article": "Instrument of Government, chapter 4, article 7",
+      "pdf_page": "11",
+      "model": "astra"
+     }
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank act covers digital currency",
+    "specific_norm": "In force",
+    "basis": "three models"
+   }
+  },
+  {
+   "project": "TW",
+   "name": "Taiwan",
+   "tier": "T1",
+   "issuer": "Central Bank of the Republic of China (Taiwan)",
+   "models": [
+    "astra",
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 3,
+   "fields": {
+    "specific_norm": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "3/3",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "astra": "none_found",
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "cb_general_mandate_only",
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "The currency issued by the Bank shall be the national currency",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=G0410001",
+      "article": "Central Bank of the Republic of China (Taiwan) Act, article 13, first paragraph",
+      "pdf_page": null,
+      "model": "astra"
+     }
+    },
+    "issuance_decider": {
+     "value": "central_bank",
+     "label": "Central bank",
+     "agreement": "2/3",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "astra": "not_stated",
+      "claude": "central_bank",
+      "deepseek": "central_bank"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "statute_required",
+     "label": "A statute is required",
+     "agreement": "3/3",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "astra": "statute_required",
+      "claude": "statute_required",
+      "deepseek": "statute_required"
+     },
+     "quote": {
+      "text": "同步研議我國法律架構，並盤點發行 CBDC 可能需配合訂定或修正之法規",
+      "english": "concurrently study our legal framework and take stock of the laws and regulations that may need to be enacted or amended for issuing CBDC",
+      "translation": "model",
+      "url": "https://www.cbc.gov.tw/dl-206166-4db7b214888a4a68ab19d7a0db95f3b2.html",
+      "article": "CBC press material (June 2024), work stream (3) 研議法律架構",
+      "pdf_page": "5",
+      "model": "claude"
+     }
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/3",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "astra": "none_found",
+      "claude": "promised_future_law",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "yes",
+     "label": "Yes",
+     "agreement": "2/3",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "astra": "no",
+      "claude": "yes",
+      "deepseek": "yes"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "n/a",
+     "label": "Not applicable",
+     "agreement": "2/3",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "astra": "n/a",
+      "claude": "n/a",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "None found",
+    "basis": "three models"
+   }
+  },
+  {
+   "project": "HK",
+   "name": "Hong Kong",
+   "tier": "T2",
+   "issuer": "Hong Kong Monetary Authority",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "announced_intent"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "Since 2017, the HKMA has been actively advancing the research and development of a central bank digital currency (CBDC) in Hong Kong",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.hkma.gov.hk/eng/key-functions/international-financial-centre/fintech/central-bank-digital-currency",
+      "article": "HKMA web page 'Central Bank Digital Currency (CBDC)', introduction",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "central_bank",
+      "deepseek": "government"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "statute_amendment_required",
+     "label": "An amendment of a statute is required",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "statute_amendment_required",
+      "deepseek": "statute_amendment_required"
+     },
+     "quote": {
+      "text": "Together with the Government, the HKMA will first identify and examine the areas in which legislative amendment is required.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.hkma.gov.hk/media/eng/doc/key-information/press-release/2022/20220920e4a1.pdf",
+      "article": "e-HKD: Charting the Next Steps, Rail 1, legal front",
+      "pdf_page": "10",
+      "model": "claude"
+     }
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "yes",
+     "label": "Yes",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "yes",
+      "deepseek": "yes"
+     },
+     "quote": {
+      "text": "The Hong Kong dollar, as the legal tender in the Hong Kong Special Administrative Region, shall continue to circulate.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.basiclaw.gov.hk/en/basiclaw/chapter5.html",
+      "article": "Basic Law of the HKSAR, Article 111(1)",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "amendment.class": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "n/a",
+      "deepseek": "constitution"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "Models disagree",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "IN",
+   "name": "India",
+   "tier": "T2",
+   "issuer": "Reserve Bank of India",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "in_force",
+     "label": "In force",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "in_force",
+      "deepseek": "in_force"
+     },
+     "quote": {
+      "text": "“bank note” means a bank note issued by the Bank, whether in physical or digital form, under section 22;",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=6449",
+      "article": "Section 2(aiv)",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "authority_basis": {
+     "value": "specific_cbdc_norm",
+     "label": "CBDC-specific norm",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "specific_cbdc_norm",
+      "deepseek": "specific_cbdc_norm"
+     },
+     "quote": {
+      "text": "Nothing contained in sections 24, 25, 27, 28 and 39 shall apply to the bank notes in digital form by the Bank.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=6449",
+      "article": "RBI Act 1934, s. 22A",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "central_bank",
+     "label": "Central bank",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "central_bank",
+      "deepseek": "central_bank"
+     },
+     "quote": {
+      "text": "As per the RBI Act, 1934, the Reserve Bank has the sole right to issue bank notes, which has now been amended to include currency in digital form also.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1218",
+      "article": "RBI Concept Note on CBDC (Oct 2022), section 4 (token-based CBDC-R); RBI Act s. 22(1) sole right to issue bank notes",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "required_step": {
+     "value": "completed",
+     "label": "Required step completed",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "completed",
+      "deepseek": "completed"
+     },
+     "quote": {
+      "text": "It was recommended to amend the RBI Act to cover e₹ in the definition of the term ‘bank note’",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1218",
+      "article": "RBI Concept Note on CBDC, para 1.9",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "yes",
+     "label": "Yes",
+     "agreement": "2/2",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "claude": "yes",
+      "deepseek": "yes"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "statute_ordinary",
+     "label": "Ordinary statute",
+     "agreement": "2/2",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "claude": "statute_ordinary",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "CBDC-specific norm",
+    "specific_norm": "In force",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "NO",
+   "name": "Norway",
+   "tier": "T2",
+   "issuer": "Norges Bank",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "Norges Bank’s powers are limited to advising the political authorities on whether or not CBDC should be introduced.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.norges-bank.no/contentassets/e98d1793c59e409f8c87fe3a849a9ffc/staff-memo-4-2023-cbdc-legislation.pdf",
+      "article": "Norges Bank Staff Memo 4/2023 'Introduction of central bank digital currency - necessary legislative amendments', section 1",
+      "pdf_page": "4",
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "legislature",
+     "label": "Legislature",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "legislature",
+      "deepseek": "legislature"
+     },
+     "quote": {
+      "text": "Authority to approve the introduction of CBDC thus rests with the Storting",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.norges-bank.no/contentassets/e98d1793c59e409f8c87fe3a849a9ffc/staff-memo-4-2023-cbdc-legislation.pdf",
+      "article": "Staff Memo 4/2023, section 5.1",
+      "pdf_page": "9",
+      "model": "claude"
+     }
+    },
+    "required_step": {
+     "value": "statute_amendment_required",
+     "label": "An amendment of a statute is required",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "statute_amendment_required",
+      "deepseek": "statute_amendment_required"
+     },
+     "quote": {
+      "text": "The Storting, Norway’s legislature, will need to amend the Central Bank Act if CBDC is to be issued.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.norges-bank.no/contentassets/e98d1793c59e409f8c87fe3a849a9ffc/staff-memo-4-2023-cbdc-legislation.pdf",
+      "article": "Staff Memo 4/2023, section 3 Summary",
+      "pdf_page": "5",
+      "model": "claude"
+     }
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "no",
+      "deepseek": "yes"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "n/a",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "None found",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "NZ",
+   "name": "New Zealand",
+   "tier": "T2",
+   "issuer": "Reserve Bank of New Zealand",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_act_explicit_digital"
+     },
+     "quote": null
+    },
+    "issuance_decider": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "central_bank_with_government_consent",
+      "deepseek": "joint_central_bank_government"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "statute_required",
+     "label": "A statute is required",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "statute_required",
+      "deepseek": "statute_required"
+     },
+     "quote": {
+      "text": "A mix of legislation, regulation, policies, rules, technical standards, user safeguards, monitoring and reporting will all need to be in place.",
+      "english": null,
+      "translation": "none",
+      "url": "https://consultations.rbnz.govt.nz/money-and-cash/digital-cash-in-new-zealand/user_uploads/ecosystem-design-note_final-1.pdf",
+      "article": "Ecosystem design note, Ecosystem governance",
+      "pdf_page": "5",
+      "model": "claude"
+     }
+    },
+    "privacy_in_law": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "promised_future_law"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "no_codified_constitution",
+     "label": "No codified constitution",
+     "agreement": "2/2",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "claude": "no_codified_constitution",
+      "deepseek": "no_codified_constitution"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "n/a",
+     "label": "Not applicable",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "n/a",
+      "deepseek": "n/a"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Models disagree",
+    "specific_norm": "None found",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "AE",
+   "name": "United Arab Emirates",
+   "tier": "T3",
+   "issuer": "Central Bank of the UAE",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "in_force",
+     "label": "In force",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "in_force",
+      "deepseek": "in_force"
+     },
+     "quote": {
+      "text": "October 2023, the UAE enacted Federal Law No. 54 of 2023, amending Federal Law No. 14 of 2018",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.centralbank.ae/media/lczb23l4/cbdc-short-report_july.pdf",
+      "article": "same, section 3",
+      "pdf_page": "11",
+      "model": "claude"
+     }
+    },
+    "authority_basis": {
+     "value": "specific_cbdc_norm",
+     "label": "CBDC-specific norm",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "specific_cbdc_norm",
+      "deepseek": "specific_cbdc_norm"
+     },
+     "quote": {
+      "text": "expanding the definition of currency to include digital currency.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.centralbank.ae/media/lczb23l4/cbdc-short-report_july.pdf",
+      "article": "same, section 3 (Art. 56 CBUAE Law as amended)",
+      "pdf_page": "11",
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "central_bank",
+     "label": "Central bank",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "central_bank",
+      "deepseek": "central_bank"
+     },
+     "quote": {
+      "text": "The UAE legislature has also tasked the CBUAE’s Board of Directors with managing technical aspects related to the issuance of CBDC.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.centralbank.ae/media/lczb23l4/cbdc-short-report_july.pdf",
+      "article": "CBUAE Policy Paper No. 1/2025, section 3",
+      "pdf_page": "11",
+      "model": "claude"
+     }
+    },
+    "required_step": {
+     "value": "completed",
+     "label": "Required step completed",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "completed",
+      "deepseek": "completed"
+     },
+     "quote": {
+      "text": "Enacted 11 amendments to central bank Law to issue CBDC as legal tender",
+      "english": null,
+      "translation": "none",
+      "url": "https://centralbank.ae/media/qw1ex32h/cbdc-long-report-july.pdf",
+      "article": "Digital Dirham Phase I Achievements",
+      "pdf_page": "4",
+      "model": "deepseek"
+     }
+    },
+    "privacy_in_law": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "not_determined",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "not_checked",
+     "label": "Not checked",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "not_checked",
+      "deepseek": "not_checked"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "statute_ordinary",
+     "label": "Ordinary statute",
+     "agreement": "2/2",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "claude": "statute_ordinary",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "CBDC-specific norm",
+    "specific_norm": "In force",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "AW",
+   "name": "Aruba",
+   "tier": "T3",
+   "issuer": "Centrale Bank van Aruba",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "The Bank is the issuing bank. As such it is authorized to the exclusion of all others to issue banknotes in Aruba.",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://www.cbaruba.org/readBlob.do?id=8430",
+      "article": "Section 7(1)",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "issuance_decider": {
+     "value": "not_stated",
+     "label": "Not stated",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "not_stated"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "statute_required",
+      "deepseek": "not_stated"
+     },
+     "quote": null
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "yes",
+      "deepseek": "not_checked"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "n/a",
+     "label": "Not applicable",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "n/a",
+      "deepseek": "n/a"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "None found",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "BT",
+   "name": "Bhutan",
+   "tier": "T3",
+   "issuer": "Royal Monetary Authority of Bhutan",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "not_determined",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "not_determined",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": null
+    },
+    "issuance_decider": {
+     "value": "not_stated",
+     "label": "Not stated",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "not_stated"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "not_stated",
+     "label": "Not stated",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "not_stated"
+     },
+     "quote": null
+    },
+    "privacy_in_law": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "not_determined",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "not_checked",
+      "deepseek": "yes"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "n/a",
+     "label": "Not applicable",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "n/a",
+      "deepseek": "n/a"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Models disagree",
+    "specific_norm": "Models disagree",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "CH",
+   "name": "Switzerland",
+   "tier": "T3",
+   "issuer": "Swiss National Bank",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "facilitating and securing the operation of cashless payment systems",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.newsd.admin.ch/newsd/message/attachments/59639.pdf",
+      "article": "Art. 5 para. 2 let. c NBA (as summarised in the report)",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "issuance_decider": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "legislature"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "statute_amendment_required",
+     "label": "An amendment of a statute is required",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "statute_amendment_required",
+      "deepseek": "statute_amendment_required"
+     },
+     "quote": {
+      "text": "If CBDC were introduced as legal tender, at least Articles 2 and 3 of the CPIA would have to be adapted accordingly",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.newsd.admin.ch/newsd/message/attachments/59639.pdf",
+      "article": "ch. 6.2",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "yes",
+     "label": "Yes",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "yes",
+      "deepseek": "yes"
+     },
+     "quote": {
+      "text": "the Confederation has the exclusive right to issue coins and banknotes",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.newsd.admin.ch/newsd/message/attachments/59639.pdf",
+      "article": "Art. 99 para. 1 Cst.",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "amendment.class": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "n/a",
+      "deepseek": "constitution"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "None found",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "CL",
+   "name": "Chile",
+   "tier": "T3",
+   "issuer": "Banco Central de Chile",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "Es potestad exclusiva del Banco emitir billetes y acuñar moneda, de acuerdo con las normas de este título.",
+      "english": "It is the exclusive power of the Bank to issue banknotes and mint coins, in accordance with the rules of this title.",
+      "translation": "model",
+      "url": "https://tdlc.cl/wp-content/uploads/2023/10/Ley-Organica-Constitucional-del-Banco-Central-de-Chile.pdf",
+      "article": "Ley Orgánica Constitucional del Banco Central, art. 28",
+      "pdf_page": "11",
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "not_stated",
+     "label": "Not stated",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "not_stated"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "statute_amendment_required"
+     },
+     "quote": null
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "yes",
+      "deepseek": "no"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "n/a",
+      "deepseek": "statute_qualified"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "None found",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "CN",
+   "name": "China",
+   "tier": "T3",
+   "issuer": "People's Bank of China",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "bill",
+     "label": "Bill before the legislature",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "bill",
+      "deepseek": "bill"
+     },
+     "quote": {
+      "text": "人民币由中国人民银行统一制作、发行。",
+      "english": "The renminbi shall be made and issued solely by the People's Bank of China.",
+      "translation": "model",
+      "url": "https://zh.wikisource.org/zh/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E9%93%B6%E8%A1%8C%E6%B3%95%EF%BC%88%E4%BF%AE%E8%AE%A2%E8%8D%89%E6%A1%88%EF%BC%89",
+      "article": "Article 17",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "人民币由中国人民银行统一印制、发行。",
+      "english": "The renminbi is printed and issued exclusively by the People's Bank of China.",
+      "translation": "model",
+      "url": "https://www.safe.gov.cn/big5/big5/www.safe.gov.cn:443/heilongjiang/file/file/20190426/882cfe623eb6446a829a3829aa442a64.pdf",
+      "article": "PBOC Law (1995, amended 2003), art. 18",
+      "pdf_page": "3",
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "central_bank",
+     "label": "Central bank",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "central_bank",
+      "deepseek": "central_bank"
+     },
+     "quote": {
+      "text": "人民币由中国人民银行统一印制、发行。",
+      "english": "The renminbi is printed and issued exclusively by the People's Bank of China.",
+      "translation": "model",
+      "url": "https://www.safe.gov.cn/big5/big5/www.safe.gov.cn:443/heilongjiang/file/file/20190426/882cfe623eb6446a829a3829aa442a64.pdf",
+      "article": "PBOC Law (in force), art. 18",
+      "pdf_page": "3",
+      "model": "claude"
+     }
+    },
+    "required_step": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "none_stated_as_required",
+      "deepseek": "statute_amendment_required"
+     },
+     "quote": null
+    },
+    "privacy_in_law": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "promised_future_law",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "no",
+      "deepseek": "not_checked"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "statute_ordinary",
+     "label": "Ordinary statute",
+     "agreement": "2/2",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "claude": "statute_ordinary",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "Bill before the legislature",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "CZ",
+   "name": "Czechia",
+   "tier": "T3",
+   "issuer": "Czech National Bank",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "ČNB přitom smí vykonávat pouze ty činnosti, které jí zákon o ČNB svěřuje či umožňuje.",
+      "english": "The CNB may, moreover, carry out only those activities that the Act on the CNB entrusts to it or permits.",
+      "translation": "model",
+      "url": "https://www.cnb.cz/export/sites/cnb/cs/platebni-styk/.galleries/digitalni-penize-centralnich-bank-cbdc/download/digitalni-penize-centralnich-bank-CBDC.pdf",
+      "article": "ČNB publication 'Digitální peníze centrálních bank' (2022), section on legal aspects",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "issuance_decider": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "legislature"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "statute_amendment_required",
+     "label": "An amendment of a statute is required",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "statute_amendment_required",
+      "deepseek": "statute_amendment_required"
+     },
+     "quote": {
+      "text": "Vždy však bude nezbytná nejen změna zákona o ČNB, ale rovněž i řady dalších zákonů.",
+      "english": "In any case, an amendment not only of the CNB Act but also of a number of other laws will be necessary.",
+      "translation": "model",
+      "url": "https://www.cnb.cz/export/sites/cnb/cs/platebni-styk/.galleries/digitalni-penize-centralnich-bank-cbdc/download/digitalni-penize-centralnich-bank-CBDC.pdf",
+      "article": "CNB publication (2022), legal aspects",
+      "pdf_page": "13",
+      "model": "claude"
+     }
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "no",
+     "label": "No",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "no",
+      "deepseek": "no"
+     },
+     "quote": {
+      "text": "Česká národní banka má výhradní právo vydávat bankovky a mince, jakož i bankovky a mince pamětní (dále jen \"bankovky a mince\").",
+      "english": "The Czech National Bank has the exclusive right to issue banknotes and coins, as well as commemorative banknotes and coins (hereinafter 'banknotes and coins').",
+      "translation": "model",
+      "url": "https://www.cnb.cz/cs/bankovky-a-mince/legislativa/emise-bankovek-a-minci/index.html",
+      "article": "Act No. 6/1993 Coll., on the Czech National Bank, § 12 (currency issuance is assigned by statute, not by the Constitution)",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "amendment.class": {
+     "value": "n/a",
+     "label": "Not applicable",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "n/a",
+      "deepseek": "n/a"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "None found",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "GH",
+   "name": "Ghana",
+   "tier": "T3",
+   "issuer": "Bank of Ghana",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "The Bank of Ghana shall be the Central Bank of Ghana and shall be the only authority to issue the currency of Ghana.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.judicial.gov.gh/index.php/finance",
+      "article": "Constitution of Ghana 1992, art. 183(1)",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "central_bank",
+     "label": "Central bank",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "central_bank",
+      "deepseek": "central_bank"
+     },
+     "quote": {
+      "text": "The Bank of Ghana shall be the Central Bank of Ghana and shall be the only authority to issue the currency of Ghana.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.judicial.gov.gh/index.php/finance",
+      "article": "Constitution of Ghana 1992, art. 183(1)",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "required_step": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "statute_required"
+     },
+     "quote": null
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "yes",
+     "label": "Yes",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "yes",
+      "deepseek": "yes"
+     },
+     "quote": {
+      "text": "The Bank of Ghana shall be the Central Bank of Ghana and shall be the only authority to issue the currency of Ghana.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.judicial.gov.gh/index.php/finance",
+      "article": "Art. 183(1)",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "amendment.class": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "n/a",
+      "deepseek": "constitution"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "None found",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "HU",
+   "name": "Hungary",
+   "tier": "T3",
+   "issuer": "Magyar Nemzeti Bank",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "cb_act_explicit_digital",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": null
+    },
+    "issuance_decider": {
+     "value": "not_stated",
+     "label": "Not stated",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "not_stated"
+     },
+     "quote": {
+      "text": "Az MNB az azonnali fizetési rendszer továbbfejlesztése mellett egyelőre nem kötelezte el magát egy általános felhasználású, széles hozzáférésű digitális jegybankpénz bevezetésének szükségessége mellett.",
+      "english": "Alongside further developing the instant payment system, the MNB has not yet committed itself to the need to introduce a general-purpose, broadly accessible digital central bank money.",
+      "translation": "model",
+      "url": "https://www.mnb.hu/letoltes/diakszef-white-paper-final-20250303.pdf",
+      "article": "MNB digitális jegybankpénz megközelítése",
+      "pdf_page": "2",
+      "model": "deepseek"
+     }
+    },
+    "required_step": {
+     "value": "none_stated_as_required",
+     "label": "None stated as required",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "none_stated_as_required",
+      "deepseek": "none_stated_as_required"
+     },
+     "quote": {
+      "text": "A piaci megjelenést lehetővé tevő, jogszabály-módosítást nem igénylő jogi keretek",
+      "english": "[Identification of] legal frameworks enabling market launch that do not require amendment of legislation",
+      "translation": "model",
+      "url": "https://www.mnb.hu/letoltes/diakszef-white-paper-final-20250303.pdf",
+      "article": "Diákszéf white paper, conclusions (results achieved)",
+      "pdf_page": "37",
+      "model": "claude"
+     }
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "no",
+      "deepseek": "yes"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "n/a",
+     "label": "Not applicable",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "n/a",
+      "deepseek": "n/a"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Models disagree",
+    "specific_norm": "None found",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "ID",
+   "name": "Indonesia",
+   "tier": "T3",
+   "issuer": "Bank Indonesia",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "in_force",
+     "label": "In force",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "in_force",
+      "deepseek": "in_force"
+     },
+     "quote": {
+      "text": "Macam Rupiah terdiri atas Rupiah kertas, Rupiah logam, dan Rupiah digital.",
+      "english": "The kinds of Rupiah consist of paper Rupiah, metal Rupiah and digital Rupiah.",
+      "translation": "model",
+      "url": "https://jdih.kemenkeu.go.id/download/58fac07c-7165-4c55-882d-965687f8090b/UU4TAHUN2023.pdf",
+      "article": "UU 7/2011 Pasal 2(2) as amended by UU 4/2023 Pasal 10 angka 1",
+      "pdf_page": "115",
+      "model": "claude"
+     }
+    },
+    "authority_basis": {
+     "value": "specific_cbdc_norm",
+     "label": "CBDC-specific norm",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "specific_cbdc_norm",
+      "deepseek": "specific_cbdc_norm"
+     },
+     "quote": {
+      "text": "Bank Indonesia merupakan satu-satunya lembaga yang berwenang melakukan pengelolaan Rupiah digital sebagaimana dimaksud pada ayat (1).",
+      "english": "Bank Indonesia is the only institution authorised to manage the digital Rupiah as referred to in paragraph (1).",
+      "translation": "model",
+      "url": "https://jdih.kemenkeu.go.id/download/58fac07c-7165-4c55-882d-965687f8090b/UU4TAHUN2023.pdf",
+      "article": "UU 7/2011 Pasal 14A(2) (inserted by UU 4/2023)",
+      "pdf_page": "116",
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "central_bank",
+     "label": "Central bank",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "central_bank",
+      "deepseek": "central_bank"
+     },
+     "quote": {
+      "text": "Dalam melakukan Perencanaan Rupiah digital sebagaimana dimaksud pada ayat (1), Bank Indonesia berkoordinasi dengan Pemerintah.",
+      "english": "In planning the digital Rupiah as referred to in paragraph (1), Bank Indonesia coordinates with the Government.",
+      "translation": "model",
+      "url": "https://jdih.kemenkeu.go.id/download/58fac07c-7165-4c55-882d-965687f8090b/UU4TAHUN2023.pdf",
+      "article": "UU 7/2011 Pasal 14A(4) (coordination with Government on planning; elucidation: information exchange)",
+      "pdf_page": "116",
+      "model": "claude"
+     }
+    },
+    "required_step": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "completed",
+      "deepseek": "not_stated"
+     },
+     "quote": null
+    },
+    "privacy_in_law": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "in_force",
+      "deepseek": "security_duty_only"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "yes",
+      "deepseek": "not_checked"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "statute_ordinary",
+     "label": "Ordinary statute",
+     "agreement": "2/2",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "claude": "statute_ordinary",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "CBDC-specific norm",
+    "specific_norm": "In force",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "IS",
+   "name": "Iceland",
+   "tier": "T3",
+   "issuer": "Central Bank of Iceland",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "such as maintaining international reserves and promoting a safe, effective financial system, including domestic and cross-border payment intermediation.",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://cb.is/library/Skraarsafn---EN/Central-Bank/Central_Bank_Act_92_2019",
+      "article": "Act No. 92/2019 on the Central Bank of Iceland, Art. 4(1) (Bank's English translation; Icelandic text prevails)",
+      "pdf_page": "1",
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "joint_central_bank_government",
+      "deepseek": "central_bank_with_government_consent"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "statute_amendment_required",
+     "label": "An amendment of a statute is required",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "statute_amendment_required",
+      "deepseek": "statute_amendment_required"
+     },
+     "quote": {
+      "text": "Ef til stæði að gefa út rafkrónu væri líklega þörf á lagabreytingum.",
+      "english": "If a rafkróna were to be issued, legislative amendments would probably be needed.",
+      "translation": "model",
+      "url": "https://sedlabanki.is/library/Skraarsafn/Serrit/Serrit_nr_12",
+      "article": "Sérrit nr. 12, ch. V-VI (legal issues)",
+      "pdf_page": "27",
+      "model": "claude"
+     }
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "no",
+      "deepseek": "not_checked"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "n/a",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "None found",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "KE",
+   "name": "Kenya",
+   "tier": "T3",
+   "issuer": "Central Bank of Kenya",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "Accordingly, implementation of a CBDC may not be a priority in Kenya in the short-medium term.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.centralbank.go.ke/wp-content/uploads/2023/06/Discussion-Paper-on-Central-Bank-Digital-Currency-Comments-from-the-Public.pdf",
+      "article": "CBK, Discussion Paper on CBDC: Comments from the Public (June 2023), summary",
+      "pdf_page": "4",
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "central_bank"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "statute_amendment_required"
+     },
+     "quote": null
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "yes",
+     "label": "Yes",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "yes",
+      "deepseek": "yes"
+     },
+     "quote": {
+      "text": "Notes and coins issued by the Central Bank of Kenya may bear images that depict or symbolise Kenya or an aspect of Kenya but shall not bear the portrait of any individual.",
+      "english": null,
+      "translation": "none",
+      "url": "https://klrc.go.ke/index.php/constitution-of-kenya/146-chapter-twelve-public-finance/153-part-7-financial-officers-and-institutions/400-231-central-bank-of-kenya",
+      "article": "Article 231(4)",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "amendment.class": {
+     "value": "n/a",
+     "label": "Not applicable",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "n/a",
+      "deepseek": "n/a"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "None found",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "MG",
+   "name": "Madagascar",
+   "tier": "T3",
+   "issuer": "Banky Foiben'i Madagasikara",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "La Banque Centrale exerce seule le privilège d’émettre des billets de banque et des pièces de monnaie.",
+      "english": "The Central Bank alone exercises the privilege of issuing banknotes and coins.",
+      "translation": "model",
+      "url": "https://cnlegis.gov.mg/page_acces_pdf/eoV44fpUhrS",
+      "article": "Loi n° 2016-004 portant Statuts de la Banque Centrale de Madagascar, art. 9 (version as published in J.O. n° 3708 of 26-09-2016, completed by Loi n° 2016-057; cnlegis status 'En vigueur')",
+      "pdf_page": "7",
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "not_stated",
+     "label": "Not stated",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "not_stated"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "none_stated_as_required"
+     },
+     "quote": null
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "yes",
+      "deepseek": "no"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "n/a",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "None found",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "MO",
+   "name": "Macao",
+   "tier": "T3",
+   "issuer": "Monetary Authority of Macao",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "in_force",
+     "label": "In force",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "in_force",
+      "deepseek": "in_force"
+     },
+     "quote": {
+      "text": "A presente lei entra em vigor no dia 1 de Setembro de 2023.",
+      "english": "This law enters into force on 1 September 2023.",
+      "translation": "model",
+      "url": "https://www.al.gov.mo/law/2023/41236648fb61d4b257.pdf",
+      "article": "art. 26.º (Entrada em vigor)",
+      "pdf_page": "7",
+      "model": "claude"
+     }
+    },
+    "authority_basis": {
+     "value": "specific_cbdc_norm",
+     "label": "CBDC-specific norm",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "specific_cbdc_norm",
+      "deepseek": "specific_cbdc_norm"
+     },
+     "quote": {
+      "text": "根據去年重新訂定的第10/2023號法律《貨幣發行法律制度》規定，“數字澳門元”與包括紙幣及硬幣的實物澳門元，擁有同等的法律地位和貨幣價值，具有法償性，信用風險為零。",
+      "english": "Pursuant to Law No. 10/2023, the Monetary Issuance Legal Regime, as re-enacted last year, the e-MOP has the same legal status and monetary value as physical patacas, including banknotes and coins, with legal tender status and zero credit risk.",
+      "translation": "model",
+      "url": "https://www.gcs.gov.mo/news/detail/zh-hant/N24IWaqs3Y?menu=%e5%90%88%e4%bd%9c%e5%8d%80",
+      "article": null,
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "issuance_decider": {
+     "value": "government",
+     "label": "Government",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "government",
+      "deepseek": "government"
+     },
+     "quote": {
+      "text": "O privilégio da emissão monetária pertence ao Governo da RAEM.",
+      "english": "The privilege of currency issuance belongs to the Government of the MSAR.",
+      "translation": "model",
+      "url": "https://www.al.gov.mo/law/2023/41236648fb61d4b257.pdf",
+      "article": "Lei n.º 10/2023, art. 4.º, n.º 1 (Privilégio da emissão)",
+      "pdf_page": "2",
+      "model": "claude"
+     }
+    },
+    "required_step": {
+     "value": "statute_required",
+     "label": "A statute is required",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "statute_required",
+      "deepseek": "statute_required"
+     },
+     "quote": {
+      "text": "O regime específico da moeda em formato digital é regulado por legislação especial.",
+      "english": "The specific regime of currency in digital format is regulated by special legislation.",
+      "translation": "model",
+      "url": "https://www.al.gov.mo/law/2023/41236648fb61d4b257.pdf",
+      "article": "Lei n.º 10/2023, art. 3.º, n.º 4",
+      "pdf_page": "1",
+      "model": "claude"
+     }
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "yes",
+     "label": "Yes",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "yes",
+      "deepseek": "yes"
+     },
+     "quote": {
+      "text": "No desenvolvimento do regime fundamental estabelecido pelo artigo 108.º da Lei Básica da Região Administrativa Especial de Macau,",
+      "english": "In development of the fundamental regime established by article 108 of the Basic Law of the Macao Special Administrative Region,",
+      "translation": "model",
+      "url": "https://www.al.gov.mo/law/2023/41236648fb61d4b257.pdf",
+      "article": "Lei n.º 10/2023, preamble, citing art. 108.º of the Basic Law of the MSAR (Basic Law text itself not reachable on an official site)",
+      "pdf_page": "1",
+      "model": "claude"
+     }
+    },
+    "amendment.class": {
+     "value": "statute_ordinary",
+     "label": "Ordinary statute",
+     "agreement": "2/2",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "claude": "statute_ordinary",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "CBDC-specific norm",
+    "specific_norm": "In force",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "MU",
+   "name": "Mauritius",
+   "tier": "T3",
+   "issuer": "Bank of Mauritius",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "in_force",
+     "label": "In force",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "in_force",
+      "deepseek": "in_force"
+     },
+     "quote": {
+      "text": "in section 37(1)(a), by inserting, after the word \"notes\", the words \"and digital currency\";",
+      "english": null,
+      "translation": "none",
+      "url": "https://attorneygeneral.govmu.org/Documents/Laws%20of%20Mauritius/ACTS/ACTS2020/ACT72020.pdf",
+      "article": "s. 3(e)",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "authority_basis": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "cb_act_explicit_digital",
+      "deepseek": "specific_cbdc_norm"
+     },
+     "quote": null
+    },
+    "issuance_decider": {
+     "value": "central_bank_with_government_consent",
+     "label": "Central bank with government consent",
+     "agreement": "2/2",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "claude": "central_bank_with_government_consent",
+      "deepseek": "central_bank_with_government_consent"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "statute_amendment_required",
+      "deepseek": "completed"
+     },
+     "quote": null
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "no",
+      "deepseek": "not_checked"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "statute_ordinary",
+     "label": "Ordinary statute",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "statute_ordinary",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": {
+      "text": "ENACTED by the Parliament of Mauritius, as follows",
+      "english": null,
+      "translation": "none",
+      "url": "https://attorneygeneral.govmu.org/Documents/Laws%20of%20Mauritius/ACTS/ACTS2020/ACT72020.pdf",
+      "article": "Preamble of Act No. 7 of 2020",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    }
+   },
+   "summary": {
+    "authority_basis": "Models disagree",
+    "specific_norm": "In force",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "NA",
+   "name": "Namibia",
+   "tier": "T3",
+   "issuer": "Bank of Namibia",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "“currency” means a note or coin issued by the Bank and includes any note or coin which is legal tender in Namibia;",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.bon.com.na/getattachment/8145f41a-768a-4690-9c9c-cf3c9cc24ec8/.aspx",
+      "article": "Bank of Namibia Act, 2020, s. 1 definition of 'currency'",
+      "pdf_page": "6",
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "not_stated",
+     "label": "Not stated",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "not_stated"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "statute_amendment_required",
+     "label": "An amendment of a statute is required",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "statute_amendment_required",
+      "deepseek": "statute_amendment_required"
+     },
+     "quote": {
+      "text": "Amendments to the legal framework within the Central Bank's Act.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.bon.com.na/CMSTemplates/Bon/Files/bon.com.na/77/773f46d3-cb8c-41c4-84bc-61c5616ee8d9.pdf",
+      "article": "Bank of Namibia CBDC presentation 'Regulation of CBDCs and Cryptocurrencies'",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "yes",
+     "label": "Yes",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "yes",
+      "deepseek": "yes"
+     },
+     "quote": {
+      "text": "a Central Bank of the Republic of Namibia which shall serve as the State’s principal instrument to control the money supply, the currency and banking institutions",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.bon.com.na/About-Us/History-of-the-Bank.aspx",
+      "article": "Namibian Constitution, Chapter 17, Art. 128(1), as amended by the Namibian Constitution Third Amendment Act, 2014 (text as reproduced on the Bank of Namibia website)",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "amendment.class": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "n/a",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "None found",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "NG",
+   "name": "Nigeria",
+   "tier": "T3",
+   "issuer": "Central Bank of Nigeria",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "in_force",
+     "label": "In force",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "in_force",
+      "deepseek": "in_force"
+     },
+     "quote": {
+      "text": "The effective date of these Guidelines is October 25, 2021.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.cbn.gov.ng/Out/2021/FPRD/eNairaCircularAndGuidelines%20FINAL.pdf",
+      "article": "16.0 Effective date",
+      "pdf_page": "14",
+      "model": "claude"
+     }
+    },
+    "authority_basis": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "specific_cbdc_norm",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": null
+    },
+    "issuance_decider": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "central_bank_with_government_consent",
+      "deepseek": "central_bank"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "none_stated_as_required"
+     },
+     "quote": null
+    },
+    "privacy_in_law": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "security_duty_only",
+      "deepseek": "not_determined"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "yes",
+     "label": "Yes",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "yes",
+      "deepseek": "yes"
+     },
+     "quote": {
+      "text": "15. Currency, coinage and legal tender",
+      "english": null,
+      "translation": "none",
+      "url": "https://sccr.gov.ng/?p=254",
+      "article": "Constitution of the Federal Republic of Nigeria, Second Schedule, Part I, Exclusive Legislative List, item 15",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "amendment.class": {
+     "value": "secondary",
+     "label": "Secondary legislation",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "secondary",
+      "deepseek": "secondary"
+     },
+     "quote": {
+      "text": "Section 51 Power to Make Regulations",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.cbn.gov.ng/Audios/cbnact/playcbnact.html",
+      "article": "Central Bank of Nigeria Act, 2007, section 51 (heading)",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    }
+   },
+   "summary": {
+    "authority_basis": "Models disagree",
+    "specific_norm": "In force",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "NP",
+   "name": "Nepal",
+   "tier": "T3",
+   "issuer": "Nepal Rastra Bank",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "bill",
+     "label": "Bill before the legislature",
+     "agreement": "2/2",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "claude": "bill",
+      "deepseek": "bill"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "To develop a secure, healthy and efficient system of payment;",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://www.nrb.org.np/contents/uploads/2019/12/Nepal-Rastra-Bank-Act-2002-English2074.12.21.pdf",
+      "article": "Section 4(c) (objectives)",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "issuance_decider": {
+     "value": "central_bank",
+     "label": "Central bank",
+     "agreement": "2/2",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "claude": "central_bank",
+      "deepseek": "central_bank"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "statute_amendment_required",
+     "label": "An amendment of a statute is required",
+     "agreement": "2/2",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "claude": "statute_amendment_required",
+      "deepseek": "statute_amendment_required"
+     },
+     "quote": null
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "no",
+      "deepseek": "not_checked"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "statute_ordinary",
+     "label": "Ordinary statute",
+     "agreement": "2/2",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "claude": "statute_ordinary",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "Bill before the legislature",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "PE",
+   "name": "Peru",
+   "tier": "T3",
+   "issuer": "Banco Central de Reserva del Perú",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "in_force",
+     "label": "In force",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "in_force",
+      "deepseek": "in_force"
+     },
+     "quote": {
+      "text": "El presente Reglamento entra en vigencia a partir del día siguiente de su publicación en el diario oficial El Peruano.",
+      "english": "This Regulation enters into force on the day following its publication in the official gazette El Peruano.",
+      "translation": "model",
+      "url": "https://busquedas.elperuano.pe/api/visor_html/2279891-1",
+      "article": "Disposición final Tercera - Vigencia",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "authority_basis": {
+     "value": "specific_cbdc_norm",
+     "label": "CBDC-specific norm",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "specific_cbdc_norm",
+      "deepseek": "specific_cbdc_norm"
+     },
+     "quote": {
+      "text": "Estas disposiciones no circunscriben la representación del dinero del Banco Central a su forma física.",
+      "english": "These provisions do not restrict the representation of Central Bank money to its physical form.",
+      "translation": "model",
+      "url": "https://busquedas.elperuano.pe/api/visor_html/2279891-1",
+      "article": "Circular 0011-2024-BCRP, considerandos",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "central_bank",
+     "label": "Central bank",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "central_bank",
+      "deepseek": "central_bank"
+     },
+     "quote": {
+      "text": "La emisión de billetes y monedas es facultad exclusiva del Estado. La ejerce por intermedio del Banco Central de Reserva del Perú.",
+      "english": "The issue of banknotes and coins is an exclusive power of the State. It exercises it through the Central Reserve Bank of Peru.",
+      "translation": "model",
+      "url": "https://www3.congreso.gob.pe/Docs/files/constitucion/Constitucion/constitucion-web_2026.pdf",
+      "article": "Constitución Política del Perú, art. 83",
+      "pdf_page": "53",
+      "model": "claude"
+     }
+    },
+    "required_step": {
+     "value": "none_stated_as_required",
+     "label": "None stated as required",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "none_stated_as_required",
+      "deepseek": "none_stated_as_required"
+     },
+     "quote": {
+      "text": "Estas disposiciones no circunscriben la representación del dinero del Banco Central a su forma física.",
+      "english": "These provisions do not restrict the representation of Central Bank money to its physical form.",
+      "translation": "model",
+      "url": "https://busquedas.elperuano.pe/api/visor_html/2279891-1",
+      "article": "Circular 0011-2024-BCRP, considerandos",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "privacy_in_law": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "in_force"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "yes",
+     "label": "Yes",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "yes",
+      "deepseek": "yes"
+     },
+     "quote": {
+      "text": "La emisión de billetes y monedas es facultad exclusiva del Estado. La ejerce por intermedio del Banco Central de Reserva del Perú.",
+      "english": "The issue of banknotes and coins is an exclusive power of the State. It exercises it through the Central Reserve Bank of Peru.",
+      "translation": "model",
+      "url": "https://www3.congreso.gob.pe/Docs/files/constitucion/Constitucion/constitucion-web_2026.pdf",
+      "article": "Constitución Política del Perú (1993), art. 83 (Edición del Congreso, May 2026)",
+      "pdf_page": "53",
+      "model": "claude"
+     }
+    },
+    "amendment.class": {
+     "value": "secondary",
+     "label": "Secondary legislation",
+     "agreement": "2/2",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "claude": "secondary",
+      "deepseek": "secondary"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "CBDC-specific norm",
+    "specific_norm": "In force",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "PW",
+   "name": "Palau",
+   "tier": "T3",
+   "issuer": "Ministry of Finance of the Republic of Palau (Palau has no central bank)",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "proposal",
+      "deepseek": "bill"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "government_decision",
+     "label": "Government decision",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "government_decision",
+      "deepseek": "government_decision"
+     },
+     "quote": {
+      "text": "of a stablecoin payment system falls within the MOF’s broad authority and does not constitute a",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.palaugov.pw/wp-content/uploads/Performance-Audit-Report-on-Stablecoin-Pilot-Project.pdf",
+      "article": "OPA Performance Audit Report No. 2025-005 (11 June 2025), transmittal letter",
+      "pdf_page": "6",
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "legislature",
+     "label": "Legislature",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "legislature",
+      "deepseek": "legislature"
+     },
+     "quote": {
+      "text": "to provide a monetary and banking system and to create or designate a national currency",
+      "english": null,
+      "translation": "none",
+      "url": "https://palaucourts.gov.pw/upload/P1408/2686082520376.pdf",
+      "article": "Article IX, Section 5(6)",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "required_step": {
+     "value": "statute_required",
+     "label": "A statute is required",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "statute_required",
+      "deepseek": "statute_required"
+     },
+     "quote": {
+      "text": "Without the enactment of a law by the Olbiil Era Kelulau, such an expansion would be unlawful.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.palaugov.pw/wp-content/uploads/Performance-Audit-Report-on-Stablecoin-Pilot-Project.pdf",
+      "article": "OPA Performance Audit Report No. 2025-005",
+      "pdf_page": "9",
+      "model": "claude"
+     }
+    },
+    "privacy_in_law": {
+     "value": "in_bill_or_proposal",
+     "label": "In a bill or proposal",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "in_bill_or_proposal",
+      "deepseek": "in_bill_or_proposal"
+     },
+     "quote": {
+      "text": "Neither the Ministry nor the private partner shall use, disclose, share, sell, or otherwise [...] process any user data obtained through the digital payment system for any purpose unrelated to:",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.palaugov.pw/wp-content/uploads/Draft-Digital-Payment-System-Bill.pdf",
+      "article": "Proposed 40 PNC § 2809(b) Financial privacy and data protection",
+      "pdf_page": "9",
+      "model": "claude"
+     }
+    },
+    "constitution.currency_clause": {
+     "value": "yes",
+     "label": "Yes",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "yes",
+      "deepseek": "yes"
+     },
+     "quote": {
+      "text": "The currency of the United States is the official circulating legal tender of Palau.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title48/html/USCODE-2023-title48-chap18.htm",
+      "article": "Compact of Free Association, Section 251 (approved in 48 U.S.C. § 1931)",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "amendment.class": {
+     "value": "statute_ordinary",
+     "label": "Ordinary statute",
+     "agreement": "2/2",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "claude": "statute_ordinary",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Government decision",
+    "specific_norm": "Models disagree",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "RW",
+   "name": "Rwanda",
+   "tier": "T3",
+   "issuer": "National Bank of Rwanda",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "not_determined"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "The NBR did not make any decision yet whether or not to issue a CBDC in Rwanda",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.bnr.rw/documents/CBDC_Ideathon.pdf",
+      "article": "NBR, CBDC POC Ideathon one-pager (2025), Disclaimer",
+      "pdf_page": "7",
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "central_bank_with_government_consent",
+      "deepseek": "not_stated"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "statute_amendment_required"
+     },
+     "quote": null
+    },
+    "privacy_in_law": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "not_determined"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "yes",
+      "deepseek": "not_checked"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "n/a",
+     "label": "Not applicable",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "n/a",
+      "deepseek": "n/a"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "Models disagree",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "SG",
+   "name": "Singapore",
+   "tier": "T3",
+   "issuer": "Monetary Authority of Singapore",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "This does not mean that MAS has ruled out introducing a retail CBDC at some stage.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.mas.gov.sg/news/parliamentary-replies/2022/reply-to-cos-cut-on-digital-sing-dollar",
+      "article": "MAS, Reply to COS cut on Digital Sing Dollar, 2 March 2022",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "central_bank"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "not_stated",
+     "label": "Not stated",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "not_stated"
+     },
+     "quote": null
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "not_checked",
+     "label": "Not checked",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "not_checked",
+      "deepseek": "not_checked"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "n/a",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "None found",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "SZ",
+   "name": "Eswatini",
+   "tier": "T3",
+   "issuer": "Central Bank of Eswatini",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "The Central Bank of Eswatini conducted research and testing to explore whether to issue a CBDC and how it could work in practice.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.centralbank.org.sz/cbdc/",
+      "article": "CBE web page 'CBDC'",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "central_bank",
+     "label": "Central bank",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "central_bank",
+      "deepseek": "central_bank"
+     },
+     "quote": {
+      "text": "However, the CBE has not issued a CBDC and has decided not to proceed with issuance at this time.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.centralbank.org.sz/cbdc/",
+      "article": "CBE web page 'CBDC'",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "required_step": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "statute_required"
+     },
+     "quote": null
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "yes",
+     "label": "Yes",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "yes",
+      "deepseek": "yes"
+     },
+     "quote": {
+      "text": "There shall be the Central Bank of Swaziland consisting of the Governor and such other staff and having such powers and functions as Parliament shall determine.",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.centralbank.org.sz/about/",
+      "article": "s.206(1)",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "amendment.class": {
+     "value": "n/a",
+     "label": "Not applicable",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "n/a",
+      "deepseek": "n/a"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "None found",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "TH",
+   "name": "Thailand",
+   "tier": "T3",
+   "issuer": "Bank of Thailand",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "(6) the establishment or supporting of the establishment of a payment system;",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.bot.or.th/content/dam/bot/documents/en/laws-and-rules/laws-and-regulations/legal-department/1-bot-act/1.1%20LAW01_BOTAct.pdf",
+      "article": "Bank of Thailand Act B.E. 2485, s. 8(6) (BOT 'Unofficial Translation'; Thai text authoritative)",
+      "pdf_page": "3",
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "not_stated",
+     "label": "Not stated",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "not_stated"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "statute_amendment_required",
+      "deepseek": "statute_required"
+     },
+     "quote": null
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "no",
+      "deepseek": "not_checked"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "n/a",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "None found",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "TR",
+   "name": "Türkiye",
+   "tier": "T3",
+   "issuer": "Central Bank of the Republic of Türkiye",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "announced_intent"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "the legal arrangements in our current legislation, especially in the Law on the Central Bank of the Republic of Türkiye No. 1211, will need to be followed",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/b2527947-27ca-41d1-8a9b-1c9a8c211682/Digital+Turkish+Lira+First+Phase+Evaluation+Report.pdf?MOD=AJPERES",
+      "article": "CBRT, Digital Turkish Lira First Phase Evaluation Report (English version), 'Legal Requirements'",
+      "pdf_page": "54",
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "not_stated",
+     "label": "Not stated",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "not_stated"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "statute_required",
+     "label": "A statute is required",
+     "agreement": "2/2",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "claude": "statute_required",
+      "deepseek": "statute_required"
+     },
+     "quote": null
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "yes",
+     "label": "Yes",
+     "agreement": "2/2",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "claude": "yes",
+      "deepseek": "yes"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "n/a",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "Models disagree",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "UA",
+   "name": "Ukraine",
+   "tier": "T3",
+   "issuer": "National Bank of Ukraine",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "in_force",
+     "label": "In force",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "in_force",
+      "deepseek": "in_force"
+     },
+     "quote": {
+      "text": "The e-hryvnia − is an electronic form of the currency of Ukraine issued by the National Bank of Ukraine (NBU)",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://bank.gov.ua/admin_uploads/article/Draft_vision_introducing_e-hryvnia_2023_en.pdf",
+      "article": "NBU, Draft vision of introducing the e-hryvnia (2023), slide quoting the Law's definition",
+      "pdf_page": "2",
+      "model": "claude"
+     }
+    },
+    "authority_basis": {
+     "value": "specific_cbdc_norm",
+     "label": "CBDC-specific norm",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "specific_cbdc_norm",
+      "deepseek": "specific_cbdc_norm"
+     },
+     "quote": {
+      "text": "The e-hryvnia is an electronic form of the currency of Ukraine issued by the NBU. The term is defined in the Law of Ukraine On Payment Services.",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://bank.gov.ua/en/payments/e-hryvnia",
+      "article": "NBU e-hryvnia web page (English)",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "central_bank"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "completed",
+     "label": "Required step completed",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "completed",
+      "deepseek": "completed"
+     },
+     "quote": {
+      "text": "The implementation of e-hryvnia should be regulated by law.",
+      "english": null,
+      "translation": "official_english",
+      "url": "https://finliteracy.bank.gov.ua/admin_uploads/article/Analytical%20Report%20on%20E-hryvnia.pdf",
+      "article": "NBU, Analytical Report on E-hryvnia (2019), conclusions, item 13",
+      "pdf_page": "33",
+      "model": "claude"
+     }
+    },
+    "privacy_in_law": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "not_determined",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "no",
+      "deepseek": "yes"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "statute_ordinary",
+     "label": "Ordinary statute",
+     "agreement": "2/2",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "claude": "statute_ordinary",
+      "deepseek": "statute_ordinary"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "CBDC-specific norm",
+    "specific_norm": "In force",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "UY",
+   "name": "Uruguay",
+   "tier": "T3",
+   "issuer": "Banco Central del Uruguay",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "La Carta Orgánica expresa que el Banco Central tendrá a su exclusivo cargo la emisión de billetes",
+      "english": "The Organic Charter states that the Central Bank shall have the exclusive charge of issuing banknotes",
+      "translation": "model",
+      "url": "https://www.cemla.org/actividades/2019-final/2019-10-asesores-legales/2019-10-asesores-legales-bcu.pdf",
+      "article": "Billete digital",
+      "pdf_page": null,
+      "model": "deepseek"
+     }
+    },
+    "issuance_decider": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "central_bank"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "none_stated_as_required"
+     },
+     "quote": null
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "yes",
+     "label": "Yes",
+     "agreement": "2/2",
+     "status": "agreed_unverified",
+     "values_by_model": {
+      "claude": "yes",
+      "deepseek": "yes"
+     },
+     "quote": null
+    },
+    "amendment.class": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "n/a",
+      "deepseek": "constitution"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "None found",
+    "basis": "two models (astra not run)"
+   }
+  },
+  {
+   "project": "ZA",
+   "name": "South Africa",
+   "tier": "T3",
+   "issuer": "South African Reserve Bank",
+   "models": [
+    "claude",
+    "deepseek"
+   ],
+   "n_models": 2,
+   "fields": {
+    "specific_norm": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "authority_basis": {
+     "value": "cb_general_mandate_only",
+     "label": "Central bank's general mandate only",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "cb_general_mandate_only",
+      "deepseek": "cb_general_mandate_only"
+     },
+     "quote": {
+      "text": "The Bank shall have the sole right to issue or cause to be issued banknotes and coins in the Republic",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.resbank.co.za/content/dam/sarb/what-we-do/banknotes-and-coin/SA%20Reserve%20Bank%20Act%2090%20of%201989.pdf",
+      "article": "South African Reserve Bank Act 90 of 1989, s. 14(1) (SARB-hosted consolidated copy, amendments to Act 12 of 2003)",
+      "pdf_page": "11",
+      "model": "claude"
+     }
+    },
+    "issuance_decider": {
+     "value": "not_stated",
+     "label": "Not stated",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "not_stated",
+      "deepseek": "not_stated"
+     },
+     "quote": null
+    },
+    "required_step": {
+     "value": "no_agreement",
+     "label": "Models disagree",
+     "agreement": "1/2",
+     "status": "no_agreement",
+     "values_by_model": {
+      "claude": "statute_amendment_required",
+      "deepseek": "not_stated"
+     },
+     "quote": null
+    },
+    "privacy_in_law": {
+     "value": "none_found",
+     "label": "None found",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "none_found",
+      "deepseek": "none_found"
+     },
+     "quote": null
+    },
+    "constitution.currency_clause": {
+     "value": "no",
+     "label": "No",
+     "agreement": "2/2",
+     "status": "agreed_verified",
+     "values_by_model": {
+      "claude": "no",
+      "deepseek": "no"
+     },
+     "quote": {
+      "text": "The powers and functions of the South African Reserve Bank are those customarily exercised and performed by central banks",
+      "english": null,
+      "translation": "none",
+      "url": "https://www.gov.za/documents/constitution-republic-south-africa-1996-chapter-13-finance",
+      "article": "Constitution 1996, s. 225",
+      "pdf_page": null,
+      "model": "claude"
+     }
+    },
+    "amendment.class": {
+     "value": "n/a",
+     "label": "Not applicable",
+     "agreement": "2/2",
+     "status": "agreed_none_found",
+     "values_by_model": {
+      "claude": "n/a",
+      "deepseek": "n/a"
+     },
+     "quote": null
+    }
+   },
+   "summary": {
+    "authority_basis": "Central bank's general mandate only",
+    "specific_norm": "None found",
+    "basis": "two models (astra not run)"
+   }
+  }
+ ]
+}

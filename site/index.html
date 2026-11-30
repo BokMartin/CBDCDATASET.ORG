@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CBDC privacy dataset</title>
 <meta name="description" content="What the official documents of 44 retail CBDC projects say about users' privacy, coded cell by cell by three language models. Exploratory results, open method, and code to repeat the test with your own model.">
-<link rel="stylesheet" href="styles.css?v=20261130e">
+<link rel="stylesheet" href="styles.css?v=20261130f">
 </head>
 <body class="home">
 <header class="site"></header>
@@ -22,7 +22,7 @@
   <a href="#s-map">Status map</a><a href="#s-index">Privacy index</a><a href="#s-cells">Cell by cell</a><a href="#s-hist">Cell history</a><a href="#s-pets">PETs</a><a href="#s-use">Use the data</a>
 </div></nav>
 <main id="main" class="home-main">
-  <div class="note"><strong>Exploratory.</strong> Three language models read every document. The main reading keeps a value when at least two of them give it. The authors have not checked the cells against the sources. You can <a href="replicate.html">check them with your own model</a>.</div>
+  <div class="note"><strong>Exploratory.</strong> Three language models read every document. The main reading, soft agreement, keeps a value when at least two of them give it. Hard agreement keeps it only when all three do. The frame, the commitment rule, the index and the hypothesis were frozen on 23 November 2026, before the first production run. The rule that combines the three models was set on 30 November 2026, after the authors had seen the results. The authors have not checked the cells against the sources. You can <a href="replicate.html">check them with your own model</a>.</div>
 
   <section class="hsec" id="s-map">
     <p class="sec-k">01 · Where the projects stand</p>
@@ -37,7 +37,7 @@
     <p class="sec-k">02 · Privacy index</p>
     <h2>Privacy index per project</h2>
     <p class="sec-lead">Seven design questions, each answered from the documents. F1 and F2 ask whether the central bank or an intermediary can link a payment to a person. F4 asks whether there is a private offline mode, and F7 whether there is a route with little identification. F8 asks whether a wallet needs ID, F9 whether a person can be re-identified, and F10 whether money can be programmed. Blue means more privacy, orange less. The index is the mean of the seven answers, from 0 to 1. A question the documents leave open counts 0 for the lower bound and 1 for the upper bound, so the index is an interval.</p>
-    <div class="toolbar"><label class="f">Combination of the three models<select id="rule"></select></label><div class="dlslot" id="dl-index"></div></div>
+    <div class="toolbar"><label class="f">Agreement of the three models<select id="rule"></select></label><div class="dlslot" id="dl-index"></div></div>
     <div id="index-fig">
     <div class="glance-legend small" aria-hidden="true">
       <span><i class="gc g-pro3"></i>more privacy, 3 of 3 models</span><span><i class="gc g-pro"></i>more privacy, 2 of 3</span>
@@ -46,6 +46,7 @@
     </div>
     <div id="glance"></div>
     </div>
+    <p class="small muted">Legal basis: what the CBDC work rests on today, from a separate exploratory run in which the models searched constitutions, statutes and official gazettes. A field has a value where at least two of three models agree, or both where only two answered. It describes what official texts say and is not a legal opinion. Hover a cell for details.</p>
     <p class="small"><a href="results.html">Every project in detail</a> shows each model's value with its quotation and page, the talk measures and the four-cell index.</p>
     <h3 class="sub-h">The hypothesis: much talk, few commitments</h3>
     <p class="small muted narrow">Much talk means own-voice privacy talk in at least two publications and at least one relevant sentence in 100. Few commitments means fewer than two of F1, F2, F4 and F7 committed. The hypothesis holds if at least 9 of the 16 core projects meet both at the least favourable reading L. It fails if at most 8 meet both at the most favourable reading U. Otherwise it is inconclusive.</p>
@@ -111,14 +112,14 @@
   <section id="provenance" class="narrow"></section>
 </main>
 <footer class="site"></footer>
-<script src="assets/site.js?v=20261130e"></script>
-<script src="assets/views.js?v=20261130e"></script>
+<script src="assets/site.js?v=20261130f"></script>
+<script src="assets/views.js?v=20261130f"></script>
 <script>
 (function () {
   "use strict";
   var S = SITE, $ = function (id) { return document.getElementById(id); };
-  Promise.all([S.get("assets/projects.json"), S.get("assets/results.json"), S.get("assets/pets.json"), S.get("assets/cell_history.json")]).then(function (r) {
-    var PP = r[0], R = r[1], P = r[2], H = r[3], names = {}, byId = {};
+  Promise.all([S.get("assets/projects.json"), S.get("assets/results.json"), S.get("assets/pets.json"), S.get("assets/cell_history.json"), S.get("assets/legal_basis.json").catch(function () { return null; })]).then(function (r) {
+    var PP = r[0], R = r[1], P = r[2], H = r[3], LB = S.views.lbMap(r[4]), names = {}, byId = {};
     PP.projects.forEach(function (p) { names[p.code] = p.name; });
     R.projects.forEach(function (p) { byId[p.id] = p; });
     var f = PP.projects.filter(function (p) { return p.frame; }), pubs = 0, docs = 0;
@@ -130,7 +131,7 @@
     var RU = S.views.rules(R), rule = RU.main;
     $("rule").innerHTML = RU.list.map(function (x, i) { return '<option value="' + S.esc(x.key) + '">' + S.esc(x.label + (i === 0 ? " (main reading)" : "")) + "</option>"; }).join("");
     function draw() {
-      S.views.glance(R, rule, $("glance"), { link: true });
+      S.views.glance(R, rule, $("glance"), { link: true, lb: LB });
       S.views.hyp(R, rule, $("hyp"));
       S.views.balance(R, rule, $("bal-core"), ["T1", "T2"]);
       S.views.balance(R, rule, $("bal-t3"), ["T3"]);
@@ -158,7 +159,7 @@
         var ix = byId[p.code] && byId[p.code].index[rule] || [];
         return [p.code, p.name, p.project_name || "", (S.STATUS[p.status] || [p.status])[0], p.status_date || "", p.status_url || "", p.tier, p.pubs, p.first_year || "", ix[0], ix[1]];
       })); } });
-    S.dlbar($("dl-index"), "cbdc_privacy_index", { png: function () { return [$("index-fig")]; }, rows: function () { return S.views.rowsIndex(R, rule); } });
+    S.dlbar($("dl-index"), "cbdc_privacy_index", { png: function () { return [$("index-fig")]; }, rows: function () { return S.views.rowsIndex(R, rule, LB); } });
     S.dlbar($("dl-cells"), "cbdc_cells_by_question", { png: function () { return [$("cells-fig")]; }, rows: function () { return S.views.rowsBalance(R, rule); } });
     S.dlbar($("dl-hist"), "cbdc_cell_history", { png: function () { return [$("hist-fig")]; }, rows: function () { return S.views.rowsHistory(H, names); } });
     S.dlbar($("dl-hproj"), "cbdc_cell_history_project", { png: function () { return [$("hist-proj-fig")]; }, rows: function () { var k = $("hist-proj").value; return S.views.rowsHistory({ changes: H.changes.filter(function (c) { return c.project === k; }) }, names); } });
