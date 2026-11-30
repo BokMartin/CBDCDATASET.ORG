@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About · CBDC privacy dataset</title>
 <meta name="description" content="Who builds the CBDC privacy dataset and how to contribute.">
-<link rel="stylesheet" href="styles.css?v=20261130k">
+<link rel="stylesheet" href="styles.css?v=20261130l">
 </head>
 <body>
 <header class="site"></header>
@@ -16,6 +16,8 @@
 <p>Claude, a language model by Anthropic, worked on the code and this site under the authors' supervision. The authors decided which documents are evidence, which projects are in the frame and how the method works. A model screen sorted 365 of the other collected documents into companion or dropped; no result reads them.</p>
 <h2>Funding</h2>
 <p>This work was supported by the Internal Grant Agency of the Prague University of Economics and Business under the grant IGA "Green trade and labor market transformation: opportunities and challenges in the global economy transition" (No. IG210046).</p>
+<h2 id="feedback-h">Feedback and ideas</h2>
+<p id="feedback">Something unclear, wrong or missing, or an idea for the dataset? Write to both authors: <span id="fb-link"></span></p>
 <h2>Contribute</h2>
 <p><b>A document we missed.</b> An official document of a competent body (decision, consultation, design note, pilot report, law)? Open an issue on <a href="https://github.com/BokMartin/cbdc-dataset-v11/issues">GitHub</a> with the official URL and date. We add it to the corpus list as a dated row.</p>
 <p><b>A wrong link, title or decision.</b> Open an issue with the document ID shown under "Details" on the <a href="documents.html">documents page</a>.</p>
@@ -25,6 +27,13 @@
 </div>
 </main>
 <footer class="site"></footer>
-<script src="assets/site.js?v=20261130k"></script>
+<script src="assets/site.js?v=20261130l"></script>
+<script>
+(function () {
+  var a = SITE.feedbackLink("Send feedback or an idea", "feedback or idea", "btn");
+  if (a) document.getElementById("fb-link").innerHTML = a;
+  else { document.getElementById("feedback").hidden = true; document.getElementById("feedback-h").hidden = true; }
+})();
+</script>
 </body>
 </html>
