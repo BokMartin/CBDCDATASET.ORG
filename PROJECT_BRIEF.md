@@ -27,7 +27,7 @@ quotation. It has three parts that are never mixed.
 least 9 of the 16 core projects talk about privacy in their own voice and have fewer than two of the protective commitments
 F1, F2, F4 and F7.
 
-**Status of the results.** Exploratory ([ADR-021](DECISIONS/ADR-021-exploratory-results-two-of-three-2026-11-30.md), MB and
+**Status of the results.** Exploratory ([ADR-021](DECISIONS.md), MB and
 DS, 30 Nov 2026). A cell has a value where at least two of the three models agree. The authors have not verified the cells
 against the sources, and the two-of-three rule was chosen after preliminary results had been seen. No causal language.
 
@@ -74,14 +74,14 @@ State of the data files as of **2026-11-23** (dates are those of the files, not 
 | Human coding | development sample: drawn, 120 units; relevance coded blind by MB and DS (118 units both coded): agreement 67%, Krippendorff's alpha 0.46 (below the 0.667 of the protocol); without the pairs that hold a U: 88 units, agreement 83%, alpha 0.64; 41 of the 41 units with differing or missing blind labels adjudicated jointly on 2026-11-22 (ADR-011; an adjudication, not a measure of agreement); facets coded blind by both authors on a second sample of 80 sentences (`docs/FACET80_AGREEMENT_2026-11-23.md`) · reference sample (400): not drawn |
 | Human judgement of translation | matched pairs, weighted to 163 matched sentences, judgeable pairs only · DS: same meaning and strength 87%, weaker 3%, stronger 6%, meaning differs 4% · MB: same meaning and strength 59%, weaker 5%, stronger 6%, meaning differs 30% · **the two judges agree on 59% of the 86 pairs (Cohen's kappa 0.38); blind judgements, before adjudication** · 35 of the 35 pairs on which they differ adjudicated jointly on 2026-11-22 (ADR-011; an adjudication, not a measure of agreement) |
 | Model runs in production | 9 runs used for the results (EX2 3, L1P 3, L2 3; three providers), 3 stopped and not used; 31667 completed requests; exploratory, not verified by the authors (ADR-021); register `docs/provenance/PRODUCTION_RUNS_2026-11-24.csv` |
-| Tests in CI | 173 test functions (pytest reports more, because it counts every parametrised case) |
+| Tests in CI | 174 test functions (pytest reports more, because it counts every parametrised case) |
 <!-- NUMBERS:END -->
 
 ## 4. Open
 
 1. The registration ([Registration A](docs/REGISTRATION_A_DRAFT_2026-11-23.md)) has not been filed. ADR-021 requires it to
    state that the two-of-three rule is not pre-registered.
-2. Author decisions of [ADR-018](DECISIONS/ADR-018-audit-2026-11-26-A5-dispositions-DRAFT.md) part C, other than C1 and C2
+2. Author decisions of [ADR-018](DECISIONS.md) part C, other than C1 and C2
    which ADR-021 settled.
 3. Whether the verification workbooks of 26 Nov are dropped or kept for a later revision (ADR-021 D1).
 4. DS has not confirmed ADR-021 and ADR-022 in his own words.
@@ -95,7 +95,7 @@ State of the data files as of **2026-11-23** (dates are those of the files, not 
 | For | File |
 |---|---|
 | A map of the repository and of the website | [README.md](README.md) |
-| Decisions | [DECISIONS/](DECISIONS/README.md) |
+| Rules in force and decision log | [DECISIONS.md](DECISIONS.md) |
 | Method documents | [docs/](docs/README.md) |
 | Data files | [data/](data/README.md) |
 | Pipeline, step by step | [scripts/](scripts/README.md) |

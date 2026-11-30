@@ -3,10 +3,10 @@ import glob, hashlib, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = "github.com/BokMartin/cbdc-dataset-v11"
-# Living pages that a reader starts from. ADRs, audit reports and frozen documents are records: they name files as they
-# were on their date, and those paths resolve in the full record (archive/README.md), so they are not checked here.
+# Living pages that a reader starts from. Audit reports and frozen documents are records: they name files as they were
+# on their date, and those paths resolve in the history (archive/README.md), so they are not checked here.
 LIVING = ["README.md", "PROJECT_BRIEF.md", "HANDOFF.md", "AGENTS.md", "CLAUDE.md", "archive/README.md", "archive/INDEX.md",
-          "data/README.md", "docs/README.md", "scripts/README.md", "pipeline/README.md", "DECISIONS/README.md",
+          "data/README.md", "docs/README.md", "scripts/README.md", "pipeline/README.md", "DECISIONS.md", "docs/audits/README.md",
           "docs/provenance/README.md"]
 
 
@@ -54,3 +54,13 @@ def test_production_prompts_match_the_freeze_record():
         path = f"pipeline/prompts/{name}.system.md"
         recorded = re.search(r"`" + re.escape(path) + r"` \| `([0-9a-f]{64})`", freeze).group(1)
         assert hashlib.sha256(open(os.path.join(ROOT, path), "rb").read()).hexdigest() == recorded, path
+
+
+def test_decision_log_links_every_original_record_at_one_commit():
+    """DECISIONS.md replaced the single records on 30 Nov 2026 (ADR-022, amendment). Its last table must link all 22
+    originals at one full commit, and archive/README.md must name the same commit."""
+    log = read("DECISIONS.md")
+    links = re.findall(re.escape(REPO) + r"/blob/([0-9a-f]{40})/DECISIONS/(ADR-(\d{3})[^)\s]*\.md)", log)
+    assert sorted(n for _, _, n in links) == [f"{i:03d}" for i in range(1, 23)], sorted(n for _, _, n in links)
+    commits = {c for c, _, _ in links}
+    assert len(commits) == 1 and commits.pop() in read("archive/README.md")

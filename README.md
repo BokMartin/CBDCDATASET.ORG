@@ -11,7 +11,7 @@ Results, documents and data to browse: **[cbdcdataset.org](https://cbdcdataset.o
 
 Three language models read every measured document on 23 and 24 Nov 2026: `claude-opus-5-5`, `gpt-6.2-sol` and
 `deepseek-v4-pro`. A design cell has a value where at least two of the three models give the same value
-([ADR-021](DECISIONS/ADR-021-exploratory-results-two-of-three-2026-11-30.md)). The authors have not checked the cells
+([ADR-021](DECISIONS.md)). The authors have not checked the cells
 against the sources. The two-of-three rule was chosen on 30 Nov 2026, after the authors had seen preliminary results, so it
 is not a pre-registered rule.
 
@@ -27,7 +27,7 @@ is not a pre-registered rule.
 | PETs | Privacy-enhancing technologies named in the documents, with the status the document gives each one. |
 
 Result on the core of 16 projects with five or more evidence publications
-([ADR-021](DECISIONS/ADR-021-exploratory-results-two-of-three-2026-11-30.md)): 69 of 128 cells have a value under the
+([ADR-021](DECISIONS.md)): 69 of 128 cells have a value under the
 two-of-three rule. No core project has a protective commitment in the cells F1, F2, F4 or F7. The hypothesis "much talk,
 few commitments" needs 9 of the 16 projects at its lower bound. It reaches 6 at the lower bound and 14 at the upper bound,
 so it is inconclusive.
@@ -41,7 +41,7 @@ so it is inconclusive.
 | The method | [docs/](docs/README.md) | [Method](https://cbdcdataset.org/method.html) |
 | To rerun the test or connect your own model | [scripts/](scripts/README.md), [docs/RUNNER.md](docs/RUNNER.md), [pipeline/](pipeline/README.md) | [Replicate](https://cbdcdataset.org/replicate.html) |
 | The results per project and per model | [site/assets/results.json](site/assets/results.json) | [Results](https://cbdcdataset.org/index.html), [PETs](https://cbdcdataset.org/pets.html) |
-| Who decided what, and when | [DECISIONS/](DECISIONS/README.md) | |
+| The rules in force, who set them and when | [DECISIONS.md](DECISIONS.md) | [Method](https://cbdcdataset.org/method.html) |
 | The audits by a second model | [docs/audits/](docs/audits/README.md) | |
 | Who has seen which model output | [EXPOSURE_LEDGER.md](EXPOSURE_LEDGER.md) | |
 | The commits, runs and files behind each result | [docs/provenance/](docs/provenance/README.md) | |
@@ -62,11 +62,12 @@ paid run starts only with `--execute` and a spending cap, `--max-usd`.
 
 - **The text of the documents.** It belongs to the issuers. The repository keeps each document's address, page count and
   SHA-256, so that you can check that you hold the same text. The exception is nine machine translations published under
-  the issuer's open licence ([ADR-008](DECISIONS/ADR-008-website-documents-and-published-translations-2026-11-21.md)).
+  the issuer's open licence ([ADR-008](DECISIONS.md)).
 - **The raw answers of the models in production.** They contain source text. Their metadata and SHA-256 are in
   [docs/provenance/](docs/provenance/README.md).
-- **The earlier development line and the working papers.** They left the main branch on 30 Nov 2026 and are kept whole in
-  the history. [archive/README.md](archive/README.md) says what left and where it is.
+- **The earlier development line, the working papers and the single decision records.** They left the main branch on
+  30 Nov 2026 and are kept whole in the history. [archive/README.md](archive/README.md) says what left and where it is.
+  [DECISIONS.md](DECISIONS.md) states the rules in force and links to each record.
 
 ## Licence and citation
 

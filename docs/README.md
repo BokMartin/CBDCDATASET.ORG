@@ -37,5 +37,5 @@ method rests on. A file with `DRAFT` in its name is the version that was frozen 
 
 ## Decisions and audits
 
-Method decisions are in [`DECISIONS/`](../DECISIONS/README.md). The prompts, briefs and reports of the audits by a second
+The rules in force, who set each and when are in [`DECISIONS.md`](../DECISIONS.md). The prompts, briefs and reports of the audits by a second
 model are in [`audits/`](audits/README.md).

@@ -28,7 +28,7 @@ File names carry the date of the state they record. When a family has several da
 | `units/` | Unit and candidate counts per document, the samples the authors coded blind (`AGREEMENT_SAMPLE_*`), their labels and agreement scores (`DEV_*`, `FACET80_*`, `AGREEMENT_*`), and the exposure registry (`EXPOSURE_REGISTRY_*`): which page and paragraph each author and each model has seen. |
 | `index/` | Inputs of the privacy index (coder template, known cases, external measures) and the records of the verification workbooks of 24 and 26 Nov 2026 (`VERIFY_*`, `BLIND_CELL_*`, `SOURCE_URL_CHECK_*`). |
 | `talk/runs/`, `extraction/runs/` | Run records of the development and pilot runs: model as returned, prompt, parameters, input hashes and a log of every call ([spec](../docs/RUN_RECORD_SPEC.md)). The records of the production runs hold source text and stay outside the repository. Their register is [`docs/provenance/PRODUCTION_RUNS_2026-11-24.csv`](../docs/provenance/PRODUCTION_RUNS_2026-11-24.csv). |
-| `site/` | The list of machine translations that may be published ([ADR-008](../DECISIONS/ADR-008-website-documents-and-published-translations-2026-11-21.md)). |
+| `site/` | The list of machine translations that may be published ([ADR-008](../DECISIONS.md)). |
 | `EXPOSURE_ALLOWLIST.json` | The projects whose model output of the first screens was shown to the authors ([`EXPOSURE_LEDGER.md`](../EXPOSURE_LEDGER.md)). |
 
 ## Results
@@ -38,4 +38,4 @@ website reads: [`site/assets/results.json`](../site/assets/results.json),
 [`cell_history.json`](../site/assets/cell_history.json), [`pets.json`](../site/assets/pets.json) and
 [`paragraphs.json`](../site/assets/paragraphs.json). They are built by `scripts/site/build_results_site.py` from the
 production runs. Quotations in them are limited to 300 characters
-([ADR-019](../DECISIONS/ADR-019-website-results-and-short-quotations-2026-11-27.md)).
+([ADR-019](../DECISIONS.md)).

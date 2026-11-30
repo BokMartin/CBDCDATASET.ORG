@@ -10,12 +10,13 @@ handoff of 21 Nov with its later notes is in the full record ([`archive/README.m
    page, talk L2 facets, extraction with prompt v12.2. Freeze: [`docs/FREEZE_2026-11-23.md`](docs/FREEZE_2026-11-23.md).
 2. Audit A5 of the results (26 Nov) led to repairs of the reducer
    ([`docs/REDUCER_REPAIR_2026-11-26.md`](docs/REDUCER_REPAIR_2026-11-26.md)) and to the draft
-   [ADR-018](DECISIONS/ADR-018-audit-2026-11-26-A5-dispositions-DRAFT.md).
+   [ADR-018](DECISIONS.md).
 3. On 30 Nov MB and DS decided that the results are exploratory and that a cell has a value where two of the three models
-   agree ([ADR-021](DECISIONS/ADR-021-exploratory-results-two-of-three-2026-11-30.md)). The verification workbooks of
+   agree ([ADR-021](DECISIONS.md)). The verification workbooks of
    26 Nov are not being filled; whether they are dropped is open.
 4. On 30 Nov the main branch was reduced to what a reader needs to check and rerun the study
-   ([ADR-022](DECISIONS/ADR-022-slim-main-and-full-record-2026-11-30.md)).
+   ([ADR-022](DECISIONS.md)). The single decision records ADR-001 to ADR-022 were replaced by one page,
+   [`DECISIONS.md`](DECISIONS.md); a new method decision is a dated entry there.
 5. The website cbdcdataset.org is built from `site/` and deployed by MB from his computer.
 
 ## 2. Waiting for the authors

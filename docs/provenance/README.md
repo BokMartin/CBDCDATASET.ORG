@@ -1,9 +1,9 @@
 # Provenance: where every result comes from
 
 This folder lets a reader find, for the results of 24 Nov 2026 and their repair of 26 Nov, the exact code, inputs and runs,
-and where the material that is not in this public repository is kept. Policy: [ADR-020](../../DECISIONS/ADR-020-repository-record-and-cleanup-2026-11-27.md).
+and where the material that is not in this public repository is kept. Policy: [ADR-020](../../DECISIONS.md).
 The dated files of the repository are listed in [`archive/INDEX.md`](../../archive/INDEX.md). What left the main branch on
-30 Nov 2026 and the commit that holds it are in [`archive/README.md`](../../archive/README.md) ([ADR-022](../../DECISIONS/ADR-022-slim-main-and-full-record-2026-11-30.md)).
+30 Nov 2026 and the commit that holds it are in [`archive/README.md`](../../archive/README.md) ([ADR-022](../../DECISIONS.md)).
 
 ## 1. Anchors (full commit SHAs)
 
@@ -16,6 +16,7 @@ The dated files of the repository are listed in [`archive/INDEX.md`](../../archi
 | Original results | `e61a5629ebf0d9e82cf34ba9e93f09140d73716b` (merge of PR 27, 24 Nov 2026) | reducer and derivation that produced the preliminary results package of 24 Nov |
 | Repaired reducer | `e69b4b4778644e4096506b9920817ac3eb5fd9d4` (head of PR 29, 27 Nov 2026) | reducer after audit A5 ([`docs/REDUCER_REPAIR_2026-11-26.md`](../REDUCER_REPAIR_2026-11-26.md) in PR 29); the website data of 27 Nov name this commit |
 | Full record | `54a49b2f4681831acac82e00c3da69686288630e` (30 Nov 2026) | `e61a562` with the pull requests 6, 7, 28, 29, 30 and 31 merged, before 132 files left the main branch (ADR-022) |
+| Decision records | `1f1179405a2767df57f80df74753cf61549afe9c` (30 Nov 2026) | last commit with the 22 records ADR-001 to ADR-022 in `DECISIONS/`; on the main branch [`DECISIONS.md`](../../DECISIONS.md) takes their place |
 
 The original and the repaired results are two versions and are never mixed in one table without saying so.
 In the core of 16 projects the repair moved the provisional interval of the hypothesis from [10, 14] to [13, 14]; the
