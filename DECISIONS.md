@@ -72,6 +72,7 @@ with that table is presented as validation.
 | 30 Nov | The verification is not run. Results are exploratory and rest on two of three models. The withheld values are shown again. | MB, DS | ADR-021, ADR-019 addendum |
 | 30 Nov | The main branch is reduced; the full record and the decision records stay in the history. | MB | ADR-022 |
 | 30 Nov | After audit A7b: the reading of 24 Nov ("one model, none contradicting", hypothesis 13 to 14) is no longer published; the website computes the vote, the commitment and the hypothesis with the functions of `scripts/exploratory_two_of_three.py` (no published number changes); the freeze is cited by its commit, and no tag is added. | MB | [provenance §4, §6](docs/provenance/README.md) |
+| 30 Nov | The Norges Bank texts of the development runs (2 to 10 Nov) stay in the git history; the history is not rewritten, so the anchors `7f99c34`, `54a49b2` and `1f11794` remain valid (terms of reuse: [LICENSE](LICENSE)). The talk table, the PET observations, the own-voice paragraphs and the L1 list are written by committed scripts; the directional gap is computed under each reading the site shows. Exact official addresses were added for 17 measured documents; two have none. | MB | [provenance §6](docs/provenance/README.md), `data/registry/SOURCE_URL_AMENDMENT_2026-11-30.csv` |
 
 ## 4. Open
 

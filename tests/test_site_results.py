@@ -97,3 +97,25 @@ def test_main_reading_is_two_of_three():
     for p in r["projects"]:
         if not p.get("masked"):
             assert all(k in p["index"] for k in ("maj", "maj4", "det_maj"))
+
+
+def test_gap_per_reading_and_no_pack_inputs():
+    """Audit A7b: the directional gap follows the reading the site shows; the talk and PET tables come from the research
+    script, not from the results package of 24 Nov."""
+    r = load("results.json")
+    assert not any("PRELIMINARY_2026-11-24" in k for k in r["meta"]["inputs"])
+    for p in r["projects"]:
+        if p.get("talk"):
+            assert set(p["talk"]["gap"]) == {"maj", "strict"}
+            for lo, hi in p["talk"]["gap"].values():
+                assert 0 <= lo <= hi <= 6
+
+
+def test_measured_documents_have_an_exact_address_or_a_note():
+    import csv, re
+    docs = {d["id"]: d for d in load("documents.json")["documents"]}
+    man = csv.DictReader(open(os.path.join(ROOT, "data", "units", "UNITS_MANIFEST_2026-11-23b.csv"), encoding="utf-8"))
+    for r in man:
+        d = docs[r["id"]]
+        if not d["u"] or re.match(r"^https?://[^/]+/?$", d["u"]):
+            assert d.get("un"), r["id"]

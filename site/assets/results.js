@@ -40,7 +40,7 @@
           "<td>" + S.esc(S.VAL[p.f3[rule]] || p.f3[rule] || "–") + "</td>" +
           "<td class='n'>" + (t ? t.per100[0].toFixed(1) + (t.per100[1] !== t.per100[0] ? "–" + t.per100[1].toFixed(1) : "") + "<div class='small muted'>" + t.pubs + " publications</div>" : "–") + "</td>" +
           "<td class='n'>" + (t ? pct(t.mech) + " · " + pct(t.dec) : "–") + "</td>" +
-          "<td class='n'>" + (t ? (t.gap[0] === t.gap[1] ? t.gap[0] : t.gap[0] + "–" + t.gap[1]) + " of 6" : "–") + "</td>" +
+          "<td class='n'>" + (t && t.gap[rule] ? (t.gap[rule][0] === t.gap[rule][1] ? t.gap[rule][0] : t.gap[rule][0] + "–" + t.gap[rule][1]) + " of 6" : "–") + "</td>" +
           "<td>" + h + "</td></tr>";
       }).join("");
     }

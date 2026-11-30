@@ -7,10 +7,10 @@ stay as they are.
 Inputs are files outside the repository, because the model outputs hold source text (ADR-014, REDUCER_REPAIR_2026-11-26):
   --cells DIR      cells_claude.json, cells_sol62.json, cells_deepseek.json (scripts/extraction/reduce_v122.py output: the
                    file it writes, {"requests": [...], "projects": {...}}, or the bare map of projects)
-  --pack DIR       results files: CBDC_privacy_talk_hypothesis_*.csv, CBDC_PET_observations_*.csv
-  --exploratory F  PROJECTS_two_of_three.csv of scripts/exploratory_two_of_three.py: the upper count of publications with
-                   talk (own talk or a unit without a majority) for the upper reading of the hypothesis; the talk counts of
-                   --pack must equal its counts
+  --exploratory DIR  the --out folder of scripts/exploratory_two_of_three.py: TALK_two_of_three.csv (talk counts, shares
+                   with a mechanism or a decision, directional gap per reading) and PET_OBSERVATIONS_two_of_three.csv (every
+                   PET observation with family and page). Until 30 Nov 2026 these came from the results package of 24 Nov,
+                   whose generators were never committed (audit A7b); the research script now writes them.
   --history DIR    CBDC_cell_history_all_projects_*.csv, CBDC_change_log_*.csv (scripts/site/build_cell_history.py)
   --paragraphs F   optional: relevant own-voice units (project, doc_key, page_index, unit_id, aspect, voice, basis, decision, text)
   --status TEXT    what the results are, shown on every page (default: preliminary model output, not verified by the authors)
@@ -34,7 +34,7 @@ Rules kept here, not on the pages:
     the combination rule is undecided (ADR-018): only the per-project flags of the projects shown.
   * No ordering by value is written into the data; the pages list by tier and name.
 
-usage: build_results_site.py --cells DIR --pack DIR --exploratory PROJECTS_two_of_three.csv --history DIR [--paragraphs F]
+usage: build_results_site.py --cells DIR --exploratory DIR --history DIR [--paragraphs F]
        --source freeze=<commit> ...
 """
 import argparse
@@ -64,6 +64,7 @@ RULES = [("maj", "Soft agreement: at least two of three models", "a cell has the
 SHOWN_RULES = ("maj", "strict")  # the two readings the site offers (MB, 30 Nov 2026)
 X2_RULE = {"maj": "two", "strict": "three"}  # the same readings in scripts/exploratory_two_of_three.py
 X2_MODEL = {"claude": "Claude", "sol62": "Sol", "deepseek": "DeepSeek"}
+X2_MODEL_KEY = {v: k for k, v in X2_MODEL.items()}
 MANIFEST = os.path.join(ROOT, "data", "units", "UNITS_MANIFEST_2026-11-23b.csv")
 PET_PAPER = {"title": "Nijsse, J. and Pinto, A. (2026). Central Bank Digital Currencies: Where is the Privacy, Technology, and Anonymity? arXiv:2602.23659v2.",
              "url": "https://arxiv.org/abs/2602.23659"}
@@ -164,28 +165,20 @@ def build(a):
         f = os.path.join(a.cells, f"cells_{k}.json")
         cells[k] = projects_of(json.load(open(f, encoding="utf-8")))
         inputs[os.path.basename(f)] = sha(f)
-    talk_f = one(a.pack, "CBDC_privacy_talk_hypothesis_*.csv")
-    pet_f = one(a.pack, "CBDC_PET_observations_*.csv")
+    talk_f = one(a.exploratory, "TALK_two_of_three.csv")
+    pet_f = one(a.exploratory, "PET_OBSERVATIONS_two_of_three.csv")
     hist_f = one(a.history, "CBDC_cell_history_all_projects_*.csv")
     log_f = one(a.history, "CBDC_change_log_*.csv")
     for f in (talk_f, pet_f, hist_f, log_f):
         inputs[os.path.basename(f)] = sha(f)
     talk = {r["project"]: r for r in rows(talk_f)}
-    inputs[os.path.basename(a.exploratory)] = sha(a.exploratory)
-    pubs_upper = {}
-    for r in rows(a.exploratory):
-        t = talk.get(r["project"])
-        if t and [t[k] for k in ("eligible_sentences", "own_voice_relevant", "no_majority", "publications_with_own_talk")] != \
-                [r[k] for k in ("talk_eligible", "talk_own", "talk_nomaj", "talk_pubs")]:
-            raise SystemExit(f"{r['project']}: talk counts of --pack and --exploratory differ")
-        pubs_upper[r["project"]] = int(r["talk_pubs_upper"])
+    pubs_upper = {p: int(t["publications_upper"]) for p, t in talk.items()}
     pet_csv = rows(pet_f)
     families = {r["code"]: r["family"] for r in pet_csv}
-    mlabel = {"Claude": "claude", "Sol": "sol62", "DeepSeek": "deepseek"}
     pet_page = {}
-    for r in pet_csv:  # page of each PET observation, from the results package (the reducer keeps no page for PETs)
+    for r in pet_csv:  # page of each PET observation (the reducer keeps no page for PETs; the research script adds it)
         if str(r.get("pdf_page") or "").isdigit():
-            pet_page.setdefault((r["project"], mlabel.get(r["model"], r["model"]), r["code"], r["doc_key"]), r["pdf_page"])
+            pet_page[(X2_MODEL_KEY[r["model"]], r["claim_id"])] = int(r["pdf_page"])
 
     projects = sorted(set().union(*[set(cells[k]) for k, _ in MODELS]))
     out = []
@@ -222,7 +215,7 @@ def build(a):
                         "mech": float(t["mechanism_share"]) if t["mechanism_share"] else None,
                         "dec": float(t["decision_share"]) if t["decision_share"] else None,
                         "commit4": {r: HF[r][1] for r in HF},
-                        "gap": [int(t["gap_lower"]), int(t["gap_upper"])],
+                        "gap": {r: [int(t[f"gap_{X2_RULE[r]}_lower"]), int(t[f"gap_{X2_RULE[r]}_upper"])] for r in CB},
                         "h": {r: HF[r][0] for r in HF}}
         pets = {}
         for k, label in MODELS:
@@ -238,7 +231,7 @@ def build(a):
                     dk = o.get("document_id")
                     e["obs"].append({"m": k, "text": short(o.get("technique_text") or "", 120), "fn": short(o.get("privacy_function") or "", 200),
                                      "ds": o.get("decision_status") or "", "is": o.get("implementation_status") or "",
-                                     "doc": doc_ref(dk, pet_page.get((p, k, code, dk)))})
+                                     "doc": doc_ref(dk, pet_page.get((k, o.get("claim_id"))))})
         for e in pets.values():
             e["committed"] = any(o["ds"] == "endorsed" or o["is"] == "operational" for o in e["obs"])
             pet_rows.append(dict(e, project=p, tier=tier))
@@ -316,8 +309,7 @@ def build(a):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cells", required=True)
-    ap.add_argument("--pack", required=True)
-    ap.add_argument("--exploratory", required=True, help="PROJECTS_two_of_three.csv of scripts/exploratory_two_of_three.py")
+    ap.add_argument("--exploratory", required=True, help="the --out folder of scripts/exploratory_two_of_three.py")
     ap.add_argument("--history", required=True)
     ap.add_argument("--paragraphs")
     ap.add_argument("--status")

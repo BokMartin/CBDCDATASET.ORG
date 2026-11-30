@@ -80,3 +80,14 @@ proposed dispositions; MB chose part A and items B2 and B3 on 30 Nov 2026 (this 
 | report `INDEPENDENT_AUDIT_A7b_2026-11-30.json` | `5efa08de271c0d6811e262fb2c2a978841d354181ab15d55c6cb635bf11ccfc7` |
 
 Verdict: the headline numbers reproduce; fix before showing to a referee (replication instructions BLOCKER).
+
+Later the same day MB confirmed that the Norges Bank texts stay in the history (item B1) and asked for the remaining items
+to be fixed. The talk table and the PET observations that the site reads are now written by
+`scripts/exploratory_two_of_three.py` from the production archive: `TALK_two_of_three.csv` (`2d5dc9b2cb2a6214d12f5b9fac91790fd17e7cecf514be7ccba517d06f6c2651`) and
+`PET_OBSERVATIONS_two_of_three.csv` (`d084f16fb6ba03ef445ec17ab76af9a88811ee9f9fae39188c3ec299046798e8`). Its other outputs are byte-identical to those of 30 Nov; in
+`SUMMARY_two_of_three.txt` only the order of PET codes with equal counts was fixed. The talk counts and the mechanism and
+decision shares equal the table of 24 Nov for all 42 projects. The directional gap is computed under 2 of 3 and 3 of 3
+instead of the reading of 24 Nov, so its values on the site change. PET pages are taken per observation, which changes the
+page shown for 206 of 867 observations. `scripts/site/export_own_talk.py` reproduces `OWN_TALK_UNITS_2026-11-27.csv`
+(`7c3e19ed1b71ca3eb8cd7148f4b3836964c9e9ea89886082d63f8568992bd6aa`) byte for byte, and `scripts/talk/l1_union.py`
+gives the 4,769 units of `PROD_L2`.
