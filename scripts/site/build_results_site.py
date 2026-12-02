@@ -19,10 +19,10 @@ Inputs are files outside the repository, because the model outputs hold source t
   --source K=V     provenance shown on the site and in the JSON (repeatable): commit, tag, pull request, date
   --staff-papers F the list of staff-research documents given to scripts/exploratory_two_of_three.py for this data set
                    (data/manifest/STAFF_RESEARCH_<date>.csv): their paragraphs are left out, and the files say that staff
-                   research corroborates only. Without it the files read staff research as the issuer's voice.
-  --suffix S       written to site/assets/<name><S>.json; the site's staff switch reads the files with suffix "_staff"
-                   (MB 2 Dec 2026: one set with staff research as corroboration only, the main one, and one with it read
-                   as the issuer's voice, as published on 30 Nov 2026)
+                   research corroborates only. Without it the files count staff research as issuer evidence.
+  --suffix S       written to site/assets/<name><S>.json; the site's staff switch reads the files with suffix "_corroborate"
+                   (MB 2 Dec 2026: the main set counts staff research as issuer evidence, with a note, as published on
+                   30 Nov 2026; the set with the suffix applies the frozen rule, staff research as corroboration only)
 
 Rules kept here, not on the pages:
   * Index: scripts/derive_index.py (mean of seven cells F1, F2, F4, F7, F8, F9, F10 as an interval; four-cell variant;
@@ -268,10 +268,11 @@ def build(a):
         inputs[os.path.basename(a.staff_papers)] = sha(a.staff_papers)
     meta = {"status": a.status or STATUS, "sources": sources, "inputs": inputs, "models": dict(MODELS),
             "staff": {"reading": "corroborate" if staff else "issuer", "documents": staff,
-                      "note": ("Staff research published under an authors'-views disclaimer corroborates only and sets no value "
-                               "(the frozen source rule, applied on 2 December 2026).") if staff else
-                              ("Staff research is read as the issuer's voice, as in the results of 30 November 2026; the frozen "
-                               "source rule would let it corroborate only.")},
+                      "note": ("Staff research published under an authors'-views disclaimer corroborates only and sets no value, "
+                               "as the source rule frozen on 23 November 2026 says.") if staff else
+                              ("Seven staff research texts published under an authors'-views disclaimer count as issuer evidence, "
+                               "by the authors' choice of 2 December 2026; the source rule frozen on 23 November 2026 would let "
+                               "them corroborate only.")},
             "rules": [{"key": r, "label": l, "def": d} for r, l, d in RULES if r in SHOWN_RULES], "cells7": CELLS7, "cells4": list(di.CORE4), "quote_max": QUOTE_MAX, "pet_paper": PET_PAPER, "masked": masked,
             "masked_note": "Withheld until the authors' verification: the model values of these projects are not published."}
     results = {"meta": meta, "hypothesis": hyp, "projects": out}

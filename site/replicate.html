@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Replicate · CBDC privacy dataset</title>
 <meta name="description" content="How to re-run the CBDC privacy test: where the documents, prompts and code are, how to add a document, and how to plug in your own model.">
-<link rel="stylesheet" href="styles.css?v=20261202a">
+<link rel="stylesheet" href="styles.css?v=20261202b">
 </head>
 <body>
 <header class="site"></header>
@@ -82,12 +82,12 @@ python scripts/pipeline/runner.py record --work ../work --run &lt;run&gt;</code>
 <pre><code>python scripts/extraction/reduce_v122.py --job ../work/jobs/ex --run-dir ../work/&lt;run&gt; \
     --header-extra data/manifest/EXTRACTION_HEADER_EXTRA_2026-11-23b.csv --out ../work/cells/cells_&lt;model&gt;.json
 STAFF=data/manifest/STAFF_RESEARCH_2026-12-02.csv
-python scripts/exploratory_two_of_three.py --runs ../runs --units ../units --out ../work/results --staff-papers $STAFF
-python scripts/site/build_cell_history.py --runs ../runs --units ../units --out ../work/history --staff-papers $STAFF
+python scripts/exploratory_two_of_three.py --runs ../runs --units ../units --out ../work/results
+python scripts/site/build_cell_history.py --runs ../runs --units ../units --out ../work/history
 python scripts/site/export_own_talk.py --runs ../runs --units ../units --out ../work/own_talk.csv
 python scripts/site/build_results_site.py --cells ../work/results --exploratory ../work/results \
-    --history ../work/history --paragraphs ../work/own_talk.csv --staff-papers $STAFF --source freeze=7f99c3420dc8cbb07eb99eee71d6c265152de477</code></pre>
-<p>These commands give the main reading, in which staff research published under an authors'-views disclaimer corroborates only. Run the first three again without <code>--staff-papers</code>, into other folders, and the site builder with <code>--suffix _staff</code>, to get the files behind the switch "Staff papers: count as the issuer", which are the results of 30 November 2026.</p>
+    --history ../work/history --paragraphs ../work/own_talk.csv --source freeze=7f99c3420dc8cbb07eb99eee71d6c265152de477</code></pre>
+<p>These commands give the main reading, in which staff research published under an authors'-views disclaimer counts as issuer evidence. For the files behind the switch "Staff papers: corroborate only", which apply the frozen source rule, run the first two again into other folders with <code>--staff-papers $STAFF</code>, and the site builder with <code>--staff-papers $STAFF --suffix _corroborate</code>.</p>
 <p>The reducer turns one model's answers into the cells. Where documents disagree, the statement of the highest standing wins, so endorsed or operational beats considered. Among statements of equal standing the newer document wins. <a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/scripts/derive_index.py"><code>scripts/derive_index.py</code></a> computes the index: the mean of F1, F2, F4, F7, F8, F9 and F10 as an interval, with an open question counting 0 at the lower end and 1 at the upper end. The site builder combines the models with the functions of <code>exploratory_two_of_three.py</code>, with at least two of three as the main reading, and writes the JSON files these pages read into <code>site/assets/</code>. The pages load them with <code>fetch</code>, so serve the folder (<code>python -m http.server -d site</code>) rather than opening the file. Besides the cells, <code>exploratory_two_of_three.py</code> writes the talk table (counts, the shares that state a mechanism or a decision, the directional gap under both readings) and the PET observations with their pages; <code>export_own_talk.py</code> writes the own-voice paragraphs. All three hold source quotations, so keep them outside the repository.</p>
 
 <h2 id="add-doc">Add a document</h2>
@@ -117,6 +117,6 @@ python scripts/site/build_results_site.py --cells ../work/results --exploratory 
 </div>
 </main>
 <footer class="site"></footer>
-<script src="assets/site.js?v=20261202a"></script>
+<script src="assets/site.js?v=20261202b"></script>
 </body>
 </html>

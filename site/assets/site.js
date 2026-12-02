@@ -52,24 +52,24 @@
 
   S.esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
   S.fmt = function (n) { return n == null ? "" : Number(n).toLocaleString("en-GB"); };
-  /* staff-research switch (MB 2 Dec 2026, after audit A8 Q7). The main data apply the frozen source rule: research published
-     under an authors'-views disclaimer corroborates only and sets no value. The files ending in _staff read the same texts
-     as the issuer's voice, as the results of 30 Nov 2026 did. The choice is kept in the address (?staff=issuer) or in the
+  /* staff-research switch (MB 2 Dec 2026, after audit A8 Q7). The main data count staff research published under an
+     authors'-views disclaimer as issuer evidence, as the results of 30 Nov 2026 did, with a note. The files ending in
+     _corroborate apply the frozen source rule: such research corroborates only. The choice is kept in the address (?staff=corroborate) or in the
      visitor's browser, so the embedded map follows the page around it. */
   var SRC_FILES = ["assets/results.json", "assets/pets.json", "assets/cell_history.json", "assets/paragraphs.json"];
   S.SRC = (function () {
     var m = /[?&]staff=(issuer|corroborate)\b/.exec(location.search);
     if (m) { store("staff", m[1]); return m[1]; }
-    return store("staff") === "issuer" ? "issuer" : "corroborate";
+    return store("staff") === "corroborate" ? "corroborate" : "issuer";
   })();
   S.get = function (f) {
-    if (S.SRC === "issuer" && SRC_FILES.indexOf(f) >= 0) f = f.replace(/\.json$/, "_staff.json");
+    if (S.SRC === "corroborate" && SRC_FILES.indexOf(f) >= 0) f = f.replace(/\.json$/, "_corroborate.json");
     return fetch(f + (f.indexOf("?") < 0 ? "?v=" + S.VER : "")).then(function (r) { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); });
   };
   S.srcSwitch = function (el) {
     if (!el) return;
-    var opts = [["corroborate", "Corroborate only", "main reading", "Staff research published under an authors'-views disclaimer sets no value (the frozen source rule)"],
-                ["issuer", "Count as the issuer", "as on 30 Nov", "Staff research counts as the issuer's voice, as in the results of 30 November 2026"]];
+    var opts = [["issuer", "Count as the issuer", "main reading", "Staff research counts as issuer evidence, by the authors' choice of 2 December 2026"],
+                ["corroborate", "Corroborate only", "frozen rule", "Staff research published under an authors'-views disclaimer sets no value, as the rule frozen on 23 November 2026 says"]];
     el.innerHTML = '<span class="rs-lab">Staff papers</span><span class="seg" role="group" aria-label="Staff research papers">' + opts.map(function (o) {
       return '<button type="button" data-src="' + o[0] + '" aria-pressed="' + (o[0] === S.SRC) + '" title="' + S.esc(o[3]) + '"><b>' + o[1] + "</b><span>" + o[2] + "</span></button>";
     }).join("") + "</span>";
@@ -145,7 +145,7 @@
   S.TIERLABEL = { T1: "T1 · core", T2: "T2 · core", T3: "T3 · exploratory, often unfinished CBDC research" };
 
   // downloads of a chart (PNG) and of the numbers behind it (CSV, Excel). The libraries are vendored and load on first use.
-  S.VER = "20261202a";
+  S.VER = "20261202b";
   var loaded = {};
   S.load = function (src) {
     if (!loaded[src]) loaded[src] = new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src + "?v=" + S.VER; s.onload = ok; s.onerror = function () { no(new Error(src)); }; document.head.appendChild(s); });
