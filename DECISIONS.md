@@ -75,6 +75,7 @@ with that table is presented as validation.
 | 30 Nov | The Norges Bank texts of the development runs (2 to 10 Nov) stay in the git history; the history is not rewritten, so the anchors `7f99c34`, `54a49b2` and `1f11794` remain valid (terms of reuse: [LICENSE](LICENSE)). The talk table, the PET observations, the own-voice paragraphs and the L1 list are written by committed scripts; the directional gap is computed under each reading the site shows. Exact official addresses were added for 17 measured documents; two have none. | MB | [provenance §6](docs/provenance/README.md), `data/registry/SOURCE_URL_EXACT_2026-11-30.csv` |
 | 2 Dec | After audit A8 of the paper: seven evidence texts from staff research series, or with a disclaimer that gives the views to the authors, had been labelled as issuer evidence, against the source rule (contract §7.1: staff research corroborates, never establishes). Every agreed Canadian value rested on two of them. The results are computed both ways from the stored responses, without a model call, and the website offers a switch "Staff papers": corroborate only, or count as the issuer (the results of 30 Nov). Core cells with a value: 65 of 128 against 69; hypothesis L = 6, U = 13 against 14, inconclusive either way. The list, with four texts checked and not switched: `data/manifest/STAFF_RESEARCH_2026-12-02.csv`. | MB (the switch) | this entry |
 | 2 Dec | The main reading counts the seven staff research texts as issuer evidence, with a note on the website and in the paper that this departs from the frozen rule; the frozen rule (corroborate only) is the second position of the switch and a robustness row in the paper. Headline: 69 of 128 core cells, L = 6, U = 14. | MB | this entry |
+| 2 Dec | After audit A9: staff research no longer closes the search from which the reducer infers F3 "none stated"; a project whose only text is staff research has an open search. The main reading does not change. Under the frozen rule Uruguay loses F3 (tier 3: 45 of 208 instead of 46; unanimity 18 instead of 19) and Claude alone gains an inferred F3 for Canada; no core number of the paper changes. | assistant (repair of an implementation error; no rule changes) | `scripts/extraction/reduce_v122.py` |
 
 ## 4. Open
 
@@ -84,6 +85,8 @@ with that table is presented as validation.
   legislatures, governments and research, the mapping of PET names, a registration of the remaining steps (ADR-018 part C).
 - DS has confirmed ADR-008 to ADR-012 (relayed by MB on 22 Nov) and decided ADR-011 and ADR-021 jointly with MB. The
   records ADR-004 to ADR-007, ADR-013 to ADR-020 and ADR-022 carry no confirmation by DS in his own words.
+- Whether the World Bank and BIS publications reproduced in the Aruban conference summary (`AW_CAND-022`) leave the talk
+  count: 12 of its 16 own-voice sentences come from them (audit A9 §1); today they are counted and disclosed in the paper.
 - Whether the four texts with a partial disclaimer stay issuer evidence (`data/manifest/STAFF_RESEARCH_2026-12-02.csv`,
   switched = no).
 - The study is not filed with a registry. A filing would state that the data were collected after the freeze and before
