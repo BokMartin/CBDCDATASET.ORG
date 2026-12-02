@@ -45,7 +45,7 @@ The production pipeline of 23 and 24 Nov 2026 does not use them. Each stays for 
 | [`scripts/extraction/extract_api.py`](../scripts/extraction/extract_api.py) | extractor of the v1.1 development runs; its API client is still used by scripts/frame/prescreen_gap_check.py; production uses scripts/pipeline/runner.py with scripts/extraction/v122.py | ADR-002 |
 | [`scripts/index_mock.py`](../scripts/index_mock.py) | generator of synthetic (MOCK) projects; the tests use it to run the index chain end to end; its output is not a result | ADR-009, tests/test_derive_index.py |
 
-## 3. Dated files with a single version (78)
+## 3. Dated files with a single version (79)
 
 Each is the only version of its family and therefore current, unless a document names it as a dated record.
 
@@ -80,6 +80,7 @@ Each is the only version of its family and therefore current, unless a document 
 - `data/manifest/OCR_IMAGE_PAGES_2026-11-23b.csv`
 - `data/manifest/OCR_PAGE_LIST_2026-11-23.csv`
 - `data/manifest/PROPOSED_INCLINED_2026-11-21.csv`
+- `data/manifest/STAFF_RESEARCH_2026-12-02.csv`
 - `data/manifest/V11_DROPS_PRESCREEN_2026-11-03.csv`
 - `data/registry/DOC_LICENCES_2026-11-02.csv`
 - `data/registry/LICENCES_BY_INSTITUTION_2026-11-02.csv`
