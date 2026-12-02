@@ -16,10 +16,13 @@ Inputs lie outside the repository, because the model answers hold source text (A
            change log carries short quotations)
   --reducer optional path to another reduce_v122.py, to rebuild a table made with an earlier reducer (the table of 24 Nov
            2026 used the reducer of commit 9258d8f, before the repairs of audit A5)
+  --staff-papers optional list of staff-research documents (data/manifest/STAFF_RESEARCH_<date>.csv): those marked switched=yes
+           are reduced as staff research, which corroborates and never sets a value (as scripts/exploratory_two_of_three.py)
   --check  optional earlier cell history CSV: the rebuilt table must match it row for row, else the script lists the
            differences and exits with 1
 
 usage: python3 scripts/site/build_cell_history.py --runs RUNS_c --units UNITS_v13e --out OUTDIR [--tag T] [--reducer F] [--check CSV]
+       [--staff-papers CSV]
 The output feeds scripts/site/build_results_site.py --history.
 """
 import argparse, csv, importlib.util, os, re, sys
@@ -51,15 +54,14 @@ def tiers():
     return t
 
 
-def requests(rd, runs, units, work):
+def requests(rd, runs, units, work, staff=frozenset()):
     """Rebuild the frozen requests (as scripts/exploratory_two_of_three.py) and read each model's attempts back."""
     import exploratory_two_of_three as ex
     ex.rd = rd
     job = os.path.join(work, "PROD_EX2")
     if not os.path.exists(os.path.join(job, "REQUESTS.jsonl")):
         ex.reduce_all(runs, units, work, False)  # builds and checks REQUESTS.jsonl against the freeze
-    docs = rd.docs_from_manifest(os.path.join(ROOT, "data/units/UNITS_MANIFEST_2026-11-23b.csv"),
-                                 os.path.join(ROOT, "data/manifest/EXTRACTION_HEADER_EXTRA_2026-11-23b.csv"))
+    docs = ex.load_docs(staff)
     reqs = {m: rd.requests_from_run(os.path.join(runs, "runs", f"PROD_EX2_{k}", "ATTEMPTS.jsonl"), os.path.join(job, "REQUESTS.jsonl"))
             for m, k in MODELS.items()}
     return docs, reqs
@@ -213,11 +215,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", required=True); ap.add_argument("--units", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--tag", default="REBUILT"); ap.add_argument("--reducer"); ap.add_argument("--check"); ap.add_argument("--check-log")
+    ap.add_argument("--staff-papers")
     a = ap.parse_args()
     if os.path.abspath(a.out).startswith(ROOT + os.sep): raise SystemExit("--out must lie outside the repository")
     os.makedirs(a.out, exist_ok=True)
     rd = load_reducer(a.reducer)
-    docs, reqs = requests(rd, a.runs, a.units, a.out)
+    import exploratory_two_of_three as ex
+    docs, reqs = requests(rd, a.runs, a.units, a.out, ex.staff_papers(a.staff_papers))
     rows, quotes = history(rd, docs, reqs)
     log = change_log(rows, quotes, titles())
     with open(os.path.join(a.out, f"CBDC_cell_history_all_projects_{a.tag}.csv"), "w", newline="", encoding="utf-8") as f:

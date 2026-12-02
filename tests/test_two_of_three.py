@@ -86,3 +86,41 @@ def test_directional_gap_bounds():
 def test_pet_families_cover_the_codebook():
     import v122
     assert set(t.PET_FAMILY) == set(v122.PET_CODES)
+
+
+# --- staff-research toggle (MB 2 Dec 2026, after audit A8 Q7) ---
+
+def test_staff_list_reads_only_switched_documents(tmp_path):
+    f = tmp_path / "staff.csv"
+    f.write_text("doc_key,project,switched,reason\nA,CA,yes,x\nB,HK,no,y\nC,EU, Yes ,z\n", encoding="utf-8")
+    assert t.staff_papers(str(f)) == frozenset({"A", "C"})
+    assert t.staff_papers(None) == frozenset()
+
+
+def test_committed_staff_list_names_known_documents():
+    staff = t.staff_papers(os.path.join(t.ROOT, "data", "manifest", "STAFF_RESEARCH_2026-12-02.csv"))
+    docs = t.load_docs(staff)  # stops if a listed document is not in the unit manifest
+    assert {"CA_CA_BoC_RetailFeasibility_SDP2025_9", "CA_CA_BoC_PETs_SDP2025_1"} <= staff
+    assert all(docs[k]["layer"] == "staff_research" for k in staff)
+    assert all(d["layer"] != "staff_research" for k, d in docs.items() if k not in staff)
+
+
+def test_staff_research_corroborates_and_a_runner_up_takes_the_cell():
+    """A staff paper's claim never sets the cell; an eligible claim of another document can (the reason the toggle reduces
+    the stored observations again instead of withholding the reduced cell)."""
+    import reduce_v122 as rd
+
+    def obs(n, doc, value, status):
+        return {"claim_no": n, "cell": "F1", "asserted_value": value, "kind": "assertion", "retail_or_wholesale": "retail",
+                "decision_status": status, "implementation_status": "untested_or_unreported", "basis": "architectural",
+                "missing": [], "flags": [], "event_date": "", "details": {}, "design_label": "d",
+                "evidence": [{"role": "proposition", "segments": [{"page_index": 1, "block_id": "b", "quote": "q" + str(n)}]}]}
+    docs = {"S": {"doc_key": "S", "project": "CA", "layer": "official", "text_route": "A", "issue_date": "2025"},
+            "O": {"doc_key": "O", "project": "CA", "layer": "official", "text_route": "A", "issue_date": "2020"}}
+    reqs = [{"request_id": "r1", "doc_key": "S", "owned_pages": [1], "state": "ok", "observations": [obs(1, "S", "no", "considered")], "model": "m"},
+            {"request_id": "r2", "doc_key": "O", "owned_pages": [1], "state": "ok", "observations": [obs(2, "O", "yes", "considered")], "model": "m"}]
+    assert rd.reduce_project("CA", docs, reqs)["cells"]["F1"]["document_id"] == "S"  # the newer document wins
+    docs["S"] = dict(docs["S"], layer="staff_research")
+    out = rd.reduce_project("CA", docs, reqs)
+    assert (out["cells"]["F1"]["value"], out["cells"]["F1"]["document_id"]) == ("yes", "O")
+    assert any(x["use"].startswith("staff research") for x in out["ledger"])

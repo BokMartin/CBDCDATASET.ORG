@@ -52,7 +52,33 @@
 
   S.esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
   S.fmt = function (n) { return n == null ? "" : Number(n).toLocaleString("en-GB"); };
-  S.get = function (f) { return fetch(f + (f.indexOf("?") < 0 ? "?v=" + S.VER : "")).then(function (r) { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); }); };
+  /* staff-research switch (MB 2 Dec 2026, after audit A8 Q7). The main data apply the frozen source rule: research published
+     under an authors'-views disclaimer corroborates only and sets no value. The files ending in _staff read the same texts
+     as the issuer's voice, as the results of 30 Nov 2026 did. The choice is kept in the address (?staff=issuer) or in the
+     visitor's browser, so the embedded map follows the page around it. */
+  var SRC_FILES = ["assets/results.json", "assets/pets.json", "assets/cell_history.json", "assets/paragraphs.json"];
+  S.SRC = (function () {
+    var m = /[?&]staff=(issuer|corroborate)\b/.exec(location.search);
+    if (m) { store("staff", m[1]); return m[1]; }
+    return store("staff") === "issuer" ? "issuer" : "corroborate";
+  })();
+  S.get = function (f) {
+    if (S.SRC === "issuer" && SRC_FILES.indexOf(f) >= 0) f = f.replace(/\.json$/, "_staff.json");
+    return fetch(f + (f.indexOf("?") < 0 ? "?v=" + S.VER : "")).then(function (r) { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); });
+  };
+  S.srcSwitch = function (el) {
+    if (!el) return;
+    var opts = [["corroborate", "Corroborate only", "main reading", "Staff research published under an authors'-views disclaimer sets no value (the frozen source rule)"],
+                ["issuer", "Count as the issuer", "as on 30 Nov", "Staff research counts as the issuer's voice, as in the results of 30 November 2026"]];
+    el.innerHTML = '<span class="rs-lab">Staff papers</span><span class="seg" role="group" aria-label="Staff research papers">' + opts.map(function (o) {
+      return '<button type="button" data-src="' + o[0] + '" aria-pressed="' + (o[0] === S.SRC) + '" title="' + S.esc(o[3]) + '"><b>' + o[1] + "</b><span>" + o[2] + "</span></button>";
+    }).join("") + "</span>";
+    el.onclick = function (e) {
+      var b = e.target.closest("button[data-src]"); if (!b || b.getAttribute("data-src") === S.SRC) return;
+      store("staff", b.getAttribute("data-src"));
+      location.href = location.href.replace(/([?&])staff=[a-z]+&?/, "$1").replace(/[?&]$/, "").replace(/[?&]#/, "#");
+    };
+  };
 
   S.CAT = {
     evidence: { label: "Evidence", long: "Evidence: an official document of the competent body that the measurement reads" },
@@ -87,7 +113,9 @@
     var el = document.getElementById("prelim");
     if (!el || !meta) return;
     el.hidden = false;
-    el.innerHTML = "<strong>" + S.esc(meta.status) + ".</strong> The main reading, soft agreement, keeps a value where at least two of the three models agree; hard agreement needs all three. The rule was set on 30 November 2026, after the results were seen. The authors have not checked the cells against the sources." + (meta.masked && meta.masked.length ? " The model values of " + meta.masked.length + " projects are withheld for now." : "") + " <a href='replicate.html'>Re-run it yourself</a> · <a href='#provenance'>where these numbers come from</a>.";
+    el.innerHTML = "<strong>" + S.esc(meta.status) + ".</strong> The main reading, soft agreement, keeps a value where at least two of the three models agree; hard agreement needs all three. The rule was set on 30 November 2026, after the results were seen. The authors have not checked the cells against the sources." + (meta.masked && meta.masked.length ? " The model values of " + meta.masked.length + " projects are withheld for now." : "") + (meta.staff ? " " + S.esc(meta.staff.note) : "") + " <a href='replicate.html'>Re-run it yourself</a> · <a href='#provenance'>where these numbers come from</a>." +
+      '<div class="rulebar srcbar"></div>';
+    S.srcSwitch(el.querySelector(".srcbar"));
   };
   S.provenance = function (meta, id) {
     var el = document.getElementById(id || "provenance");
@@ -117,7 +145,7 @@
   S.TIERLABEL = { T1: "T1 · core", T2: "T2 · core", T3: "T3 · exploratory, often unfinished CBDC research" };
 
   // downloads of a chart (PNG) and of the numbers behind it (CSV, Excel). The libraries are vendored and load on first use.
-  S.VER = "20261130m";
+  S.VER = "20261202a";
   var loaded = {};
   S.load = function (src) {
     if (!loaded[src]) loaded[src] = new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src + "?v=" + S.VER; s.onload = ok; s.onerror = function () { no(new Error(src)); }; document.head.appendChild(s); });

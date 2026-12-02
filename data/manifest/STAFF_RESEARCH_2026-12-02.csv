@@ -1,0 +1,12 @@
+doc_key,project,tier,issuer,series,disclaimer_page,switched,reason
+CA_CA_BoC_RetailFeasibility_SDP2025_9,CA,T2,Bank of Canada,Staff Discussion Paper 2025-9,1,yes,staff research produced independently of the Governing Council; views of the authors (audit A8 Q7)
+CA_CA_BoC_PETs_SDP2025_1,CA,T2,Bank of Canada,Staff Discussion Paper 2025-1,1,yes,staff research produced independently of the Governing Council; views of the authors (audit A8 Q7)
+EU_IT_BdI_MISP_2021,EU,T1,Banca d'Italia,"Mercati, infrastrutture, sistemi di pagamento No. 10",4,yes,staff paper series; views of the authors
+AE_CAND-005,AE,T3,Central Bank of the UAE,CBUAE Working Paper No. 1/2025,1,yes,staff working paper series; views of the authors
+PE_CAND-259,PE,T3,Banco Central de Reserva del Peru,Working Paper Series DT No. 2025-003,1,yes,staff working paper series; views of the authors
+UY_UY_BCU_Seven_Lessons_2022,UY,T3,Banco Central del Uruguay,single-author paper,1,yes,paper by a staff member; views of the author
+AW_AW_ARU_001,AW,T3,Centrale Bank van Aruba,Aruba 2040 report,3,yes,whole report carries a views-of-the-respective-authors disclaimer
+HK_CAND-086,HK,T2,Hong Kong Monetary Authority,e-HKD pilot report,36,no,the HKMA report is its own; the disclaimer covers only the participants' factsheets listed in an annex
+AW_CAND-022,AW,T3,Centrale Bank van Aruba,Foro di Pago Nacional conference summary,96,no,conference summary of the bank; disclaimers belong to third-party material reproduced inside it (World Bank pages)
+EU_SI_SI_Banka-Slovenije_Zapisnik-2-seje-NSD-digitalni-evro_2024,EU,T1,Banka Slovenije,minutes of the national forum,1,no,minutes of the bank; one sentence says a presentation may not reflect the state of the project
+EU_LU_LU_Banque-centrale-du-Lux_DCB-Services-Wholesale-CBDC-Prototype-,EU,T1,Banque centrale du Luxembourg,wholesale prototype paper,3,no,already outside the retail evidence (inclined wholesale material: context and PET only)

@@ -73,6 +73,7 @@ with that table is presented as validation.
 | 30 Nov | The main branch is reduced; the full record and the decision records stay in the history. | MB | ADR-022 |
 | 30 Nov | After audit A7b: the reading of 24 Nov ("one model, none contradicting", hypothesis 13 to 14) is no longer published; the website computes the vote, the commitment and the hypothesis with the functions of `scripts/exploratory_two_of_three.py` (no published number changes); the freeze is cited by its commit, and no tag is added. | MB | [provenance §4, §6](docs/provenance/README.md) |
 | 30 Nov | The Norges Bank texts of the development runs (2 to 10 Nov) stay in the git history; the history is not rewritten, so the anchors `7f99c34`, `54a49b2` and `1f11794` remain valid (terms of reuse: [LICENSE](LICENSE)). The talk table, the PET observations, the own-voice paragraphs and the L1 list are written by committed scripts; the directional gap is computed under each reading the site shows. Exact official addresses were added for 17 measured documents; two have none. | MB | [provenance §6](docs/provenance/README.md), `data/registry/SOURCE_URL_EXACT_2026-11-30.csv` |
+| 2 Dec | After audit A8 of the paper: seven evidence texts from staff research series, or with a disclaimer that gives the views to the authors, had been labelled as issuer evidence, against the source rule (contract §7.1: staff research corroborates, never establishes). Every agreed Canadian value rested on two of them. The results are computed both ways from the stored responses, without a model call, and the website offers a switch "Staff papers": corroborate only, or count as the issuer (the results of 30 Nov). Core cells with a value: 65 of 128 against 69; hypothesis L = 6, U = 13 against 14, inconclusive either way. The list, with four texts checked and not switched: `data/manifest/STAFF_RESEARCH_2026-12-02.csv`. | MB (the switch); which reading is the main one is a proposal of the assistant (corroborate only, as the frozen rule says) until MB confirms | this entry |
 
 ## 4. Open
 
@@ -82,6 +83,8 @@ with that table is presented as validation.
   legislatures, governments and research, the mapping of PET names, a registration of the remaining steps (ADR-018 part C).
 - DS has confirmed ADR-008 to ADR-012 (relayed by MB on 22 Nov) and decided ADR-011 and ADR-021 jointly with MB. The
   records ADR-004 to ADR-007, ADR-013 to ADR-020 and ADR-022 carry no confirmation by DS in his own words.
+- Which staff-research reading is the main one (proposal: corroborate only), and whether the four texts with a partial
+  disclaimer stay issuer evidence (`data/manifest/STAFF_RESEARCH_2026-12-02.csv`, switched = no).
 - The study is not filed with a registry. A filing would state that the data were collected after the freeze and before
   the registration (ADR-016).
 
