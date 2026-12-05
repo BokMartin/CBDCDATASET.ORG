@@ -17,6 +17,12 @@ Inputs are files outside the repository, because the model outputs hold source t
   --mask CODES     projects whose model values are withheld (comma list): the authors verify them blind, so no model value,
                    quotation, talk count, PET row, change or paragraph of theirs is written (MB, 27 Nov 2026, after audit A6 §13)
   --source K=V     provenance shown on the site and in the JSON (repeatable): commit, tag, pull request, date
+  --staff-papers F the list of staff-research documents given to scripts/exploratory_two_of_three.py for this data set
+                   (data/manifest/STAFF_RESEARCH_<date>.csv): their paragraphs are left out, and the files say that staff
+                   research corroborates only. Without it the files count staff research as issuer evidence.
+  --suffix S       written to site/assets/<name><S>.json; the site's staff switch reads the files with suffix "_corroborate"
+                   (MB 2 Dec 2026: the main set counts staff research as issuer evidence, with a note, as published on
+                   30 Nov 2026; the set with the suffix applies the frozen rule, staff research as corroboration only)
 
 Rules kept here, not on the pages:
   * Index: scripts/derive_index.py (mean of seven cells F1, F2, F4, F7, F8, F9, F10 as an interval; four-cell variant;
@@ -35,7 +41,8 @@ Rules kept here, not on the pages:
   * No ordering by value is written into the data; the pages list by tier and name.
 
 usage: build_results_site.py --cells DIR --exploratory DIR --history DIR [--paragraphs F]
-       --source freeze=<commit> ...
+       [--staff-papers F] [--suffix S] --source freeze=<commit> ...
+The --cells folder may be the --exploratory folder itself: the research script writes cells_<model>.json there.
 """
 import argparse
 import csv
@@ -256,7 +263,16 @@ def build(a):
         hyp["verdict"] = hyp[RULES[0][0]]["verdict"]
         hyp["reason"] = "Exploratory: the thresholds were recorded before the run; the combination of the models was chosen after it."
 
+    staff = sorted(x2.staff_papers(a.staff_papers))
+    if a.staff_papers:
+        inputs[os.path.basename(a.staff_papers)] = sha(a.staff_papers)
     meta = {"status": a.status or STATUS, "sources": sources, "inputs": inputs, "models": dict(MODELS),
+            "staff": {"reading": "corroborate" if staff else "issuer", "documents": staff,
+                      "note": ("Staff research published under an authors'-views disclaimer corroborates only and sets no value, "
+                               "as the source rule frozen on 23 November 2026 says.") if staff else
+                              ("Seven staff research texts published under an authors'-views disclaimer count as issuer evidence, "
+                               "by the authors' choice of 2 December 2026; the source rule frozen on 23 November 2026 would let "
+                               "them corroborate only.")},
             "rules": [{"key": r, "label": l, "def": d} for r, l, d in RULES if r in SHOWN_RULES], "cells7": CELLS7, "cells4": list(di.CORE4), "quote_max": QUOTE_MAX, "pet_paper": PET_PAPER, "masked": masked,
             "masked_note": "Withheld until the authors' verification: the model values of these projects are not published."}
     results = {"meta": meta, "hypothesis": hyp, "projects": out}
@@ -296,7 +312,7 @@ def build(a):
     if a.paragraphs:
         inputs[os.path.basename(a.paragraphs)] = sha(a.paragraphs)
         for r in rows(a.paragraphs):
-            if r["project"] in masked:
+            if r["project"] in masked or r["doc_key"] in staff:
                 continue
             paras["rows"].append({"p": r["project"], "doc": doc_ref(r["doc_key"], r.get("page_index")), "u": r.get("unit_id", ""),
                                   "a": r.get("aspect", ""), "v": r.get("voice", ""), "b": r.get("basis", ""), "d": r.get("decision", ""),
@@ -315,8 +331,10 @@ def main():
     ap.add_argument("--status")
     ap.add_argument("--mask", default="")
     ap.add_argument("--source", action="append", default=[])
+    ap.add_argument("--staff-papers"); ap.add_argument("--suffix", default="")
     a = ap.parse_args()
     for name, data in build(a).items():
+        name = name.replace(".json", a.suffix + ".json")
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as fh:
             json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
             fh.write("\n")

@@ -236,6 +236,16 @@ def test_staff_research_never_establishes():
     assert any("staff research" in x["use"] for x in r["ledger"])
 
 
+def test_staff_research_cannot_close_the_f3_search():
+    """Audit A9 §1: a project whose only text is staff research has an open search, so no F3 none_stated is inferred; a
+    failed staff request does not keep the search of the other documents open."""
+    r = rd.reduce_project("NO", {"NO-S": DOCS["NO-S"]}, [req("NO-S", [])])
+    assert not r["search_closed"] and r["cells"]["F3"]["value"] == "" and r["cells"]["F3"]["unknown_reason"] == "search_incomplete"
+    both = {k: DOCS[k] for k in ("NO-01", "NO-S")}
+    r = rd.reduce_project("NO", both, [req("NO-01", []), req("NO-S", [], state="failed")])
+    assert r["search_closed"] and r["cells"]["F3"]["value"] == "none_stated"
+
+
 def test_route_d_translation_uncertain_is_partial():
     r = rd.reduce_project("NO", {"NO-02": DOCS["NO-02"]}, [req("NO-02", [obs(1, "F8", "no", flags=["translation_uncertain"])])])
     c = r["cells"]["F8"]

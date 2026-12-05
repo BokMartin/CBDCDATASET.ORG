@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CBDC privacy dataset</title>
 <meta name="description" content="What the official documents of 44 retail CBDC projects say about users' privacy, coded cell by cell by three language models. Exploratory results, open method, and code to repeat the test with your own model.">
-<link rel="stylesheet" href="styles.css?v=20261130m">
+<link rel="stylesheet" href="styles.css?v=20261202b">
 </head>
 <body class="home">
 <header class="site"></header>
@@ -21,9 +21,10 @@
 <nav class="secnav" aria-label="Sections of this page"><div class="in">
   <a href="#s-map">Status map</a><a href="#s-index">Privacy index</a><a href="#s-cells">Cell by cell</a><a href="#s-hist">Cell history</a><a href="#s-pets">PETs</a><a href="#s-use">Use the data</a>
   <div class="rulebar" id="rulebar"></div>
+  <div class="rulebar srcbar" id="srcbar"></div>
 </div></nav>
 <main id="main" class="home-main">
-  <div class="note"><strong>Exploratory.</strong> Three language models read every document. The main reading, soft agreement, keeps a value when at least two of them give it. Hard agreement keeps it only when all three do. The frame, the commitment rule, the index and the hypothesis were frozen on 23 November 2026, before the first production run. The rule that combines the three models was set on 30 November 2026, after the authors had seen the results. The authors have not checked the cells against the sources. You can <a href="replicate.html">check them with your own model</a>.</div>
+  <div class="note"><strong>Exploratory.</strong> Three language models read every document. The main reading, soft agreement, keeps a value when at least two of them give it. Hard agreement keeps it only when all three do. The frame, the commitment rule, the index and the hypothesis were frozen on 23 November 2026, before the first production run. The rule that combines the three models was set on 30 November 2026, after the authors had seen the results. The authors have not checked the cells against the sources. Seven staff research texts published under an authors'-views disclaimer count as issuer evidence, by the authors' choice of 2 December 2026. The rule frozen on 23 November would let them corroborate only; the switch "Staff papers" shows the results under that rule. You can <a href="replicate.html">check them with your own model</a>.</div>
 
   <section class="hsec" id="s-map">
     <p class="sec-k">01 · Where the projects stand</p>
@@ -115,8 +116,8 @@
   <section id="provenance" class="narrow"></section>
 </main>
 <footer class="site"></footer>
-<script src="assets/site.js?v=20261130m"></script>
-<script src="assets/views.js?v=20261130m"></script>
+<script src="assets/site.js?v=20261202b"></script>
+<script src="assets/views.js?v=20261202b"></script>
 <script>
 (function () {
   "use strict";
@@ -143,6 +144,7 @@
       $("pet-minm").value = rule === "strict" ? "3" : "2"; pmx(); draw();
     }
     S.views.ruleSwitch(R, $("rulebar"), rule, setRule);
+    S.srcSwitch($("srcbar"));
     $("rule-note").textContent = S.views.ruleNote(R, rule);
     $("hyp").addEventListener("click", function (e) { var b = e.target.closest("button[data-k]"); if (b) setRule(b.getAttribute("data-k")); });
     $("glance").addEventListener("click", function (e) { var tr = e.target.closest("tr[data-id]"); if (tr && !e.target.closest("a")) location.href = "results.html#" + tr.getAttribute("data-id"); });

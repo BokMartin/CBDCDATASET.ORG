@@ -28,7 +28,8 @@ Order (audit A4c answer 3, "reducer order", in the part that needs no further au
  5. No value: an addressed cell without a value is unknown with reason privacy_unspecified (value unspecified),
     provisional_only (undecided) or policy_only; a cell not addressed is unknown with never_addressed when the search is
     closed, search_incomplete when it is not. F3 none_stated is computed only from a closed search with no route
-    (derivation inferred, rule SEARCH_F3). F4 with an adopted exclusion of offline (details.offline_mode
+    (derivation inferred, rule SEARCH_F3). Staff research does not count towards the closure: the search is closed over
+    the project's other documents, and a project with no other document has an open search (audit A9 §1, 2 Dec 2026). F4 with an adopted exclusion of offline (details.offline_mode
     explicitly_excluded) is n.a., not a scored no (A4c answer 3: the convention is frozen before index construction).
  6. F2 inference (contract §7.3), only when no explicit F2 value exists: premises mapping, routine_record and join_key with
     the same participant, scope and design label; derivation inferred; its status is the weakest of the premises.
@@ -125,7 +126,10 @@ def reduce_project(project, docs, requests, drop_route_d=False):
     """docs: {doc_key: {doc_key, project, layer, text_route, issue_date}}; requests: [{request_id, doc_key, owned_pages, state,
     observations, model}] for one model. Returns cells, tables, search closure and the ledger of every decision taken."""
     pdocs = [d for d in docs.values() if d["project"] == project]
-    closed, gaps = search_state(pdocs, [r for r in requests if docs[r["doc_key"]]["project"] == project])
+    # staff research corroborates, never establishes (contract §7.1), so it cannot close the search that infers F3 none_stated
+    sdocs = [d for d in pdocs if d["layer"] != "staff_research"]
+    closed, gaps = (search_state(sdocs, [r for r in requests if docs[r["doc_key"]]["project"] == project]) if sdocs
+                    else (False, ["no document other than staff research"]))
     obs = [o for o in observations([r for r in requests if docs[r["doc_key"]]["project"] == project], docs, drop_route_d)]
     ledger, cand, addressed, premises, statutory, pet, descriptive, wholesale, pet_withheld = [], {}, {}, [], [], [], [], [], []
     for o in obs:
