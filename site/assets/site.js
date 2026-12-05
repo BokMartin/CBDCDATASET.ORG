@@ -5,7 +5,7 @@
   "use strict";
   var S = (window.SITE = {});
   var NAV = [["index.html", "Results"], ["documents.html", "Documents"], ["data.html", "Databases"], ["method.html", "Method"], ["replicate.html", "Replicate"], ["paper.html", "Paper"], ["about.html", "About"]];
-  var UNDER = { "results.html": "index.html", "cells.html": "index.html", "pets.html": "index.html", "map.html": "index.html", "paragraphs.html": "data.html", "translation.html": "documents.html" };
+  var UNDER = { "results.html": "index.html", "cells.html": "index.html", "pets.html": "index.html", "map.html": "index.html", "agreement.html": "index.html", "paragraphs.html": "data.html", "translation.html": "documents.html" };
   S.REPO = "https://github.com/BokMartin/cbdc-dataset-v11";
   var here = location.pathname.split("/").pop() || "index.html";
   var navHere = UNDER[here] || here;
@@ -56,7 +56,7 @@
      authors'-views disclaimer as issuer evidence, as the results of 30 Nov 2026 did, with a note. The files ending in
      _corroborate apply the frozen source rule: such research corroborates only. The choice is kept in the address (?staff=corroborate) or in the
      visitor's browser, so the embedded map follows the page around it. */
-  var SRC_FILES = ["assets/results.json", "assets/pets.json", "assets/cell_history.json", "assets/paragraphs.json"];
+  var SRC_FILES = ["assets/results.json", "assets/pets.json", "assets/cell_history.json", "assets/paragraphs.json", "assets/agreement.json"];
   S.SRC = (function () {
     var m = /[?&]staff=(issuer|corroborate)\b/.exec(location.search);
     if (m) { store("staff", m[1]); return m[1]; }
@@ -145,7 +145,7 @@
   S.TIERLABEL = { T1: "T1 · core", T2: "T2 · core", T3: "T3 · exploratory, often unfinished CBDC research" };
 
   // downloads of a chart (PNG) and of the numbers behind it (CSV, Excel). The libraries are vendored and load on first use.
-  S.VER = "20261202b";
+  S.VER = "20261205a";
   var loaded = {};
   S.load = function (src) {
     if (!loaded[src]) loaded[src] = new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src + "?v=" + S.VER; s.onload = ok; s.onerror = function () { no(new Error(src)); }; document.head.appendChild(s); });

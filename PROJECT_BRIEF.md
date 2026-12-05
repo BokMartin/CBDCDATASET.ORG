@@ -74,7 +74,7 @@ State of the data files as of **2026-11-23** (dates are those of the files, not 
 | Human coding | development sample: drawn, 120 units; relevance coded blind by MB and DS (118 units both coded): agreement 67%, Krippendorff's alpha 0.46 (below the 0.667 of the protocol); without the pairs that hold a U: 88 units, agreement 83%, alpha 0.64; 41 of the 41 units with differing or missing blind labels adjudicated jointly on 2026-11-22 (ADR-011; an adjudication, not a measure of agreement); facets coded blind by both authors on a second sample of 80 sentences (`docs/FACET80_AGREEMENT_2026-11-23.md`) · reference sample (400): not drawn |
 | Human judgement of translation | matched pairs, weighted to 163 matched sentences, judgeable pairs only · DS: same meaning and strength 87%, weaker 3%, stronger 6%, meaning differs 4% · MB: same meaning and strength 59%, weaker 5%, stronger 6%, meaning differs 30% · **the two judges agree on 59% of the 86 pairs (Cohen's kappa 0.38); blind judgements, before adjudication** · 35 of the 35 pairs on which they differ adjudicated jointly on 2026-11-22 (ADR-011; an adjudication, not a measure of agreement) |
 | Model runs in production | 9 runs used for the results (EX2 3, L1P 3, L2 3; three providers), 3 stopped and not used; 31667 completed requests; exploratory, not verified by the authors (ADR-021); register `docs/provenance/PRODUCTION_RUNS_2026-11-24.csv` |
-| Tests in CI | 196 test functions (pytest reports more, because it counts every parametrised case) |
+| Tests in CI | 199 test functions (pytest reports more, because it counts every parametrised case) |
 <!-- NUMBERS:END -->
 
 ## 4. Open

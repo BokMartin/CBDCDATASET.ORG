@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Model agreement · CBDC privacy dataset</title>
+<meta name="description" content="Where Claude, GPT and DeepSeek give the same answer about the privacy design of 42 retail CBDC projects, and where they do not: a globe, a grid of projects and questions, and bars by question, model and pair of models.">
+<link rel="stylesheet" href="styles.css?v=20261205a">
+</head>
+<body>
+<header class="site"></header>
+<div class="prelim noembed" id="prelim" hidden role="note"></div>
+<main id="main">
+  <h1 class="noembed">Do the three models agree?</h1>
+  <p class="lead noembed">Claude, GPT and DeepSeek read the same official documents, each on its own, and answered eight design questions for every project. This page shows where they gave the same answer and where they did not. When two models both answer a question, they usually give the same value. Most disagreement is about whether the documents answer the question at all: one model finds a value and the others find none.</p>
+  <div class="stats-row noembed" id="ag-stats"></div>
+
+  <section class="hsec" id="s-globe">
+    <p class="sec-k noembed">01 · Where the models agree</p>
+    <h2 class="noembed">Agreement by project</h2>
+    <div class="map-box" id="globe-box">
+      <div id="globe-fig">
+        <div class="map-controls">
+          <label class="f">Show<select id="g-measure"></select></label>
+          <span class="seg" id="g-flat" role="group" aria-label="Globe or flat map"><button type="button" data-flat="0" aria-pressed="true"><b>Globe</b></button><button type="button" data-flat="1" aria-pressed="false"><b>Flat map</b></button></span>
+          <span class="g-views"><span class="small muted">Turn to</span><button class="btn ghost sm" type="button" data-view="europe">Europe</button><button class="btn ghost sm" type="button" data-view="africa">Africa</button><button class="btn ghost sm" type="button" data-view="americas">Americas</button><button class="btn ghost sm" type="button" data-view="asia">Asia and Pacific</button></span>
+        </div>
+        <p class="small muted g-what" id="globe-what"></p>
+        <svg id="globe" role="img" aria-label="Globe of the 44 retail CBDC projects coloured by how far the three models agree"></svg>
+        <div class="legend" id="globe-legend"></div>
+      </div>
+      <div class="tip" id="globe-tip"></div>
+    </div>
+    <p class="small muted">Drag the globe to turn it. Hover a project for the numbers, click it for its cells and quotations. Small territories are drawn as circles; the euro area is one project. Exploratory: model values, not checked by the authors against the sources. <a href="agreement.html" class="embed-only">Open the full page on model agreement</a></p>
+    <div class="dlslot noembed" id="dl-globe"></div>
+  </section>
+
+  <section class="hsec noembed" id="s-grid">
+    <p class="sec-k">02 · Project by project</p>
+    <h2>Every project and question</h2>
+    <p class="sec-lead">One row per project, one column per design question. The first view colours each cell by how the models relate; a sign gives the value that at least two of them agree on. The second view shows each model's own answer.</p>
+    <div class="toolbar"><span class="seg" id="grid-mode" role="group" aria-label="Grid view"><button type="button" data-g="agree" aria-pressed="true"><b>Agreement</b></button><button type="button" data-g="models" aria-pressed="false"><b>Each model's value</b></button></span><div class="dlslot" id="dl-grid"></div></div>
+    <div class="card" id="grid-fig" style="padding:10px">
+      <div class="scroll-x" id="grid"></div>
+      <div class="glance-legend small" id="grid-legend"></div>
+    </div>
+  </section>
+
+  <section class="hsec noembed" id="s-q">
+    <p class="sec-k">03 · By design question</p>
+    <h2>Which questions the models agree on</h2>
+    <p class="sec-lead">Number of projects in each class, per question. The models agree most often on identification for a wallet (F8), on whether the central bank sees who pays (F1) and on programmable restrictions (F10). On the re-identification process (F9) and the lawful access route (F3), one model alone answers most often.</p>
+    <div class="dlslot" id="dl-q"></div>
+    <div id="q-fig">
+      <div class="two">
+        <div class="card"><h3>Core projects, T1 and T2</h3><div id="q-core"></div></div>
+        <div class="card"><h3>Exploratory projects, T3</h3><div id="q-t3"></div></div>
+      </div>
+      <div class="glance-legend small" id="q-legend"></div>
+    </div>
+  </section>
+
+  <section class="hsec noembed" id="s-m">
+    <p class="sec-k">04 · By model</p>
+    <h2>What each model reports</h2>
+    <p class="sec-lead">All cells of the eight questions, by the answer each model gives. <span id="m-note"></span></p>
+    <div class="dlslot" id="dl-m"></div>
+    <div class="two" id="m-fig">
+      <div class="card"><h3>Core projects, 128 cells</h3><div id="m-core"></div></div>
+      <div class="card"><h3>Exploratory projects, 208 cells</h3><div id="m-t3"></div></div>
+    </div>
+  </section>
+
+  <section class="hsec noembed" id="s-p">
+    <p class="sec-k">05 · Pairs of models</p>
+    <h2>Two models at a time</h2>
+    <p class="sec-lead">For each pair, how many cells get the same value, different values, a value from only one of the two, or none.</p>
+    <div class="dlslot" id="dl-p"></div>
+    <div class="two" id="p-fig">
+      <div class="card"><h3>Core projects, 128 cells</h3><div id="p-core"></div></div>
+      <div class="card"><h3>Exploratory projects, 208 cells</h3><div id="p-t3"></div></div>
+    </div>
+  </section>
+
+  <section class="hsec noembed" id="s-how">
+    <p class="sec-k">06 · How this is made</p>
+    <h2>Classes and code</h2>
+    <p class="narrow">A cell is one project and one design question. The classes are the vote of the research script: all three give the same value; two give the same value and the third gives none; two give the same value and the third another one; one model only; two or three values with no majority; no value. Soft agreement, the main reading, keeps a value in the first three classes, hard agreement only in the first. A model gives no value when the documents leave the question open, when it found a pledge without a design, or when its own reading of the documents conflicts.</p>
+    <p class="narrow">The data and the figures for the paper come from <a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/scripts/site/model_agreement.py"><code>scripts/site/model_agreement.py</code></a>, which reads only <code>site/assets/results.json</code> and calls no model. <code>python scripts/site/model_agreement.py --figures figs</code> writes the PNG figures and a CSV for each. The table of every cell with each model's value is <a href="data/model_agreement.csv" download>model_agreement.csv</a>.</p>
+  </section>
+</main>
+<footer class="site"></footer>
+<script src="assets/vendor/d3.v7.min.js?v=20261205a"></script>
+<script src="assets/vendor/topojson-client.min.js?v=20261205a"></script>
+<script src="assets/site.js?v=20261205a"></script>
+<script src="assets/agreement.js?v=20261205a"></script>
+</body>
+</html>

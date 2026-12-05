@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CBDC privacy dataset</title>
 <meta name="description" content="What the official documents of 44 retail CBDC projects say about users' privacy, coded cell by cell by three language models. Exploratory results, open method, and code to repeat the test with your own model.">
-<link rel="stylesheet" href="styles.css?v=20261202b">
+<link rel="stylesheet" href="styles.css?v=20261205a">
 </head>
 <body class="home">
 <header class="site"></header>
@@ -19,7 +19,7 @@
   </div>
 </section>
 <nav class="secnav" aria-label="Sections of this page"><div class="in">
-  <a href="#s-map">Status map</a><a href="#s-index">Privacy index</a><a href="#s-cells">Cell by cell</a><a href="#s-hist">Cell history</a><a href="#s-pets">PETs</a><a href="#s-use">Use the data</a>
+  <a href="#s-map">Status map</a><a href="#s-index">Privacy index</a><a href="#s-cells">Cell by cell</a><a href="#s-agree">Model agreement</a><a href="#s-hist">Cell history</a><a href="#s-pets">PETs</a><a href="#s-use">Use the data</a>
   <div class="rulebar" id="rulebar"></div>
   <div class="rulebar srcbar" id="srcbar"></div>
 </div></nav>
@@ -67,8 +67,16 @@
     </div>
   </section>
 
+  <section class="hsec" id="s-agree">
+    <p class="sec-k">04 · Model agreement</p>
+    <h2>Where the three models agree</h2>
+    <p class="sec-lead">Claude, GPT and DeepSeek answered the same eight questions from the same documents, each on its own. The globe shows, for each project, how often at least two of them give the same value. When two models both answer, they usually agree; most disagreement is one model finding a value where the others find none. Pick one question to see the classes for it.</p>
+    <div class="embed-box"><iframe class="agree-frame" src="agreement.html?embed" title="Globe of model agreement by project" loading="lazy"></iframe></div>
+    <p class="small"><a href="agreement.html">Model agreement in full</a>: every project and question, each model's value, and bars by question, by model and by pair of models.</p>
+  </section>
+
   <section class="hsec" id="s-hist">
-    <p class="sec-k">04 · Cell history</p>
+    <p class="sec-k">05 · Cell history</p>
     <h2>How the designs changed from document to document</h2>
     <p class="sec-lead">The models read each project's documents in the order they were published and give every cell a value after each one. The bars count, over all projects, how often a cell got its first value, changed its value, met a later document that contradicts an earlier one, or reached or left the status endorsed or operational.</p>
     <p class="small muted">Rebuilt on 30 November 2026 with the same reducer as the index, by <a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/scripts/site/build_cell_history.py">build_cell_history.py</a>. The table of 24 November 2026 was made before the reducer repairs of audit A5 and differs in 124 of 4,992 rows; it stays available as <a href="data/cell_history_2026-11-24.csv" download>cell_history_2026-11-24.csv</a>.</p>
@@ -86,7 +94,7 @@
   </section>
 
   <section class="hsec" id="s-pets">
-    <p class="sec-k">05 · Privacy-enhancing technologies</p>
+    <p class="sec-k">06 · Privacy-enhancing technologies</p>
     <h2>PETs named in the documents</h2>
     <p class="sec-lead">Which techniques the documents of each project name, for all 42 measured projects. A dot means the models found the technique in the project's documents. A filled dot means the documents say the technique is endorsed or running. The list of techniques is from <a href="https://arxiv.org/abs/2602.23659">Nijsse and Pinto (2026)</a>. Naming more techniques does not mean more privacy, so the matrix is no score.</p>
     <div class="toolbar"><label class="f">Named by<select id="pet-minm"><option value="1">at least one model</option><option value="2" selected>at least two models</option><option value="3">all three models</option></select></label><span class="small legend-inline"><span><span class="dotc"></span> named</span><span><span class="dotc c"></span> endorsed or operational</span></span><div class="dlslot" id="dl-pets"></div></div>
@@ -95,7 +103,7 @@
   </section>
 
   <section class="hsec" id="s-use">
-    <p class="sec-k">06 · Data and code</p>
+    <p class="sec-k">07 · Data and code</p>
     <h2>Use the data</h2>
     <p class="sec-lead">You can download the document list with addresses and SHA-256 fingerprints, the prompts, the code that runs the models and reduces their answers to cells, and each model's answers with their quotations.</p>
     <div class="grid use-grid">
@@ -116,8 +124,8 @@
   <section id="provenance" class="narrow"></section>
 </main>
 <footer class="site"></footer>
-<script src="assets/site.js?v=20261202b"></script>
-<script src="assets/views.js?v=20261202b"></script>
+<script src="assets/site.js?v=20261205a"></script>
+<script src="assets/views.js?v=20261205a"></script>
 <script>
 (function () {
   "use strict";
@@ -142,6 +150,7 @@
     function setRule(k) {
       rule = k; S.views.ruleSwitchSet($("rulebar"), rule); $("rule-note").textContent = S.views.ruleNote(R, rule);
       $("pet-minm").value = rule === "strict" ? "3" : "2"; pmx(); draw();
+      try { var af = document.querySelector(".agree-frame"); if (af && af.contentWindow && af.contentWindow.agreeMeasure) af.contentWindow.agreeMeasure(rule === "strict" ? "hard" : "soft"); } catch (e) { /* frame not loaded yet */ }
     }
     S.views.ruleSwitch(R, $("rulebar"), rule, setRule);
     S.srcSwitch($("srcbar"));

@@ -15,7 +15,7 @@ except those that call a model, and those send nothing without a spending cap.
 | 7. Requests and model runs | `pipeline/build_jobs.py`, `units/build_requests.py`, `pipeline/runner.py`, `pipeline/replicate.py`, `talk/parse_output.py`, `talk/l1_union.py`, `extraction/v122.py`, `extraction/cbdc_span.py` | run records (`data/*/runs/`, [`docs/RUN_RECORD_SPEC.md`](../docs/RUN_RECORD_SPEC.md)) |
 | 8. From answers to cells | `extraction/reduce_v122.py`, `derive.py` | cells of each model |
 | 9. Two of three, index, hypothesis | `exploratory_two_of_three.py`, `derive_index.py`, `talk_commitment.py`, `index_reliability.py`, `index_validity.py`, `index_report.py` | the tables of [ADR-021](../DECISIONS.md) |
-| 10. Website | `site/build_site_data.py`, `site/build_results_site.py`, `site/build_cell_history.py`, `site/export_own_talk.py`, `site/compare_cells.py` | `site/assets/*.json`, `site/data/` |
+| 10. Website | `site/build_site_data.py`, `site/build_results_site.py`, `site/build_cell_history.py`, `site/export_own_talk.py`, `site/compare_cells.py`, `site/model_agreement.py` (agreement of the three models, figures for the paper) | `site/assets/*.json`, `site/data/`, PNG figures |
 | Records and checks | `pipeline/run_statement.py`, `pipeline/update_brief.py`, `provenance/build_archive_index.py`, `audit/` | `docs/RUN_STATEMENT.md`, numbers in `PROJECT_BRIEF.md`, `archive/INDEX.md`, audit packs |
 
 `review/build_blind_cell_workbook.py`, `review/lock_blind_cell_workbook.py` and `review/build_verification_workbook*.py`
