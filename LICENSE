@@ -11,6 +11,6 @@ Third-party material is not covered by the licences above. Official documents ar
 exception: English machine translations of open-licence documents listed in data/site/PUBLISHED_TRANSLATIONS_<date>.csv
 (ADR-008), under the issuer's licence. The website data quote the documents in passages of at most 300 characters with
 their source (ADR-019); CC BY 4.0 of the data files does not extend to these quotations, which remain the issuers'. The
-same holds for the quotations in the raw model outputs attached to the release v1.0.0 (docs/provenance/RELEASE_RAW_OUTPUTS.md). The Norges Bank texts of the development runs of 2 to 10 Nov 2026 left the main branch on
+same holds for the quotations in the raw model outputs deposited on Zenodo (docs/provenance/RELEASE_RAW_OUTPUTS.md). The Norges Bank texts of the development runs of 2 to 10 Nov 2026 left the main branch on
 30 Nov 2026 (ADR-022); they remain in the history of this repository, reproduced unchanged with Norges Bank as the source
 under its terms (https://www.norges-bank.no/en/disclaimer/; ADR-020). Copyright in those texts remains with Norges Bank.
