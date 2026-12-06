@@ -45,7 +45,7 @@
     var h = S.feedbackHref(topic); return h ? '<a' + (cls ? ' class="' + cls + '"' : "") + ' href="' + h + '">' + label + "</a>" : "";
   };
   var footer = document.querySelector("footer.site");
-  if (footer && !S.embed) footer.innerHTML = '<div class="in"><div><strong>Bok, M. &amp; Stroukal, D. (2026).</strong> CBDC privacy dataset (in development). Prague University of Economics and Business.</div>' +
+  if (footer && !S.embed) footer.innerHTML = '<div class="in"><div><strong>Bok, M. &amp; Stroukal, D. (2026).</strong> <em>Measuring privacy in retail CBDCs with large language models: an open dataset and index from official documents</em>. Manuscript.</div>' +
     '<div>Data and documentation CC BY 4.0 · code MIT · source on <a href="https://github.com/BokMartin/CBDCDATASET.ORG">GitHub</a>. Official documents are not redistributed: every row links to its issuer.</div>' +
     (S.feedbackHref() ? "<div>Questions, corrections or ideas? " + S.feedbackLink("Send feedback to Martin Bok") + ".</div>" : "") +
     '<div>No cookies, no analytics, no third-party scripts.</div></div>';
@@ -126,7 +126,7 @@
     if (src.reducer) li.push("Cells reduced by <code>scripts/extraction/reduce_v122.py</code> at commit <a href='" + R + "/tree/" + S.esc(src.reducer) + "'><code>" + S.esc(src.reducer.slice(0, 10)) + "</code></a>" + (src.reducer_pr ? " (<a href='" + R + "/pull/" + S.esc(src.reducer_pr) + "'>pull request " + S.esc(src.reducer_pr) + "</a>, repairs after audit A5)" : "") + (src.cells_date ? ", " + S.esc(src.cells_date) : "") + ".");
     if (src.talk_date) li.push("Talk counts: results of " + S.esc(src.talk_date) + "; hypothesis flags: computed from these talk counts and the cells above" + (src.cells_date ? " (" + S.esc(src.cells_date) + ")" : "") + "; cell history: " + S.esc(src.history_date || src.talk_date) + (src.paragraphs_date ? "; privacy paragraphs (2 of 3 models label a unit relevant and own-voice; facets by 2-of-3 majority): " + S.esc(src.paragraphs_date) : "") + ".");
     li.push("Index and combination rules: <a href='" + R + "/blob/main/scripts/derive_index.py'><code>scripts/derive_index.py</code></a>, <a href='" + R + "/blob/main/docs/REGISTRATION_A_DRAFT_2026-11-23.md'>Registration A</a>, <a href='" + R + "/blob/main/DECISIONS.md'>ADR-012</a>. Website data built by <a href='" + R + "/blob/main/scripts/site/build_results_site.py'><code>scripts/site/build_results_site.py</code></a>.");
-    li.push("Input files and their SHA-256: " + Object.keys(meta.inputs || {}).map(function (k) { return "<code title='" + S.esc(meta.inputs[k]) + "'>" + S.esc(k) + "</code>"; }).join(", ") + ". The model outputs themselves hold source text and stay outside the repository.");
+    li.push("Input files and their SHA-256: " + Object.keys(meta.inputs || {}).map(function (k) { return "<code title='" + S.esc(meta.inputs[k]) + "'>" + S.esc(k) + "</code>"; }).join(", ") + ". The model outputs, with their quotations, are public in release v1.0.0 of the repository; the full text of the documents is not published.");
     el.innerHTML = "<h2>Where these numbers come from</h2><ul class='small'>" + li.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
   };
   S.docLink = function (d, label) {
@@ -145,7 +145,7 @@
   S.TIERLABEL = { T1: "T1 · core", T2: "T2 · core", T3: "T3 · exploratory, often unfinished CBDC research" };
 
   // downloads of a chart (PNG) and of the numbers behind it (CSV, Excel). The libraries are vendored and load on first use.
-  S.VER = "20261206b";
+  S.VER = "20261206c";
   var loaded = {};
   S.load = function (src) {
     if (!loaded[src]) loaded[src] = new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src + "?v=" + S.VER; s.onload = ok; s.onerror = function () { no(new Error(src)); }; document.head.appendChild(s); });

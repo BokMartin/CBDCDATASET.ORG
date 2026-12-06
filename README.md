@@ -4,7 +4,9 @@ An open dataset of what the official documents of retail central bank digital cu
 privacy and which privacy design they state. It is built only from documents of the body responsible for each project.
 Every value a model states leads to a document, a page and a quotation (an access route of "none stated" is inferred from a search of all documents and has none).
 
-Authors: Martin Bok and Dominik Stroukal, Prague University of Economics and Business.
+Authors: Martin Bok (Prague University of Economics and Business) and Dominik Stroukal (Metropolitan University Prague).
+Paper: *Measuring privacy in retail CBDCs with large language models: an open dataset and index from official documents*
+(manuscript, 2026). To cite the data, cite the paper; see [`CITATION.cff`](CITATION.cff).
 Results, documents and data to browse: **[cbdcdataset.org](https://cbdcdataset.org)**.
 
 ## Status: exploratory
@@ -21,7 +23,7 @@ is not a pre-registered rule.
 |---|---|
 | Frame | 44 retail CBDC projects: 43 national projects and the digital euro. 42 have a measured document. |
 | Corpus | 776 official documents screened (703 for the 44 projects of the frame), each listed with its role. 218 are evidence publications. 208 documents were measured in English: 163 English originals, 15 English editions of the issuer and 30 machine translations. |
-| Design cells | Ten cells per project, F1 to F12 with F5 and F6 reserved. Example: can the central bank link a payment to a person? Each claim carries a verbatim quotation and a page. |
+| Design cells | Eight privacy design features per project in the paper and on the website (F1 to F4, F7 to F10; seven scored and the lawful access route F3). The instrument also records objectives and ledger technology (F11, F12), which the results do not use. Example: can the central bank link a payment to a person? Each claim carries a verbatim quotation and a page. |
 | Privacy index | The mean of the seven cells F1, F2, F4, F7, F8, F9 and F10, reported as an interval. An undetermined cell counts 0 at the lower end and 1 at the upper end. |
 | Privacy talk | Sentences about users' privacy in the project's own documents: 172,078 sentence units, of which 19,574 were selected as candidates for classification. |
 | PETs | Privacy-enhancing technologies named in the documents, with the status the document gives each one. |
