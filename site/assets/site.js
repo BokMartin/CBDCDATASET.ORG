@@ -5,7 +5,7 @@
   "use strict";
   var S = (window.SITE = {});
   var NAV = [["index.html", "Results"], ["documents.html", "Documents"], ["data.html", "Databases"], ["method.html", "Method"], ["replicate.html", "Replicate"], ["paper.html", "Paper"], ["about.html", "About"]];
-  var UNDER = { "results.html": "index.html", "cells.html": "index.html", "pets.html": "index.html", "map.html": "index.html", "agreement.html": "index.html", "paragraphs.html": "data.html", "translation.html": "documents.html" };
+  var UNDER = { "results.html": "index.html", "cells.html": "index.html", "pets.html": "index.html", "map.html": "index.html", "agreement.html": "index.html", "paragraphs.html": "data.html", "translation.html": "documents.html", "figures.html": "paper.html" };
   S.REPO = "https://github.com/BokMartin/CBDCDATASET.ORG";
   var here = location.pathname.split("/").pop() || "index.html";
   var navHere = UNDER[here] || here;
@@ -145,7 +145,7 @@
   S.TIERLABEL = { T1: "T1 · core", T2: "T2 · core", T3: "T3 · exploratory, often unfinished CBDC research" };
 
   // downloads of a chart (PNG) and of the numbers behind it (CSV, Excel). The libraries are vendored and load on first use.
-  S.VER = "20261206a";
+  S.VER = "20261206b";
   var loaded = {};
   S.load = function (src) {
     if (!loaded[src]) loaded[src] = new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src + "?v=" + S.VER; s.onload = ok; s.onerror = function () { no(new Error(src)); }; document.head.appendChild(s); });

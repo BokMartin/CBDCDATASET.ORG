@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Map · CBDC privacy dataset</title>
 <meta name="description" content="World map of the 44 retail CBDC projects in the dataset: official status and the official documents behind each project, by year.">
-<link rel="stylesheet" href="styles.css?v=20261206a">
+<link rel="stylesheet" href="styles.css?v=20261206b">
 </head>
 <body>
 <header class="site"></header>
 <div class="prelim noembed" id="prelim" hidden role="note"></div>
 <main id="main">
   <h1 class="noembed">The 44 projects</h1>
-  <p class="lead noembed">43 national retail CBDC projects and the digital euro. You can colour each project by its official status or by the number of evidence documents, and move the year slider to see when the documents appeared. Click a project to see its documents and its privacy index.</p>
+  <p class="lead noembed">43 national retail CBDC projects and the digital euro. You can colour each project by its official status, the number of evidence documents, the privacy index or the legal basis, and move the year slider to see when the documents appeared. Click a project to see its documents and its privacy index.</p>
   <div class="note noembed" id="as-of"></div>
   <div class="map-layout">
     <div>
@@ -24,6 +24,7 @@
             <option value="first">Year of the first evidence publication</option>
             <option value="tier">Analysis tier (core or exploratory)</option>
             <option value="index">Privacy index (exploratory)</option>
+            <option value="legal">Legal basis: CBDC-specific norm (exploratory)</option>
           </select></label>
           <div class="f" id="yr-box"><span class="f" style="display:block">Year</span><span class="yr"><input type="range" id="year" min="2016" max="2026" step="1" value="2026" aria-label="Year"><output id="year-out" for="year">2026</output><button class="btn ghost sm" type="button" id="play" aria-label="Play the years">▶</button></span></div>
         </div>
@@ -47,9 +48,9 @@
   <p class="small muted noembed">Tiers group projects by the number of evidence publications, frozen on 17 November 2026 (T1 eight or more, T2 five to seven, T3 four or fewer). T1 and T2 are the 16 core projects of the analysis. T3 projects are reported as exploratory, and many of them are unfinished CBDC research. A tier sets how far the analysis can go for a project. It says nothing about how much a project cares about privacy.</p>
 </main>
 <footer class="site"></footer>
-<script src="assets/vendor/d3.v7.min.js?v=20261206a"></script>
-<script src="assets/vendor/topojson-client.min.js?v=20261206a"></script>
-<script src="assets/site.js?v=20261206a"></script>
-<script src="assets/map.js?v=20261206a"></script>
+<script src="assets/vendor/d3.v7.min.js?v=20261206b"></script>
+<script src="assets/vendor/topojson-client.min.js?v=20261206b"></script>
+<script src="assets/site.js?v=20261206b"></script>
+<script src="assets/map.js?v=20261206b"></script>
 </body>
 </html>
