@@ -12,6 +12,8 @@ same state at the same document are grouped in one row.
 Inputs lie outside the repository, because the model answers hold source text (ADR-014):
   --runs   the unzipped PROD_RUNS_FINAL_2026-11-24c.zip (folders runs/ and records/)
   --units  the unzipped CBDC_UNITS_v13e_2026-11-23.zip (folder CBDC_UNITS_v13e)
+  --checked instead of --units: the text-free replication inputs of scripts/release/build_replication_inputs.py (the checked
+           extraction answers); the requests are then not rebuilt
   --out    folder for CBDC_cell_history_all_projects_<tag>.csv and CBDC_change_log_<tag>.csv (OUTSIDE the repository: the
            change log carries short quotations)
   --reducer optional path to another reduce_v122.py, to rebuild a table made with an earlier reducer (the table of 24 Nov
@@ -21,7 +23,7 @@ Inputs lie outside the repository, because the model answers hold source text (A
   --check  optional earlier cell history CSV: the rebuilt table must match it row for row, else the script lists the
            differences and exits with 1
 
-usage: python3 scripts/site/build_cell_history.py --runs RUNS_c --units UNITS_v13e --out OUTDIR [--tag T] [--reducer F] [--check CSV]
+usage: python3 scripts/site/build_cell_history.py --runs RUNS_c (--units UNITS_v13e | --checked CHECKED) --out OUTDIR [--tag T] [--reducer F] [--check CSV]
        [--staff-papers CSV]
 The output feeds scripts/site/build_results_site.py --history.
 """
@@ -54,13 +56,15 @@ def tiers():
     return t
 
 
-def requests(rd, runs, units, work, staff=frozenset()):
-    """Rebuild the frozen requests (as scripts/exploratory_two_of_three.py) and read each model's attempts back."""
+def requests(rd, runs, units, work, staff=frozenset(), checked=None):
+    """Rebuild the frozen requests (as scripts/exploratory_two_of_three.py) and read each model's attempts back, or read the
+    checked answers of the text-free replication inputs."""
     import exploratory_two_of_three as ex
     ex.rd = rd
+    if checked: return ex.load_docs(staff), {m: ex.checked_requests(runs, work, k, checked) for m, k in MODELS.items()}
     job = os.path.join(work, "PROD_EX2")
     if not os.path.exists(os.path.join(job, "REQUESTS.jsonl")):
-        ex.reduce_all(runs, units, work, False)  # builds and checks REQUESTS.jsonl against the freeze
+        ex.build_requests(runs, units, work)  # builds and checks REQUESTS.jsonl against the freeze
     docs = ex.load_docs(staff)
     reqs = {m: rd.requests_from_run(os.path.join(runs, "runs", f"PROD_EX2_{k}", "ATTEMPTS.jsonl"), os.path.join(job, "REQUESTS.jsonl"))
             for m, k in MODELS.items()}
@@ -213,7 +217,8 @@ def compare(rows, path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--runs", required=True); ap.add_argument("--units", required=True); ap.add_argument("--out", required=True)
+    ap.add_argument("--runs", required=True); ap.add_argument("--out", required=True)
+    src = ap.add_mutually_exclusive_group(required=True); src.add_argument("--units"); src.add_argument("--checked")
     ap.add_argument("--tag", default="REBUILT"); ap.add_argument("--reducer"); ap.add_argument("--check"); ap.add_argument("--check-log")
     ap.add_argument("--staff-papers")
     a = ap.parse_args()
@@ -221,7 +226,7 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     rd = load_reducer(a.reducer)
     import exploratory_two_of_three as ex
-    docs, reqs = requests(rd, a.runs, a.units, a.out, ex.staff_papers(a.staff_papers))
+    docs, reqs = requests(rd, a.runs, a.units, a.out, ex.staff_papers(a.staff_papers), a.checked and os.path.abspath(a.checked))
     rows, quotes = history(rd, docs, reqs)
     log = change_log(rows, quotes, titles())
     with open(os.path.join(a.out, f"CBDC_cell_history_all_projects_{a.tag}.csv"), "w", newline="", encoding="utf-8") as f:
