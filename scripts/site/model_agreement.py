@@ -17,7 +17,9 @@ Soft agreement (the main reading) keeps a value for all3, two_silent and two_dif
 Writes
   site/assets/agreement<S>.json   what the agreement page and the home page draw (S = "" or "_corroborate", the staff switch)
   site/data/model_agreement<S>.csv  one row per project and cell: each model's value, the class, the soft and hard values
-  --figures DIR                   PNG figures for the paper (300 dpi) and a CSV per figure; needs matplotlib and numpy
+  --figures DIR                   PNG figures (300 dpi) and a CSV per figure; needs matplotlib and numpy. The figures of the
+                                  paper are no longer these: since 6 Dec 2026 they are taken from site/figures.html by
+                                  scripts/site/capture_figures.js, so that they match the website
 
   --check   fail if the JSON or CSV files differ from what the results files give (run in CI)
 

@@ -170,13 +170,10 @@
       }).join("") + "</div></div>";
     }
     var WHITE = "#fff", DK = "#1d1d1b";
-    var TXT = { all3: WHITE, two_silent: DK, two_differs: DK, one: DK, split: WHITE, none: "var(--muted)" };
     var NONEBG = "var(--surface-2)";
     ["core", "t3"].forEach(function (g) {
       var G = A.groups[g];
-      $("q-" + g).innerHTML = '<div class="bal">' + CELLS.map(function (f) {
-        return bar(M.classes.map(function (c) { return [c[1], G.by_question[f][c[0]], c[0] === "none" ? NONEBG : COL[c[0]], TXT[c[0]]]; }), G.n, "<b>" + f + "</b> " + S.esc(HEAD[f]));
-      }).join("") + "</div>";
+      S.views.agreeBars(A, g, $("q-" + g), { models: true });  // shared with Figure 1 of the paper (figures.html)
       var DC = [["more", "more privacy", "#2470c9", WHITE], ["less", "less privacy", "#e5663a", WHITE], ["route", "lawful access route (F3)", "#8a6fb8", WHITE], ["none_stated", "no access route stated (F3)", "#b9b4a8", DK], ["nothing", "no value", NONEBG, "var(--muted)"]];
       $("m-" + g).innerHTML = '<div class="bal">' + MOD.map(function (m) {
         var d = G.by_model[m[0]] || {}; return bar(DC.map(function (x) { return [x[1], d[x[0]] || 0, x[2], x[3]]; }), G.n * CELLS.length, "<b>" + S.esc(m[1]) + "</b>");
@@ -188,7 +185,7 @@
         return bar(PC.map(function (x) { return [x[1], d[x[0]], x[2], x[3]]; }), G.n * CELLS.length, "<b>" + S.esc(nm[pr.a] + " and " + nm[pr.b]) + "</b><br><span class='muted'>" + (both ? Math.round(100 * d.same / both) + "% the same where both answer" : "") + "</span>");
       }).join("") + "</div>";
     });
-    $("q-legend").innerHTML = M.classes.map(function (c) { return '<span><i class="' + CLS[c[0]] + '"></i>' + S.esc(c[1]) + "</span>"; }).join("");
+    S.views.agreeLegend(A, $("q-legend"), { models: true });
 
     /* who answers alone: the cells of the core that only one model answers, by model */
     var lone = {}, nLone = 0;

@@ -62,14 +62,37 @@
     }).join("");
   };
 
-  function gcell(p, f, rule) {
+  /* status of the claims behind an agreed value (MB 6 Dec 2026, Figure 2 of the paper). Each agreeing model's claim is
+     endorsed or operational (decision endorsed or implementation operational), else considered or tested, else unclear:
+     the order of Table A1 of the paper. C: every agreeing model reads considered or tested; E: every agreeing model reads
+     endorsed or operational; M: the agreeing models differ on the status, or one of them cannot tell. */
+  V.STATUS = { C: ["", "considered or tested"], E: ["◆", "endorsed or operational"], M: ["◇", "status unclear, or the agreeing models differ on it"] };
+  V.cellStatus = function (c, v) {
+    var k = {};
+    S.MODELS.forEach(function (m) {
+      var x = c.models[m[0]]; if (!x || x.v !== v) return;
+      k[x.ds === "endorsed" || x.is === "operational" ? "E" : (x.ds === "considered" || x.is === "tested") ? "C" : "U"] = 1;
+    });
+    var ks = Object.keys(k); return ks.length === 1 && ks[0] !== "U" ? ks[0] : "M";
+  };
+  function gcell(p, f, rule, opts) {
     var c = p.cells[f], v = c[rule], n = 0;
     if (!v && c.agree === "conflict") return '<td><span class="gc g-conf" title="' + S.esc(f + ": the models disagree") + '">≠</span></td>';
     if (!v) return '<td><span class="gc g-un" title="' + S.esc(f + ": no value in this reading") + '">·</span></td>';
     S.MODELS.forEach(function (m) { if (c.models[m[0]].v === v) n++; });
     var cls = f === "F3" ? "g-cat" : (v === PROT[f] ? "g-pro" : "g-non") + (n === 3 ? "3" : "");
-    return '<td><span class="gc ' + cls + '" title="' + S.esc(p.name + " · " + f + ": " + (S.VAL[v] || v) + ", " + n + " of 3 models") + '">' + S.esc(S.VAL[v] || v) + "<sup>" + n + "/3</sup></span></td>";
+    var st = opts.status === false ? "C" : V.cellStatus(c, v);
+    return '<td><span class="gc ' + cls + '" title="' + S.esc(p.name + " · " + f + ": " + (S.VAL[v] || v) + ", " + n + " of 3 models; claim " + V.STATUS[st][1]) + '">' + S.esc(S.VAL[v] || v) + "<sup>" + n + "/3</sup>" +
+      (V.STATUS[st][0] ? '<i class="gst">' + V.STATUS[st][0] + "</i>" : "") + "</span></td>";
   }
+  /* the legend of the cell grid, with the status marks unless opts.status is false */
+  V.glanceLegend = function (el, opts) {
+    opts = opts || {};
+    el.innerHTML = '<span><i class="gc g-pro3"></i>more privacy, 3 of 3 models</span><span><i class="gc g-pro"></i>more privacy, 2 of 3</span>' +
+      '<span><i class="gc g-non3"></i>less privacy, 3 of 3</span><span><i class="gc g-non"></i>less privacy, 2 of 3</span>' +
+      '<span><i class="gc g-cat"></i>lawful access route (no direction)</span><span><i class="gc g-conf"></i>models disagree</span><span><i class="gc g-un"></i>no value</span>' +
+      (opts.status === false ? "" : '<span class="gst-leg">Status of the claim behind a value: no mark, considered or tested; <b>◆</b> endorsed or operational; <b>◇</b> unclear, or the agreeing models differ</span>');
+  };
   /* legal basis of the CBDC work (exploratory, separate model run): what it rests on today and whether a CBDC-specific norm exists */
   var LBSHORT = { specific_cbdc_norm: "CBDC law", cb_act_explicit_digital: "CB act covers digital", cb_general_mandate_only: "general CB mandate", government_decision: "government decision", no_agreement: "models disagree" };
   var LBNORM = { in_force: "in force", adopted_not_effective: "adopted", bill: "bill", proposal: "proposal", announced_intent: "announced", none_found: "no CBDC norm found", not_determined: "not determined", no_agreement: "models disagree" };
@@ -100,18 +123,19 @@
   V.glance = function (R, rule, el, opts) {
     opts = opts || {};
     var rows = V.sorted(R);
+    var cols = opts.cols !== false;  // false: the eight cells only, without the index and the legal basis (Figure 2 of the paper)
     var head = "<thead><tr><th scope='col' class='gp'>Project</th>" + GCOLS.map(function (f) { return "<th scope='col'><b>" + f + "</b><span>" + GHEAD[f] + "</span></th>"; }).join("") +
-      "<th scope='col'><b>Index</b><span>7 cells</span></th><th scope='col'><b>Legal basis</b><span>what the work rests on</span></th></tr></thead>";
+      (cols ? "<th scope='col'><b>Index</b><span>7 cells</span></th><th scope='col'><b>Legal basis</b><span>what the work rests on</span></th>" : "") + "</tr></thead>";
     el.innerHTML = (opts.tiers || ["T1", "T2", "T3"]).map(function (t) {
       var ps = rows.filter(function (p) { return p.tier === t; });
       if (!ps.length) return "";
       var body = ps.map(function (p) {
         var name = "<th scope='row' class='gp'>" + (opts.link ? '<a href="results.html#' + S.esc(p.id) + '">' + S.esc(p.name) + "</a>" : S.esc(p.name)) + "</th>";
-        if (p.masked) return "<tr class='gmask'>" + name + "<td colspan='" + (GCOLS.length + 1) + "'><span class='gc g-mask'>withheld for now</span></td>" + V.lbCell(opts.lb && opts.lb[p.id]) + "</tr>";
-        return '<tr tabindex="0" data-id="' + S.esc(p.id) + '">' + name + GCOLS.map(function (f) { return gcell(p, f, rule); }).join("") +
-          "<td class='gix'>" + S.ivbar(p.index[rule], "thin") + "</td>" + V.lbCell(opts.lb && opts.lb[p.id]) + "</tr>";
+        if (p.masked) return "<tr class='gmask'>" + name + "<td colspan='" + (GCOLS.length + (cols ? 1 : 0)) + "'><span class='gc g-mask'>withheld for now</span></td>" + (cols ? V.lbCell(opts.lb && opts.lb[p.id]) : "") + "</tr>";
+        return '<tr tabindex="0" data-id="' + S.esc(p.id) + '">' + name + GCOLS.map(function (f) { return gcell(p, f, rule, opts); }).join("") +
+          (cols ? "<td class='gix'>" + S.ivbar(p.index[rule], "thin") + "</td>" + V.lbCell(opts.lb && opts.lb[p.id]) : "") + "</tr>";
       }).join("");
-      return "<section class='card glance'><h3>" + S.esc(S.TIERLABEL[t] || t) + " <span class='small muted'>" + ps.length + " projects</span></h3><div class='scroll-x'><table class='gtable'><colgroup><col class='c-p'>" + GCOLS.map(function () { return "<col>"; }).join("") + "<col class='c-ix'><col class='c-lb'></colgroup>" + head + "<tbody>" + body + "</tbody></table></div></section>";
+      return "<section class='card glance'><h3>" + S.esc(S.TIERLABEL[t] || t) + " <span class='small muted'>" + ps.length + " projects</span></h3><div class='scroll-x'><table class='gtable" + (cols ? "" : " gcells") + "'><colgroup><col class='c-p'>" + GCOLS.map(function () { return "<col>"; }).join("") + (cols ? "<col class='c-ix'><col class='c-lb'>" : "") + "</colgroup>" + head + "<tbody>" + body + "</tbody></table></div></section>";
     }).join("");
   };
 
@@ -159,6 +183,60 @@
       }).join("") + "</tr>";
     }).join("");
     el.innerHTML = "<div class='scroll-x'><table class='hgrid'>" + head + body + "</table></div>";
+  };
+
+  /* the index interval of each project of the given tiers, ordered by the midpoint of the interval (ties by name), with
+     the number of the seven features that have a value. No rank numbers: the intervals overlap (Figure 4 of the paper). */
+  V.intervals = function (R, rule, el, tiers) {
+    var ps = R.projects.filter(function (p) { return !p.masked && tiers.indexOf(p.tier) >= 0 && p.index[rule]; });
+    var mid = function (p) { return (p.index[rule][0] + p.index[rule][1]) / 2; };
+    ps.sort(function (a, b) { return mid(b) - mid(a) || a.name.localeCompare(b.name); });
+    var det = function (p) { var d = p.index["det_" + rule]; return d == null ? "" : d + " of 7"; };
+    var ticks = [0, .25, .5, .75, 1];
+    el.innerHTML = '<div class="ivchart"><div class="ivc-row ivc-head"><span></span><span class="ivc-track ivc-axis">' + ticks.map(function (t) {
+      return '<i style="left:' + (100 * t) + '%">' + (t === 0 || t === 1 ? t.toFixed(0) : t.toFixed(2)) + "</i>";
+    }).join("") + '</span><span class="ivc-v">interval</span><span class="ivc-d">features with a value</span></div>' + ps.map(function (p) {
+      var iv = p.index[rule], lo = 100 * iv[0], hi = 100 * iv[1];
+      return '<div class="ivc-row" title="' + S.esc(p.name + ": " + iv[0].toFixed(2) + " to " + iv[1].toFixed(2) + ", " + det(p) + " features with a value") + '"><span class="ivc-name">' + S.esc(p.name) +
+        ' <span class="muted">' + S.esc(p.tier) + '</span></span><span class="ivc-track">' + ticks.map(function (t) { return '<b style="left:' + (100 * t) + '%"></b>'; }).join("") +
+        '<span class="ivc-iv" style="left:' + lo + "%;width:" + Math.max(hi - lo, 1.2) + '%"></span><span class="ivc-mid" style="left:' + ((lo + hi) / 2) + '%"></span></span>' +
+        '<span class="ivc-v">' + iv[0].toFixed(2) + "–" + iv[1].toFixed(2) + '</span><span class="ivc-d">' + det(p) + "</span></div>";
+    }).join("") + "</div>";
+    return ps;
+  };
+
+  /* agreement of the three models by design question for one group of projects (assets/agreement.json), and, when
+     opts.models is set, for each model a marker at the number of projects for which it gives a value (Figure 1 of the
+     paper; the numbers are those of Table A1). */
+  V.MODEL_MARK = { claude: ["●", "#c2652f"], sol62: ["■", "#1f8a70"], deepseek: ["▲", "#4a5fc1"] };
+  V.agreeBars = function (A, g, el, opts) {
+    opts = opts || {};
+    var M = A.meta, G = A.groups[g], COL = M.colours, n = G.n;
+    var TXT = { all3: "#fff", two_silent: "#1d1d1b", two_differs: "#1d1d1b", one: "#1d1d1b", split: "#fff", none: "var(--muted)" };
+    var given = {};
+    A.projects.forEach(function (p) {
+      if (G.tiers ? G.tiers.indexOf(p.tier) < 0 : (g === "core") !== (p.tier !== "T3")) return;
+      M.cells.forEach(function (f) { M.models.forEach(function (m, i) { if (p.cells[f].v[i]) { var k = f + "|" + m[0]; given[k] = (given[k] || 0) + 1; } }); });
+    });
+    el.innerHTML = '<div class="bal' + (opts.models ? " bal-mk" : "") + '">' + M.cells.map(function (f) {
+      var seg = M.classes.map(function (c) {
+        var w = G.by_question[f][c[0]];
+        return w ? '<span style="width:' + (100 * w / n) + "%;background:" + (c[0] === "none" ? "var(--surface-2)" : COL[c[0]]) + ";color:" + TXT[c[0]] + '" title="' + S.esc(f + " " + M.heads[f] + ": " + c[1] + ", " + w + " of " + n + " projects") + '">' + (w * 100 / n >= 6 ? w : "") + "</span>" : "";
+      }).join("");
+      var mk = opts.models ? '<div class="mk-lanes">' + M.models.map(function (m) {
+        var v = given[f + "|" + m[0]] || 0, s = V.MODEL_MARK[m[0]] || ["●", "#555"];
+        return '<div class="mk-lane" title="' + S.esc(m[1] + " gives a value for " + v + " of " + n + " projects") + '"><span class="mk" style="left:' + (100 * v / n) + "%;color:" + s[1] + '">' + s[0] + '<em>' + v + "</em></span></div>";
+      }).join("") + "</div>" : "";
+      return '<div class="bal-row"><div class="bal-lab"><b>' + f + "</b> " + S.esc(M.heads[f]) + '</div><div><div class="bal-bar">' + seg + "</div>" + mk + "</div></div>";
+    }).join("") + "</div>";
+  };
+  V.agreeLegend = function (A, el, opts) {
+    opts = opts || {};
+    var CLS = { all3: "c-all3", two_silent: "c-two_silent", two_differs: "c-two_differs", one: "c-one", split: "c-split", none: "c-none" };
+    el.innerHTML = A.meta.classes.map(function (c) { return '<span><i class="' + CLS[c[0]] + '"></i>' + S.esc(c[1]) + "</span>"; }).join("") +
+      (opts.models ? '<span class="mk-leg">Projects for which each model gives a value: ' + A.meta.models.map(function (m) {
+        var s = V.MODEL_MARK[m[0]] || ["●", "#555"]; return '<b style="color:' + s[1] + '">' + s[0] + "</b> " + S.esc(m[1]);
+      }).join(" ") + "</span>" : "");
   };
 
   /* rows for the downloads, header first */
