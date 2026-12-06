@@ -1,16 +1,30 @@
 cff-version: 1.2.0
-title: "CBDC privacy dataset: privacy talk and stated privacy design in retail CBDC projects"
+title: "Measuring privacy in retail CBDCs with large language models: an open dataset and index from official documents"
 type: dataset
+abstract: "Dataset, code and model outputs of the article of the same title: official documents of 44 retail CBDC projects, read by three language models, with a stated-design privacy index and privacy talk measures. Exploratory: the authors have not verified the cells against the sources."
 authors:
   - family-names: Bok
     given-names: Martin
     affiliation: Prague University of Economics and Business
   - family-names: Stroukal
     given-names: Dominik
-    affiliation: Prague University of Economics and Business
-version: "12.0-exploratory"
-date-released: "2026-11-30"
+    affiliation: Metropolitan University Prague
+version: "1.0.0"
+date-released: "2026-12-06"
 license: CC-BY-4.0
 url: "https://cbdcdataset.org"
 repository-code: "https://github.com/BokMartin/CBDCDATASET.ORG"
-message: "Exploratory results: three language models read the documents on 23 and 24 Nov 2026, and a cell has a value where at least two of them agree. The authors have not verified the cells against the sources. Cite the dataset with this file until the working paper is released."
+message: "Please cite the article (preferred-citation). The raw model outputs are release v1.0.0 of this repository; they have no DOI of their own."
+preferred-citation:
+  type: unpublished
+  title: "Measuring privacy in retail CBDCs with large language models: an open dataset and index from official documents"
+  authors:
+    - family-names: Bok
+      given-names: Martin
+      affiliation: Prague University of Economics and Business
+    - family-names: Stroukal
+      given-names: Dominik
+      affiliation: Metropolitan University Prague
+  year: 2026
+  notes: "Manuscript"
+  url: "https://cbdcdataset.org"

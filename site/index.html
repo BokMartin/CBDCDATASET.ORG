@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CBDC privacy dataset</title>
 <meta name="description" content="What the official documents of 44 retail CBDC projects say about users' privacy, coded cell by cell by three language models. Exploratory results, open method, and code to repeat the test with your own model.">
-<link rel="stylesheet" href="styles.css?v=20261206b">
+<link rel="stylesheet" href="styles.css?v=20261206c">
 </head>
 <body class="home">
 <header class="site"></header>
@@ -37,7 +37,7 @@
 
   <section class="hsec" id="s-index">
     <p class="sec-k">02 · Privacy index</p>
-    <h2>Privacy index per project</h2>
+    <h2>Stated-design privacy index per project</h2>
     <p class="sec-lead">Seven design questions, each answered from the documents. F1 and F2 ask whether the central bank or an intermediary can link a payment to a person. F4 asks whether there is a private offline mode, and F7 whether there is a route with little identification. F8 asks whether a wallet needs ID, F9 whether a person can be re-identified, and F10 whether money can be programmed. Blue means more privacy, orange less. The index is the mean of the seven answers, from 0 to 1. A question the documents leave open counts 0 for the lower bound and 1 for the upper bound, so the index is an interval.</p>
     <p class="rule-note" id="rule-note"></p>
     <div class="toolbar"><div class="dlslot" id="dl-index"></div></div>
@@ -51,7 +51,7 @@
     <div class="toolbar"><div class="dlslot" id="dl-iv"></div></div>
     <div class="card" id="iv-fig" style="padding:12px 14px"><div id="ivcore"></div></div>
     <p class="small"><a href="results.html">Every project in detail</a> shows each model's value with its quotation and page, the talk measures and the four-cell index.</p>
-    <h3 class="sub-h">The hypothesis: much talk, few commitments</h3>
+    <h3 class="sub-h">The talk-is-cheap hypothesis: much talk, few commitments</h3>
     <p class="small muted narrow">Much talk means own-voice privacy talk in at least two publications and at least one relevant sentence in 100. Few commitments means fewer than two of F1, F2, F4 and F7 committed. The hypothesis holds if at least 9 of the 16 core projects meet both at the least favourable reading L. It fails if at most 8 meet both at the most favourable reading U. Otherwise it is inconclusive.</p>
     <div class="grid" id="hyp"></div>
   </section>
@@ -113,19 +113,19 @@
       <a class="card use" href="method.html"><b>Method</b><span>Which documents count, how talk and design are coded, and what the data does not claim.</span></a>
     </div>
     <h3 class="sub-h">Cite</h3>
-    <div class="cite card"><pre id="bib">@misc{bok_stroukal_2026_cbdcprivacy,
+    <div class="cite card"><pre id="bib">@unpublished{bok_stroukal_2026,
   author = {Bok, Martin and Stroukal, Dominik},
-  title  = {CBDC privacy dataset},
+  title  = {Measuring privacy in retail CBDCs with large language models: an open dataset and index from official documents},
   year   = {2026},
-  note   = {Exploratory release. Prague University of Economics and Business},
+  note   = {Manuscript. Data and code: https://github.com/BokMartin/CBDCDATASET.ORG, release v1.0.0},
   url    = {https://cbdcdataset.org}
 }</pre><button class="btn sm" type="button" id="copy-bib">Copy BibTeX</button></div>
   </section>
   <section id="provenance" class="narrow"></section>
 </main>
 <footer class="site"></footer>
-<script src="assets/site.js?v=20261206b"></script>
-<script src="assets/views.js?v=20261206b"></script>
+<script src="assets/site.js?v=20261206c"></script>
+<script src="assets/views.js?v=20261206c"></script>
 <script>
 (function () {
   "use strict";

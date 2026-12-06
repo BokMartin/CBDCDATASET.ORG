@@ -12,7 +12,7 @@
     var docs = DD.documents, meta = DD.meta, P = {};
     PP.projects.forEach(function (p) { P[p.code] = p; });
     var byId = {}; docs.forEach(function (d) { byId[d.id] = d; });
-    $("as-of").innerHTML = "<strong>State of " + meta.as_of + ".</strong> This page lists the documents we collected and the authors' decision on each. The exploratory results are on the <a href='index.html'>results pages</a>.";
+    $("as-of").innerHTML = "<strong>Document list of " + meta.as_of + ".</strong> Documents published up to 18 October 2026 count; the corpus closed on 17 November 2026. This page lists the documents we collected and the authors' decision on each. The exploratory results are on the <a href='index.html'>results pages</a>.";
 
     // controls
     var codes = Object.keys(P).sort(function (a, b) { return (P[b].frame - P[a].frame) || P[a].name.localeCompare(P[b].name); });
