@@ -33,10 +33,14 @@ claim of another document can take the cell; their sentences leave the talk coun
 observations are withheld. The prompts and the requests are unchanged: the layer is applied when the stored responses are
 reduced, which is why the rebuilt requests still match the freeze. Without the option the result is that of 30 Nov 2026.
 
-usage: python3 scripts/exploratory_two_of_three.py --runs RUNS_c --units UNITS_v13e --out OUTDIR [--check-cells DIR]
-       [--staff-papers data/manifest/STAFF_RESEARCH_2026-12-02.csv]
+usage: python3 scripts/exploratory_two_of_three.py --runs RUNS_c (--units UNITS_v13e | --checked CHECKED) --out OUTDIR
+       [--check-cells DIR] [--staff-papers data/manifest/STAFF_RESEARCH_2026-12-02.csv]
   --runs   the unzipped PROD_RUNS_FINAL_2026-11-24c.zip (folders runs/ and records/), SHA-256 c23bb74d...
-  --units  the unzipped CBDC_UNITS_v13e_2026-11-23.zip (folder CBDC_UNITS_v13e)
+  --units  the unzipped CBDC_UNITS_v13e_2026-11-23.zip (folder CBDC_UNITS_v13e), which holds the source text
+  --checked  instead of --units: the text-free replication inputs written by scripts/release/build_replication_inputs.py
+           (each model's extraction answers as checked against the requests, and the eligible and candidate flag of every
+           talk unit). With them the script needs no source text and gives the same files; it cannot repeat step 1 and the
+           quote check, which need the documents.
   --staff-papers  optional list of staff-research documents (doc_key, switched); see "Source toggle" above
   --check-cells  optional folder with cells_<model>.json of 26 Nov (audit-2026-11-26/cells-2026-11-26): the reduced cells must
                  be identical, else the script stops
@@ -132,7 +136,17 @@ def load_docs(staff=frozenset()):
     return docs
 
 
-def reduce_all(runs, units, work, drop_route_d, staff=frozenset()):
+def checked_requests(runs, work, k, checked=None):
+    """One model's extraction requests with their checked answers (reduce_v122.requests_from_run), from the rebuilt requests
+    or, with --checked, from the text-free replication inputs."""
+    if checked:
+        f = os.path.join(checked, f"PROD_EX2_{k}.checked.jsonl")
+        return [json.loads(l) for l in open(f, encoding="utf-8") if l.strip()]
+    return rd.requests_from_run(os.path.join(runs, "runs", f"PROD_EX2_{k}", "ATTEMPTS.jsonl"), os.path.join(work, "PROD_EX2", "REQUESTS.jsonl"))
+
+
+def build_requests(runs, units, work):
+    """Step 1: rebuild the production extraction requests from the units and check them against the freeze."""
     job = os.path.join(work, "PROD_EX2")
     if not os.path.exists(os.path.join(job, "REQUESTS.jsonl")):
         meta = json.load(open(os.path.join(runs, "records", "PROD_EX2_claude", "RUN_META.json"), encoding="utf-8"))
@@ -145,10 +159,13 @@ def reduce_all(runs, units, work, drop_route_d, staff=frozenset()):
                        check=True, cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     s = sha(os.path.join(job, "REQUESTS.jsonl"))
     if s != EX2_SHA: raise SystemExit(f"rebuilt requests {s} differ from the freeze {EX2_SHA}")
+
+
+def reduce_all(runs, work, drop_route_d, staff=frozenset(), checked=None):
     docs = load_docs(staff)
     red = {}
     for m, k in MODELS.items():
-        reqs = rd.requests_from_run(os.path.join(runs, "runs", f"PROD_EX2_{k}", "ATTEMPTS.jsonl"), os.path.join(job, "REQUESTS.jsonl"))
+        reqs = checked_requests(runs, work, k, checked)
         ps = sorted({docs[r["doc_key"]]["project"] for r in reqs})
         red[m] = {p: rd.reduce_project(p, docs, reqs, drop_route_d) for p in ps}
         for r in red[m].values():  # staff research names a technique, but not as the issuer's design: withheld like an unknown layer
@@ -158,10 +175,30 @@ def reduce_all(runs, units, work, drop_route_d, staff=frozenset()):
     return red
 
 
-def talk_counts(runs, units, own_labels=None, staff=frozenset()):
+def talk_units(units, doc_key):
+    """[(unit_id, eligible, candidate)] of one document in unit order, from its unit and candidate files (source text)."""
+    import select_candidates as sc
+    cf = os.path.join(units, doc_key + ".candidates.csv")
+    cand = {r["unit_id"] for r in csv.DictReader(open(cf, encoding="utf-8"))} if os.path.exists(cf) else set()
+    out = []
+    for u in csv.DictReader(open(os.path.join(units, doc_key + ".units.csv"), encoding="utf-8")):
+        hit = bool(sc.BROAD.search(re.sub(r"\[[^\]\n]{1,120}\]", " ", u["text"])))
+        out.append((u["unit_id"], not sc.excluded(u["text"], int(u["n_words"]), hit), u["unit_id"] in cand))
+    return out
+
+
+def talk_units_checked(checked):
+    """The same lists from the text-free replication inputs (talk_units.csv)."""
+    out = collections.defaultdict(list)
+    for r in csv.DictReader(open(os.path.join(checked, "talk_units.csv"), encoding="utf-8")):
+        out[r["doc_key"]].append((r["unit_id"], r["eligible"] == "1", r["candidate"] == "1"))
+    return out
+
+
+def talk_counts(runs, units, own_labels=None, staff=frozenset(), checked=None):
     """Talk measures as in recompute_results.py step 5 (relevance by 2 of 3, then voice by 2 of 3; non-candidates not relevant).
     own_labels: optional dict, filled with {project: [the three models' L2 labels of each own-voice relevant unit]}."""
-    import select_candidates as sc
+    pre = talk_units_checked(checked) if checked else None
 
     def labels(stage, k):
         lab = {}
@@ -185,20 +222,17 @@ def talk_counts(runs, units, own_labels=None, staff=frozenset()):
     for d in csv.DictReader(open(os.path.join(ROOT, "data/units/UNITS_MANIFEST_2026-11-23b.csv"), encoding="utf-8")):
         if d["stratum"] != "evidence" or d["doc_key"] in staff: continue
         p, k = d["project"], d["doc_key"]
-        cf = os.path.join(units, k + ".candidates.csv")
-        cand = {r["unit_id"] for r in csv.DictReader(open(cf, encoding="utf-8"))} if os.path.exists(cf) else set()
-        for u in csv.DictReader(open(os.path.join(units, k + ".units.csv"), encoding="utf-8")):
-            hit = bool(sc.BROAD.search(re.sub(r"\[[^\]\n]{1,120}\]", " ", u["text"])))
-            if sc.excluded(u["text"], int(u["n_words"]), hit): continue
+        for uid, eligible, candidate in (pre[k] if pre is not None else talk_units(units, k)):
+            if not eligible: continue
             T[p]["eligible"] += 1
-            if u["unit_id"] not in cand: continue
-            rl = maj([L1[m].get(u["unit_id"]) for m in MODELS])
+            if not candidate: continue
+            rl = maj([L1[m].get(uid) for m in MODELS])
             if rl is None: T[p]["nomaj"] += 1; pubs_u[p].add(k); continue
             if rl != "R": continue
-            vo = maj([(L2[m].get(u["unit_id"]) or {}).get("voice") for m in MODELS])
+            vo = maj([(L2[m].get(uid) or {}).get("voice") for m in MODELS])
             if vo == "OWN":
                 T[p]["own"] += 1; pubs[p].add(k); pubs_u[p].add(k)
-                if own_labels is not None: own_labels.setdefault(p, []).append([L2[m].get(u["unit_id"]) or {} for m in MODELS])
+                if own_labels is not None: own_labels.setdefault(p, []).append([L2[m].get(uid) or {} for m in MODELS])
             elif vo is None: T[p]["nomaj"] += 1; pubs_u[p].add(k)
     out = {}
     for d in csv.DictReader(open(os.path.join(ROOT, "data/units/UNITS_MANIFEST_2026-11-23b.csv"), encoding="utf-8")):
@@ -257,13 +291,12 @@ def directional_gap(talked, cells):
     return lo, hi
 
 
-def pet_pages(runs, work, staff=frozenset()):
+def pet_pages(runs, work, staff=frozenset(), checked=None):
     """Page and first quote of every extraction observation, by claim id (the reducer keeps no page for PETs)."""
-    job = os.path.join(work, "PROD_EX2")
     docs = load_docs(staff)
     out = {}
     for m, k in MODELS.items():
-        reqs = rd.requests_from_run(os.path.join(runs, "runs", f"PROD_EX2_{k}", "ATTEMPTS.jsonl"), os.path.join(job, "REQUESTS.jsonl"))
+        reqs = checked_requests(runs, work, k, checked)
         for o in rd.observations(reqs, docs):
             s = rd._first(o); out[(m, o["_id"])] = (s["page_index"], s["quote"])
     return out
@@ -278,15 +311,18 @@ def tiers():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--runs", required=True); ap.add_argument("--units", required=True); ap.add_argument("--out", required=True)
+    ap.add_argument("--runs", required=True); ap.add_argument("--out", required=True)
+    src = ap.add_mutually_exclusive_group(required=True); src.add_argument("--units"); src.add_argument("--checked")
     ap.add_argument("--check-cells"); ap.add_argument("--staff-papers")
     a = ap.parse_args()
     staff = staff_papers(a.staff_papers)
-    for k in ("runs", "units", "out"): setattr(a, k, os.path.abspath(getattr(a, k)))
+    for k in ("runs", "units", "checked", "out"):
+        if getattr(a, k): setattr(a, k, os.path.abspath(getattr(a, k)))
     if a.out.startswith(ROOT + os.sep): raise SystemExit("--out is inside the repository; the outputs carry project values and quotes")
     os.makedirs(a.out, exist_ok=True); work = os.path.join(a.out, "_work"); os.makedirs(work, exist_ok=True)
-    red = reduce_all(a.runs, a.units, work, drop_route_d=False, staff=staff)
-    red_noD = reduce_all(a.runs, a.units, work, drop_route_d=True, staff=staff)
+    if a.units: build_requests(a.runs, a.units, work)
+    red = reduce_all(a.runs, work, drop_route_d=False, staff=staff, checked=a.checked)
+    red_noD = reduce_all(a.runs, work, drop_route_d=True, staff=staff, checked=a.checked)
     for m, k in MODELS.items():  # the reduced cells of each model, for scripts/site/build_results_site.py --cells
         with open(os.path.join(a.out, f"cells_{k}.json"), "w", encoding="utf-8") as fh: json.dump(red[m], fh, ensure_ascii=False)
     if a.check_cells:
@@ -295,12 +331,12 @@ def main():
             mine = json.loads(json.dumps(red[m], ensure_ascii=False))
             if mine != ref: raise SystemExit(f"cells of {m} differ from {a.check_cells}/cells_{k}.json")
     own_labels = {}
-    talk = talk_counts(a.runs, a.units, own_labels, staff); tier = tiers()
+    talk = talk_counts(a.runs, a.units, own_labels, staff, a.checked); tier = tiers()
     projects = sorted(red["Claude"])
     group = lambda p: "core" if tier.get(p) in ("T1", "T2") else "T3"
     variants = {"two": red, "two_located": red, "three": red, "two_noD": red_noD}
     rows, keys, summary = [], [], collections.defaultdict(collections.Counter)
-    talk_rows, pet_rows, pages = [], [], pet_pages(a.runs, work, staff)
+    talk_rows, pet_rows, pages = [], [], pet_pages(a.runs, work, staff, a.checked)
     for p in projects:
         g = group(p); row = {"project": p, "tier": tier.get(p, ""), **{f"talk_{k}": v for k, v in talk[p].items()}}
         for var, R in variants.items():
@@ -353,7 +389,8 @@ def main():
     for name, rs in (("TALK_two_of_three.csv", talk_rows), ("PET_OBSERVATIONS_two_of_three.csv", pet_rows)):  # site inputs
         with open(os.path.join(a.out, name), "w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=list(rs[0])); w.writeheader(); w.writerows(rs)
-    lines = [f"Exploratory results, two-of-three rule (ADR-021). Requests {EX2_SHA[:12]} match the freeze; reducer of PR 29 (audit A5).",
+    lines = [(f"Exploratory results, two-of-three rule (ADR-021). Requests {EX2_SHA[:12]} match the freeze; reducer of PR 29 (audit A5)."
+              if a.units else f"Exploratory results, two-of-three rule (ADR-021). Text-free replication inputs {a.checked}; requests not rebuilt; reducer of PR 29 (audit A5)."),
              ("Sources: staff research read as corroboration only (" + ", ".join(sorted(staff)) + ")") if staff
              else "Sources: staff research read as the issuer's voice (the result of 30 Nov 2026)"]
     names = {"two": "2 of 3 (headline)", "two_located": "2 of 3, every agreeing model documented and located",
