@@ -1,6 +1,6 @@
 # Raw model outputs of the production run
 
-Release: [v1.0.0](https://github.com/BokMartin/cbdc-dataset-v11/releases/tag/v1.0.0). Its tag marks the commit that the published numbers were rebuilt with; it is not the freeze (`7f99c34`). To cite the data, cite the article.
+Release: [v1.0.0](https://github.com/BokMartin/CBDCDATASET.ORG/releases/tag/v1.0.0). Its tag marks the commit that the published numbers were rebuilt with; it is not the freeze (`7f99c34`). To cite the data, cite the article.
 
 This release holds every answer the three models gave in the production run of 23 and 24 Nov 2026, with the run records,
 and a second archive that lets a reader rebuild every published number without the text of the source documents.
@@ -31,7 +31,7 @@ Models as returned by the providers: `claude-opus-5-5`, `gpt-6.2-sol` (folder su
 ## Rebuild the results
 
 ```
-git clone https://github.com/BokMartin/cbdc-dataset-v11 && cd cbdc-dataset-v11
+git clone https://github.com/BokMartin/CBDCDATASET.ORG && cd CBDCDATASET.ORG
 unzip PROD_RUNS_FINAL_2026-11-24c.zip -d ../runs
 unzip CBDC_CHECKED_ANSWERS_2026-11-24c.zip -d ..
 python3 scripts/exploratory_two_of_three.py --runs ../runs --checked ../CBDC_CHECKED_ANSWERS_2026-11-24c --out ../results

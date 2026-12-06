@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Model agreement · CBDC privacy dataset</title>
 <meta name="description" content="Where Claude, GPT and DeepSeek give the same answer about the privacy design of 42 retail CBDC projects, and where they do not: a globe, a grid of projects and questions, and bars by question, model and pair of models.">
-<link rel="stylesheet" href="styles.css?v=20261205a">
+<link rel="stylesheet" href="styles.css?v=20261206a">
 </head>
 <body>
 <header class="site"></header>
@@ -86,13 +86,13 @@
     <p class="sec-k">06 · How this is made</p>
     <h2>Classes and code</h2>
     <p class="narrow">A cell is one project and one design question. The classes are the vote of the research script: all three give the same value; two give the same value and the third gives none; two give the same value and the third another one; one model only; two or three values with no majority; no value. Soft agreement, the main reading, keeps a value in the first three classes, hard agreement only in the first. A model gives no value when the documents leave the question open, when it found a pledge without a design, or when its own reading of the documents conflicts.</p>
-    <p class="narrow">The data and the figures for the paper come from <a href="https://github.com/BokMartin/cbdc-dataset-v11/blob/main/scripts/site/model_agreement.py"><code>scripts/site/model_agreement.py</code></a>, which reads only <code>site/assets/results.json</code> and calls no model. <code>python scripts/site/model_agreement.py --figures figs</code> writes the PNG figures and a CSV for each. The table of every cell with each model's value is <a href="data/model_agreement.csv" download>model_agreement.csv</a>.</p>
+    <p class="narrow">The data and the figures for the paper come from <a href="https://github.com/BokMartin/CBDCDATASET.ORG/blob/main/scripts/site/model_agreement.py"><code>scripts/site/model_agreement.py</code></a>, which reads only <code>site/assets/results.json</code> and calls no model. <code>python scripts/site/model_agreement.py --figures figs</code> writes the PNG figures and a CSV for each. The table of every cell with each model's value is <a href="data/model_agreement.csv" download>model_agreement.csv</a>.</p>
   </section>
 </main>
 <footer class="site"></footer>
-<script src="assets/vendor/d3.v7.min.js?v=20261205a"></script>
-<script src="assets/vendor/topojson-client.min.js?v=20261205a"></script>
-<script src="assets/site.js?v=20261205a"></script>
-<script src="assets/agreement.js?v=20261205a"></script>
+<script src="assets/vendor/d3.v7.min.js?v=20261206a"></script>
+<script src="assets/vendor/topojson-client.min.js?v=20261206a"></script>
+<script src="assets/site.js?v=20261206a"></script>
+<script src="assets/agreement.js?v=20261206a"></script>
 </body>
 </html>

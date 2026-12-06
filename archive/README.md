@@ -6,7 +6,7 @@ On 30 Nov 2026 the main branch was reduced to what a reader needs to check and r
 ## The full record
 
 Commit `54a49b2f4681831acac82e00c3da69686288630e` holds every file as it was before the reduction:
-<https://github.com/BokMartin/cbdc-dataset-v11/tree/54a49b2f4681831acac82e00c3da69686288630e>
+<https://github.com/BokMartin/CBDCDATASET.ORG/tree/54a49b2f4681831acac82e00c3da69686288630e>
 
 Audit reports and frozen documents name files as they were on their date. A path that is no longer on
 the main branch resolves at that commit. To get the tree locally:
@@ -39,7 +39,7 @@ git diff --name-status 54a49b2f4681831acac82e00c3da69686288630e HEAD -- . | grep
 Until 30 Nov 2026 every method decision had its own record, `DECISIONS/ADR-001` to `ADR-022`, with an index. One page took
 their place on the main branch: [DECISIONS.md](../DECISIONS.md) states the rules in force, when each was set and by
 whom, and links to every record. The records are unchanged in commit `1f1179405a2767df57f80df74753cf61549afe9c`:
-<https://github.com/BokMartin/cbdc-dataset-v11/tree/1f1179405a2767df57f80df74753cf61549afe9c/DECISIONS>
+<https://github.com/BokMartin/CBDCDATASET.ORG/tree/1f1179405a2767df57f80df74753cf61549afe9c/DECISIONS>
 
 Audit files and frozen documents that link to `DECISIONS/` resolve at that commit.
 
