@@ -473,3 +473,4 @@ html.static-map .map-layout { grid-template-columns: 1fr; }
 html.static-map .panel { display: none; }
 html.static-map .map-box { border: 0; border-radius: 0; }
 html.static-map main { padding: 0; }
+.glance-legend .gst-leg { display: block; flex-basis: 100%; }
