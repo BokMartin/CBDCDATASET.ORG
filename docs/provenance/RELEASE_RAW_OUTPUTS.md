@@ -1,8 +1,8 @@
 # Raw model outputs of the production run
 
-Deposit: [doi.org/10.5281/zenodo.PENDING](https://doi.org/10.5281/zenodo.PENDING) (Zenodo). Repository snapshot in the deposit: the merge of the pull request that added this file.
+Release: [v1.0.0](https://github.com/BokMartin/cbdc-dataset-v11/releases/tag/v1.0.0). Its tag marks the commit that the published numbers were rebuilt with; it is not the freeze (`7f99c34`). To cite the data, cite the article.
 
-This deposit holds every answer the three models gave in the production run of 23 and 24 Nov 2026, with the run records,
+This release holds every answer the three models gave in the production run of 23 and 24 Nov 2026, with the run records,
 and a second archive that lets a reader rebuild every published number without the text of the source documents.
 
 ## Files
@@ -12,7 +12,7 @@ and a second archive that lets a reader rebuild every published number without t
 | `PROD_RUNS_FINAL_2026-11-24c.zip` | The production run archive, unchanged since 24 Nov 2026: `runs/` (each run's `ATTEMPTS.jsonl` with the full text of every answer, `STATE.json`, the system prompt) and `records/` (run record v1: `RUN_META.json`, `CALLS.csv`, `RESPONSES.jsonl`) | `c23bb74da5c152ebf3872c9655973f34f2f2f194335240a55ac090ec4a5ef0e1` |
 | `CBDC_CHECKED_ANSWERS_2026-11-24c.zip` | Each model's extraction answers as checked against the requests, and the eligible and candidate flag of every talk unit, written by `scripts/release/build_replication_inputs.py` | see `SHA256SUMS` |
 
-The SHA-256 of the run archive was cited in [`README.md`](README.md) of this folder before the deposit, so a reader can
+The SHA-256 of the run archive was cited in [`README.md`](README.md) of this folder before the release, so a reader can
 confirm that the published file is the one the results were computed from.
 
 ## What the runs are
@@ -46,7 +46,7 @@ need no model call, no network and no source text, and give the same files as a 
 
 ## What needs the documents
 
-Two steps read the source text and cannot run from this deposit alone:
+Two steps read the source text and cannot run from this release alone:
 
 1. Rebuilding the extraction requests and checking that their SHA-256 equals the freeze (`5590a8da…`,
    [`docs/FREEZE_2026-11-23.md`](../FREEZE_2026-11-23.md), amendment 1).
