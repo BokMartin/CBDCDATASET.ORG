@@ -12,5 +12,5 @@ version: "12.0-exploratory"
 date-released: "2026-11-30"
 license: CC-BY-4.0
 url: "https://cbdcdataset.org"
-repository-code: "https://github.com/BokMartin/cbdc-dataset-v11"
+repository-code: "https://github.com/BokMartin/CBDCDATASET.ORG"
 message: "Exploratory results: three language models read the documents on 23 and 24 Nov 2026, and a cell has a value where at least two of them agree. The authors have not verified the cells against the sources. Cite the dataset with this file until the working paper is released."

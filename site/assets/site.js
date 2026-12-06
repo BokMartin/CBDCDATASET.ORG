@@ -6,7 +6,7 @@
   var S = (window.SITE = {});
   var NAV = [["index.html", "Results"], ["documents.html", "Documents"], ["data.html", "Databases"], ["method.html", "Method"], ["replicate.html", "Replicate"], ["paper.html", "Paper"], ["about.html", "About"]];
   var UNDER = { "results.html": "index.html", "cells.html": "index.html", "pets.html": "index.html", "map.html": "index.html", "agreement.html": "index.html", "paragraphs.html": "data.html", "translation.html": "documents.html" };
-  S.REPO = "https://github.com/BokMartin/cbdc-dataset-v11";
+  S.REPO = "https://github.com/BokMartin/CBDCDATASET.ORG";
   var here = location.pathname.split("/").pop() || "index.html";
   var navHere = UNDER[here] || here;
   // embed mode (a page shown inside another, e.g. the map on the home page): no header or footer, links open in the parent
@@ -46,7 +46,7 @@
   };
   var footer = document.querySelector("footer.site");
   if (footer && !S.embed) footer.innerHTML = '<div class="in"><div><strong>Bok, M. &amp; Stroukal, D. (2026).</strong> CBDC privacy dataset (in development). Prague University of Economics and Business.</div>' +
-    '<div>Data and documentation CC BY 4.0 · code MIT · source on <a href="https://github.com/BokMartin/cbdc-dataset-v11">GitHub</a>. Official documents are not redistributed: every row links to its issuer.</div>' +
+    '<div>Data and documentation CC BY 4.0 · code MIT · source on <a href="https://github.com/BokMartin/CBDCDATASET.ORG">GitHub</a>. Official documents are not redistributed: every row links to its issuer.</div>' +
     (S.feedbackHref() ? "<div>Questions, corrections or ideas? " + S.feedbackLink("Send feedback to Martin Bok") + ".</div>" : "") +
     '<div>No cookies, no analytics, no third-party scripts.</div></div>';
 
@@ -145,7 +145,7 @@
   S.TIERLABEL = { T1: "T1 · core", T2: "T2 · core", T3: "T3 · exploratory, often unfinished CBDC research" };
 
   // downloads of a chart (PNG) and of the numbers behind it (CSV, Excel). The libraries are vendored and load on first use.
-  S.VER = "20261205a";
+  S.VER = "20261206a";
   var loaded = {};
   S.load = function (src) {
     if (!loaded[src]) loaded[src] = new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src + "?v=" + S.VER; s.onload = ok; s.onerror = function () { no(new Error(src)); }; document.head.appendChild(s); });

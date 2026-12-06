@@ -2,7 +2,7 @@
 import glob, hashlib, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO = "github.com/BokMartin/cbdc-dataset-v11"
+REPO = "github.com/BokMartin/CBDCDATASET.ORG"
 # Living pages that a reader starts from. Audit reports and frozen documents are records: they name files as they were
 # on their date, and those paths resolve in the history (archive/README.md), so they are not checked here.
 LIVING = ["README.md", "PROJECT_BRIEF.md", "HANDOFF.md", "AGENTS.md", "CLAUDE.md", "archive/README.md", "archive/INDEX.md",

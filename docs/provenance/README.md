@@ -34,7 +34,7 @@ requested and returned, prompt and its SHA-256, code commit, times, calls, token
 record. The responses are in the archive `PROD_RUNS_FINAL_2026-11-24c.zip`, SHA-256
 `c23bb74da5c152ebf3872c9655973f34f2f2f194335240a55ac090ec4a5ef0e1`. Until 30 Nov 2026 they also carried the answers on the
 14 projects then under verification (ADR-016 point 4; the verification was not run, ADR-021). Since 6 Dec 2026 the archive
-is public, unchanged, as an asset of the release [v1.0.0](https://github.com/BokMartin/cbdc-dataset-v11/releases/tag/v1.0.0),
+is public, unchanged, as an asset of the release [v1.0.0](https://github.com/BokMartin/CBDCDATASET.ORG/releases/tag/v1.0.0),
 with the checked answers that rebuild the results without source text: [`RELEASE_RAW_OUTPUTS.md`](RELEASE_RAW_OUTPUTS.md). Development, pilot and translation runs, whose records are
 in this repository, are in [`docs/RUN_STATEMENT.md`](../RUN_STATEMENT.md).
 

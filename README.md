@@ -65,7 +65,7 @@ paid run starts only with `--execute` and a spending cap, `--max-usd`.
   SHA-256, so that you can check that you hold the same text. The exception is nine machine translations published under
   the issuer's open licence ([ADR-008](DECISIONS.md)).
 - **The raw answers of the models in production.** They quote the documents, so they are attached to the release
-  [v1.0.0](https://github.com/BokMartin/cbdc-dataset-v11/releases/tag/v1.0.0) of this repository and not committed. With them every
+  [v1.0.0](https://github.com/BokMartin/CBDCDATASET.ORG/releases/tag/v1.0.0) of this repository and not committed. With them every
   published number is rebuilt without a model call and without the documents
   ([RELEASE_RAW_OUTPUTS.md](docs/provenance/RELEASE_RAW_OUTPUTS.md)).
 - **The earlier development line, the working papers and the single decision records.** They left the main branch on
@@ -76,6 +76,6 @@ paid run starts only with `--execute` and a spending cap, `--max-usd`.
 
 Data and documentation: CC BY 4.0. Code: MIT. Third-party material is excluded ([LICENSE](LICENSE)). Cite with
 [CITATION.cff](CITATION.cff). Corrections and missing documents: open an
-[issue](https://github.com/BokMartin/cbdc-dataset-v11/issues).
+[issue](https://github.com/BokMartin/CBDCDATASET.ORG/issues).
 
 Assistants working on this repository read [AGENTS.md](AGENTS.md) and [HANDOFF.md](HANDOFF.md) first.
